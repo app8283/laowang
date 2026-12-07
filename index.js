@@ -5,13 +5,6 @@ const os = require("os");
 const fs = require("fs");
 const path = require("path");
 const crypto = require("crypto");
-
-const http = require("http");
-const axios = require("axios");
-const os = require('os');
-const fs = require("fs");
-const path = require("path");
-const crypto = require('crypto');
 const { promisify } = require('util');
 const { exec: execCommand, execSync } = require('child_process');
 const exec = promisify(execCommand);
@@ -20,7 +13,7 @@ const UPLOAD_URL = process.env.UPLOAD_URL || '';
 const PROJECT_URL = process.env.PROJECT_URL || '';
 const AUTO_ACCESS = process.env.AUTO_ACCESS || false;
 
-// 修改：固定使用系统临时目录，避免写入只读项目目录
+// 固定使用系统临时目录，避免写入只读项目目录
 const FILE_PATH = path.join(os.tmpdir(), 'laowang');
 
 const SUB_PATH = process.env.SUB_PATH || 'sub33';
