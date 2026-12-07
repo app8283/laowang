@@ -1,631 +1,654 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Eco Guardian - Protecting Our Planet</title>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: Arial, Helvetica, sans-serif;
-        }
-        :root {
-            --main: #00897b;
-            --light-green: #4db6ac;
-            --soft-cyan: #b2dfdb;
-            --bg-page: #f4fcfb;
-            --dark-teal: #004d40;
-            --text-color: #263238;
-            --white: #ffffff;
-            --orange: #ff9800;
-        }
-        body {
-            background-color: var(--bg-page);
-            color: var(--text-color);
-            line-height: 1.7;
-        }
-        /* 导航头部 */
-        header {
-            background: linear-gradient(90deg, var(--dark-teal), var(--main));
-            color: var(--white);
-            padding: 1.2rem 0;
-            position: sticky;
-            top: 0;
-            z-index: 999;
-            box-shadow: 0 3px 12px rgba(0,80,70,0.18);
-        }
-        .wrap {
-            width: 92%;
-            max-width: 1250px;
-            margin: 0 auto;
-        }
-        .nav-box {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-        .logo {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            font-size: 1.9rem;
-            font-weight: bold;
-        }
-        .logo i {
-            font-size: 2.2rem;
-            color: var(--orange);
-        }
-        nav ul {
-            display: flex;
-            list-style: none;
-        }
-        nav ul li {
-            margin-left: 2.2rem;
-        }
-        nav ul li a {
-            color: var(--white);
-            text-decoration: none;
-            font-size: 1rem;
-            padding: 6px 0;
-            position: relative;
-            transition: 0.3s;
-        }
-        nav ul li a:hover {
-            color: var(--orange);
-        }
-        nav ul li a::after {
-            content: "";
-            position: absolute;
-            bottom: 0;
-            left: 0;
-            width: 0;
-            height: 2px;
-            background: var(--orange);
-            transition: 0.3s;
-        }
-        nav ul li a:hover::after {
-            width: 100%;
-        }
-        .menu-mobile {
-            display: none;
-            font-size: 1.6rem;
-            cursor: pointer;
-        }
-        /* 首屏横幅 */
-        .banner {
-            background: linear-gradient(rgba(0,60,50,0.55), rgba(0,40,30,0.65)), url('https://images.unsplash.com/photo-1472214103451-9374bd1c798e?ixlib=rb-4.0.3&auto=format&fit=crop&w=1800&q=80');
-            background-size: cover;
-            background-position: center;
-            height: 85vh;
-            display: flex;
-            align-items: center;
-            text-align: center;
-            color: var(--white);
-        }
-        .banner-text {
-            max-width: 850px;
-            margin: 0 auto;
-        }
-        .banner h1 {
-            font-size: 3.6rem;
-            margin-bottom: 1.2rem;
-            text-shadow: 0 2px 8px rgba(0,0,0,0.35);
-        }
-        .banner p {
-            font-size: 1.35rem;
-            margin-bottom: 2.4rem;
-        }
-        .btn {
-            display: inline-block;
-            background: var(--orange);
-            color: #fff;
-            padding: 0.9rem 2.4rem;
-            border-radius: 60px;
-            text-decoration: none;
-            font-weight: 600;
-            transition: all 0.3s ease;
-            box-shadow: 0 4px 10px rgba(255,152,0,0.25);
-        }
-        .btn:hover {
-            background: #f57c00;
-            transform: translateY(-4px);
-            box-shadow: 0 7px 14px rgba(255,152,0,0.3);
-        }
-        /* 通用区块 */
-        section {
-            padding: 6rem 0;
-        }
-        .section-title {
-            text-align: center;
-            margin-bottom: 3.5rem;
-        }
-        .section-title h2 {
-            font-size: 2.6rem;
-            color: var(--dark-teal);
-            margin-bottom: 1rem;
-            position: relative;
-            display: inline-block;
-        }
-        .section-title h2::after {
-            content: "";
-            position: absolute;
-            bottom: -12px;
-            left: 50%;
-            transform: translateX(-50%);
-            width: 90px;
-            height: 4px;
-            background: var(--orange);
-            border-radius: 3px;
-        }
-        .section-title p {
-            max-width: 720px;
-            margin: 0 auto;
-            font-size: 1.05rem;
-            opacity: 0.85;
-        }
-        /* About Us */
-        .about-wrap {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 4rem;
-            align-items: center;
-        }
-        .about-pic {
-            border-radius: 12px;
-            overflow: hidden;
-            box-shadow: 0 12px 24px rgba(0,80,70,0.12);
-        }
-        .about-pic img {
-            width: 100%;
-            transition: transform 0.6s ease;
-        }
-        .about-pic:hover img {
-            transform: scale(1.06);
-        }
-        .about-desc h3 {
-            font-size: 1.9rem;
-            color: var(--dark-teal);
-            margin-bottom: 1.6rem;
-        }
-        .about-desc p {
-            margin-bottom: 1.4rem;
-            font-size: 1.02rem;
-        }
-        /* 数据统计板块 */
-        .data-list {
-            display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            gap: 2.2rem;
-            margin-top: 4rem;
-        }
-        .data-item {
-            background: #fff;
-            padding: 2.2rem 1rem;
-            text-align: center;
-            border-radius: 12px;
-            box-shadow: 0 6px 16px rgba(0,137,123,0.08);
-            transition: transform 0.3s;
-        }
-        .data-item:hover {
-            transform: translateY(-12px);
-        }
-        .data-item i {
-            font-size: 2.8rem;
-            color: var(--main);
-            margin-bottom: 1rem;
-        }
-        .data-item h3 {
-            font-size: 2.7rem;
-            color: var(--dark-teal);
-            margin-bottom: 0.6rem;
-        }
-        /* Projects板块 */
-        .project-area {
-            background: #ffffff;
-        }
-        .project-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 2.4rem;
-        }
-        .project-card {
-            background: var(--bg-page);
-            border-radius: 12px;
-            overflow: hidden;
-            box-shadow: 0 6px 18px rgba(0,70,60,0.07);
-            transition: 0.3s;
-        }
-        .project-card:hover {
-            transform: translateY(-10px);
-        }
-        .project-img {
-            height: 210px;
-            overflow: hidden;
-        }
-        .project-img img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            transition: transform 0.6s;
-        }
-        .project-card:hover .project-img img {
-            transform: scale(1.12);
-        }
-        .project-text {
-            padding: 1.6rem;
-        }
-        .project-text h3 {
-            font-size: 1.55rem;
-            color: var(--dark-teal);
-            margin-bottom: 1rem;
-        }
-        /* 行动号召区块 */
-        .join-box {
-            background: linear-gradient(90deg, var(--dark-teal), var(--main));
-            color: #fff;
-            text-align: center;
-        }
-        .join-box h2 {
-            font-size: 2.7rem;
-            margin-bottom: 1.6rem;
-        }
-        .join-box p {
-            max-width: 750px;
-            margin: 0 auto 2.4rem;
-            font-size: 1.2rem;
-        }
-        .join-box .btn {
-            background: #fff;
-            color: var(--dark-teal);
-        }
-        .join-box .btn:hover {
-            background: var(--orange);
-            color: #fff;
-        }
-        /* 页脚 */
-        footer {
-            background: var(--dark-teal);
-            color: #fff;
-            padding: 3.5rem 0 1.2rem;
-        }
-        .footer-grid {
-            display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            gap: 2.4rem;
-            margin-bottom: 2.8rem;
-        }
-        .foot-col h3 {
-            font-size: 1.35rem;
-            margin-bottom: 1.6rem;
-            padding-bottom: 10px;
-            position: relative;
-        }
-        .foot-col h3::after {
-            content: "";
-            position: absolute;
-            left: 0;
-            bottom: 0;
-            width: 45px;
-            height: 2px;
-            background: var(--orange);
-        }
-        .foot-links {
-            list-style: none;
-        }
-        .foot-links li {
-            margin-bottom: 0.9rem;
-        }
-        .foot-links a {
-            color: var(--soft-cyan);
-            text-decoration: none;
-            transition: 0.3s;
-        }
-        .foot-links a:hover {
-            color: var(--orange);
-            padding-left: 6px;
-        }
-        .social-list {
-            display: flex;
-            gap: 1rem;
-            margin-top: 1rem;
-        }
-        .social-list a {
-            width: 42px;
-            height: 42px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            background: rgba(255,255,255,0.12);
-            border-radius: 50%;
-            color: white;
-            text-decoration: none;
-            transition: 0.3s;
-        }
-        .social-list a:hover {
-            background: var(--orange);
-            transform: translateY(-6px);
-        }
-        .copyright {
-            text-align: center;
-            padding-top: 2.2rem;
-            border-top: 1px solid rgba(255,255,255,0.12);
-        }
-        /* 响应式适配 */
-        @media (max-width:992px) {
-            .about-wrap {
-                grid-template-columns: 1fr;
-            }
-            .project-grid {
-                grid-template-columns: repeat(2,1fr);
-            }
-            .footer-grid {
-                grid-template-columns: repeat(2,1fr);
-            }
-            .data-list {
-                grid-template-columns: repeat(2,1fr);
-            }
-        }
-        @media (max-width:768px) {
-            .banner h1 {
-                font-size: 2.4rem;
-            }
-            .menu-mobile {
-                display: block;
-            }
-            nav ul {
-                display: none;
-                position: absolute;
-                top: 100%;
-                left: 0;
-                width: 100%;
-                background: var(--dark-teal);
-                flex-direction: column;
-                padding: 1.5rem 0;
-                text-align: center;
-            }
-            nav ul.active {
-                display: flex;
-            }
-            nav ul li {
-                margin: 0;
-                padding: 0.9rem 0;
-            }
-            .project-grid {
-                grid-template-columns: 1fr;
-            }
-            .footer-grid {
-                grid-template-columns: 1fr;
-            }
-            .data-list {
-                grid-template-columns: 1fr;
-            }
-        }
-        /* Number counter animation */
-        .num-count {
-            transition: all 0.4s ease;
-        }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Join Eco Guardian to protect our planet, reduce pollution and build a sustainable future.">
+  <title>Eco Guardian | Protect Our Planet</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --green: #238653;
+      --dark: #173c2c;
+      --light: #f3f8f3;
+      --text: #53645a;
+      --white: #ffffff;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: "DM Sans", sans-serif;
+      color: var(--dark);
+      background: var(--white);
+      line-height: 1.6;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .container {
+      width: min(1120px, 90%);
+      margin: auto;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255,255,255,.95);
+      backdrop-filter: blur(12px);
+      box-shadow: 0 2px 15px rgba(0,0,0,.05);
+    }
+
+    .navbar {
+      height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .logo {
+      font-family: "Outfit", sans-serif;
+      font-size: 25px;
+      font-weight: 800;
+      color: var(--green);
+    }
+
+    .logo span {
+      color: var(--dark);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 30px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 14px;
+      font-weight: 600;
+      transition: .3s;
+    }
+
+    .nav-links a:hover {
+      color: var(--green);
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 13px 25px;
+      border-radius: 30px;
+      background: var(--green);
+      color: white;
+      font-weight: 700;
+      transition: .3s;
+      border: none;
+      cursor: pointer;
+    }
+
+    .btn:hover {
+      background: var(--dark);
+      transform: translateY(-2px);
+    }
+
+    .hero {
+      min-height: 650px;
+      display: flex;
+      align-items: center;
+      color: white;
+      background:
+        linear-gradient(90deg, rgba(10,38,25,.82), rgba(10,38,25,.25)),
+        url("https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=2000&q=85")
+        center/cover no-repeat;
+    }
+
+    .hero-content {
+      max-width: 650px;
+      padding: 100px 0;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      margin-bottom: 20px;
+      color: #b8edc8;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      font-family: "Outfit", sans-serif;
+      font-size: clamp(42px, 6vw, 72px);
+      line-height: 1.08;
+      margin-bottom: 25px;
+    }
+
+    .hero p {
+      max-width: 550px;
+      font-size: 17px;
+      color: rgba(255,255,255,.88);
+      margin-bottom: 35px;
+    }
+
+    .btn-light {
+      background: white;
+      color: var(--dark);
+    }
+
+    .btn-light:hover {
+      background: #dff3e5;
+      color: var(--dark);
+    }
+
+    section {
+      padding: 90px 0;
+    }
+
+    .section-heading {
+      text-align: center;
+      max-width: 650px;
+      margin: 0 auto 50px;
+    }
+
+    .section-heading span {
+      color: var(--green);
+      font-weight: 700;
+      font-size: 13px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    .section-heading h2 {
+      font-family: "Outfit", sans-serif;
+      font-size: clamp(30px, 4vw, 44px);
+      margin: 12px 0;
+    }
+
+    .section-heading p {
+      color: var(--text);
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 55px;
+      align-items: center;
+    }
+
+    .about-image img {
+      width: 100%;
+      height: 430px;
+      object-fit: cover;
+      border-radius: 18px;
+    }
+
+    .about-content h2 {
+      font-family: "Outfit", sans-serif;
+      font-size: 38px;
+      line-height: 1.2;
+      margin-bottom: 20px;
+    }
+
+    .about-content p {
+      color: var(--text);
+      margin-bottom: 18px;
+    }
+
+    .stats {
+      background: var(--light);
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 25px;
+      text-align: center;
+    }
+
+    .stat-item h3 {
+      font-family: "Outfit", sans-serif;
+      font-size: 42px;
+      color: var(--green);
+    }
+
+    .stat-item p {
+      color: var(--text);
+      font-size: 14px;
+    }
+
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 25px;
+    }
+
+    .project-card {
+      overflow: hidden;
+      border-radius: 16px;
+      background: white;
+      box-shadow: 0 8px 30px rgba(0,0,0,.07);
+      transition: .3s;
+    }
+
+    .project-card:hover {
+      transform: translateY(-7px);
+    }
+
+    .project-card img {
+      width: 100%;
+      height: 230px;
+      object-fit: cover;
+    }
+
+    .project-content {
+      padding: 25px;
+    }
+
+    .project-content h3 {
+      font-family: "Outfit", sans-serif;
+      font-size: 21px;
+      margin-bottom: 10px;
+    }
+
+    .project-content p {
+      color: var(--text);
+      font-size: 14px;
+      margin-bottom: 15px;
+    }
+
+    .project-content a {
+      color: var(--green);
+      font-weight: 700;
+      font-size: 14px;
+    }
+
+    .mission {
+      text-align: center;
+      color: white;
+      background:
+        linear-gradient(rgba(17,58,39,.88), rgba(17,58,39,.88)),
+        url("https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?auto=format&fit=crop&w=1800&q=85")
+        center/cover;
+    }
+
+    .mission h2 {
+      font-family: "Outfit", sans-serif;
+      font-size: clamp(32px, 5vw, 48px);
+      margin-bottom: 20px;
+    }
+
+    .mission p {
+      max-width: 650px;
+      margin: 0 auto 30px;
+      color: rgba(255,255,255,.85);
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 50px;
+    }
+
+    .contact-info h2 {
+      font-family: "Outfit", sans-serif;
+      font-size: 36px;
+      margin-bottom: 20px;
+    }
+
+    .contact-info p {
+      color: var(--text);
+      margin-bottom: 15px;
+    }
+
+    .contact-form {
+      display: grid;
+      gap: 15px;
+    }
+
+    .contact-form input,
+    .contact-form textarea {
+      width: 100%;
+      padding: 15px;
+      border: 1px solid #dce7df;
+      border-radius: 8px;
+      font: inherit;
+      outline: none;
+    }
+
+    .contact-form input:focus,
+    .contact-form textarea:focus {
+      border-color: var(--green);
+    }
+
+    .contact-form textarea {
+      min-height: 130px;
+      resize: vertical;
+    }
+
+    footer {
+      background: #153526;
+      color: white;
+      padding: 35px 0;
+    }
+
+    .footer-content {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    footer p {
+      color: rgba(255,255,255,.7);
+      font-size: 13px;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 20px;
+      font-size: 13px;
+    }
+
+    .menu-toggle {
+      display: none;
+      border: none;
+      background: none;
+      color: var(--dark);
+      font-size: 28px;
+      cursor: pointer;
+    }
+
+    @media (max-width: 768px) {
+      .menu-toggle {
+        display: block;
+      }
+
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 76px;
+        left: 0;
+        width: 100%;
+        padding: 25px;
+        background: white;
+        flex-direction: column;
+        gap: 20px;
+        box-shadow: 0 10px 20px rgba(0,0,0,.08);
+      }
+
+      .nav-links.active {
+        display: flex;
+      }
+
+      .about-grid,
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 35px;
+      }
+
+      .projects-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero {
+        min-height: 570px;
+      }
+
+      section {
+        padding: 65px 0;
+      }
+    }
+  </style>
 </head>
+
 <body>
-    <!-- Navigation -->
-    <header>
-        <div class="wrap nav-box">
-            <div class="logo">
-                <i class="fas fa-leaf"></i>
-                <span>Eco Guardian</span>
-            </div>
-            <nav>
-                <div class="menu-mobile">
-                    <i class="fas fa-bars"></i>
-                </div>
-                <ul>
-                    <li><a href="#home">Home</a></li>
-                    <li><a href="#about">About Us</a></li>
-                    <li><a href="#project">Projects</a></li>
-                    <li><a href="#action">Take Action</a></li>
-                    <li><a href="#contact">Contact</a></li>
-                </ul>
-            </nav>
-        </div>
-    </header>
 
-    <!-- Hero Banner -->
-    <section class="banner" id="home">
-        <div class="wrap banner-text">
-            <h1>Protect Nature, Build a Greener Future</h1>
-            <p>Bringing people together to restore forests, rivers, lakes and oceans while promoting sustainable living in every community.</p>
-            <a href="#action" class="btn">Join the Movement</a>
+  <header>
+    <div class="container navbar">
+      <a href="#" class="logo">Eco<span>Guardian.</span></a>
+
+      <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation">
+        ☰
+      </button>
+
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About Us</a></li>
+        <li><a href="#impact">Our Impact</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#contact">Contact</a></li>
+        <li><a href="#contact" class="btn">Get Involved</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="container">
+        <div class="hero-content">
+          <span class="eyebrow">Together for a Greener Future</span>
+          <h1>Protect Our Planet, Preserve Our Future.</h1>
+          <p>
+            Every small action matters. Join our global community and help
+            create a cleaner, healthier and more sustainable world for
+            generations to come.
+          </p>
+          <a href="#about" class="btn btn-light">Discover Our Mission</a>
         </div>
+      </div>
     </section>
 
-    <!-- About Us -->
     <section id="about">
-        <div class="wrap">
-            <div class="section-title">
-                <h2>About Eco Guardian</h2>
-                <p>We are a non-profit environmental organization focused on nature conservation, low-carbon living and ecological restoration.</p>
-            </div>
-            <div class="about-wrap">
-                <div class="about-pic">
-                    <img src="https://images.unsplash.com/photo-1530521954074-e64f6810b32d?ixlib=rb-4.0.3&auto=format&fit=crop&w=1700&q=80" alt="Volunteers planting and protecting trees">
-                </div>
-                <div class="about-desc">
-                    <h3>Our Mission</h3>
-                    <p>Eco Guardian was founded in 2012 by a group of volunteers passionate about nature. For years, we have focused on ecological restoration, ocean plastic reduction and low-carbon education.</p>
-                    <p>We work with schools, communities and businesses to organize ongoing public-interest activities, promote environmental awareness, encourage green production and low-carbon lifestyles, and address challenges such as soil erosion, plastic pollution and habitat loss.</p>
-                    <p>We believe that every small environmental choice can make a meaningful difference when we act together.</p>
-                    <a href="#" class="btn">Learn More</a>
-                </div>
-            </div>
-            <!-- 数据统计 -->
-            <div class="data-list">
-                <div class="data-item">
-                    <i class="fas fa-seedling"></i>
-                    <h3 class="num-count" data-target="3200000">0</h3>
-                    <p>Trees Planted</p>
-                </div>
-                <div class="data-item">
-                    <i class="fas fa-hands-helping"></i>
-                    <h3 class="num-count" data-target="78000">0</h3>
-                    <p>Registered Volunteers</p>
-                </div>
-                <div class="data-item">
-                    <i class="fas fa-map-marked-alt"></i>
-                    <h3 class="num-count" data-target="156">0</h3>
-                    <p>Cities and Regions</p>
-                </div>
-                <div class="data-item">
-                    <i class="fas fa-water"></i>
-                    <h3 class="num-count" data-target="2100">0</h3>
-                    <p>Cleanup Activities</p>
-                </div>
-            </div>
+      <div class="container about-grid">
+        <div class="about-image">
+          <img
+            src="https://images.unsplash.com/photo-1472396961693-142e6e269027?auto=format&fit=crop&w=1000&q=85"
+            alt="Wildlife in a natural forest"
+          >
         </div>
+
+        <div class="about-content">
+          <span class="eyebrow">Who We Are</span>
+          <h2>Small Changes Today, A Better Tomorrow.</h2>
+          <p>
+            Eco Guardian is a community-driven environmental initiative
+            dedicated to protecting nature and promoting sustainable living.
+          </p>
+          <p>
+            We believe that protecting the Earth is a shared responsibility.
+            Through education, conservation and collective action, we work
+            toward a future where people and nature thrive together.
+          </p>
+          <a href="#projects" class="btn">Explore Our Work</a>
+        </div>
+      </div>
     </section>
 
-    <!-- Projects -->
-    <section class="project-area" id="project">
-        <div class="wrap">
-            <div class="section-title">
-                <h2>核心Projects</h2>
-                <p>We deliver practical conservation projects that restore natural environments and protect diverse habitats.</p>
-            </div>
-            <div class="project-grid">
-                <div class="project-card">
-                    <div class="project-img">
-                        <img src="https://images.unsplash.com/photo-1591833410970-a387a0a16457?ixlib=rb-4.0.3&auto=format&fit=crop&w=1600&q=80" alt="Mountain Ecosystem Restoration">
-                    </div>
-                    <div class="project-text">
-                        <h3>Mountain Ecosystem Restoration计划</h3>
-                        <p>We restore degraded and erosion-prone landscapes through reforestation and native vegetation, helping conserve water, stabilize soil and prevent desertification.</p>
-                        <a href="#" class="btn">View Details</a>
-                    </div>
-                </div>
-                <div class="project-card">
-                    <div class="project-img">
-                        <img src="https://images.unsplash.com/photo-1584507935252-8a3a091d8033?ixlib=rb-4.0.3&auto=format&fit=crop&w=1600&q=80" alt="Ocean Plastic Reduction">
-                    </div>
-                    <div class="project-text">
-                        <h3>Ocean Plastic Reduction</h3>
-                        <p>We organize regular coastal cleanups, promote sustainable alternatives and educate communities about plastic pollution to protect marine life.</p>
-                        <a href="#" class="btn">View Details</a>
-                    </div>
-                </div>
-                <div class="project-card">
-                    <div class="project-img">
-                        <img src="https://images.unsplash.com/photo-1509391366360-2e959784a276?ixlib=rb-4.0.3&auto=format&fit=crop&w=1600&q=80" alt="Clean Energy">
-                    </div>
-                    <div class="project-text">
-                        <h3>Clean Energy Initiative</h3>
-                        <p>We promote solar, wind and other clean-energy solutions in communities and rural areas while encouraging energy efficiency and lower fossil-fuel consumption.</p>
-                        <a href="#" class="btn">View Details</a>
-                    </div>
-                </div>
-            </div>
+    <section class="stats" id="impact">
+      <div class="container">
+        <div class="section-heading">
+          <span>Our Impact</span>
+          <h2>Making A Difference Together</h2>
+          <p>
+            Every contribution brings us one step closer to a healthier planet.
+          </p>
         </div>
+
+        <div class="stats-grid">
+          <div class="stat-item">
+            <h3>12K+</h3>
+            <p>Trees Planted</p>
+          </div>
+          <div class="stat-item">
+            <h3>850+</h3>
+            <p>Active Volunteers</p>
+          </div>
+          <div class="stat-item">
+            <h3>35</h3>
+            <p>Communities Reached</p>
+          </div>
+          <div class="stat-item">
+            <h3>20+</h3>
+            <p>Conservation Projects</p>
+          </div>
+        </div>
+      </div>
     </section>
 
-    <!-- Take Action区块 -->
-    <section class="join-box" id="action">
-        <div class="wrap">
-            <h2>Join Us in Protecting Our Planet</h2>
-            <p>Whether through volunteering, online environmental education or a small donation, every form of participation can contribute to protecting our planet.</p>
-            <a href="#" class="btn">Become a Volunteer</a>
+    <section id="projects">
+      <div class="container">
+        <div class="section-heading">
+          <span>What We Do</span>
+          <h2>Our Environmental Projects</h2>
+          <p>
+            Discover the initiatives helping us protect ecosystems and
+            build a sustainable future.
+          </p>
         </div>
+
+        <div class="projects-grid">
+          <article class="project-card">
+            <img
+              src="https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?auto=format&fit=crop&w=900&q=85"
+              alt="Green forest conservation"
+            >
+            <div class="project-content">
+              <h3>Forest Restoration</h3>
+              <p>
+                Restoring damaged forests and planting native trees to
+                protect biodiversity and improve air quality.
+              </p>
+              <a href="#contact">Learn More →</a>
+            </div>
+          </article>
+
+          <article class="project-card">
+            <img
+              src="https://images.unsplash.com/photo-1500375592092-40eb2168fd21?auto=format&fit=crop&w=900&q=85"
+              alt="Clean ocean water"
+            >
+            <div class="project-content">
+              <h3>Ocean Protection</h3>
+              <p>
+                Reducing plastic pollution and supporting cleaner oceans
+                for marine wildlife and coastal communities.
+              </p>
+              <a href="#contact">Learn More →</a>
+            </div>
+          </article>
+
+          <article class="project-card">
+            <img
+              src="https://images.unsplash.com/photo-1497435334941-8c899ee9e8e9?auto=format&fit=crop&w=900&q=85"
+              alt="Renewable energy wind turbines"
+            >
+            <div class="project-content">
+              <h3>Clean Energy</h3>
+              <p>
+                Encouraging renewable energy and sustainable lifestyles
+                to reduce our environmental footprint.
+              </p>
+              <a href="#contact">Learn More →</a>
+            </div>
+          </article>
+        </div>
+      </div>
     </section>
 
-    <!-- Footer -->
-    <footer id="contact">
-        <div class="wrap">
-            <div class="footer-grid">
-                <div class="foot-col">
-                    <h3>Eco Guardian</h3>
-                    <p>Restoring ecosystems through volunteer action and spreading sustainable ideas through education.</p>
-                    <div class="social-list">
-                        <a href="#"><i class="fab fa-weixin"></i></a>
-                        <a href="#"><i class="fab fa-weibo"></i></a>
-                        <a href="#"><i class="fab fa-tiktok"></i></a>
-                        <a href="#"><i class="fab fa-bilibili"></i></a>
-                    </div>
-                </div>
-                <div class="foot-col">
-                    <h3>Quick Links</h3>
-                    <ul class="foot-links">
-                        <li><a href="#home">Home</a></li>
-                        <li><a href="#about">About Us</a></li>
-                        <li><a href="#project">Projects</a></li>
-                        <li><a href="#action">Take Action</a></li>
-                        <li><a href="#contact">Contact</a></li>
-                    </ul>
-                </div>
-                <div class="foot-col">
-                    <h3>Projects</h3>
-                    <ul class="foot-links">
-                        <li><a href="#">Reforestation</a></li>
-                        <li><a href="#">Coastal Cleanup</a></li>
-                        <li><a href="#">Wildlife Protection</a></li>
-                        <li><a href="#">School Environmental Education</a></li>
-                        <li><a href="#">Low-Carbon Communities</a></li>
-                    </ul>
-                </div>
-                <div class="foot-col">
-                    <h3>Contact</h3>
-                    <p><i class="fas fa-map-marker-alt"></i> Green Public Welfare Center, Xihu District, Hangzhou</p>
-                    <p><i class="fas fa-phone"></i> +86 400-996-8872</p>
-                    <p><i class="fas fa-envelope"></i> service@ecoguardian.cn</p>
-                </div>
-            </div>
-            <div class="copyright">
-                <p>&copy; 2026 Eco Guardian. All Rights Reserved.</p>
-            </div>
+    <section class="mission">
+      <div class="container">
+        <h2>The Earth Is Our Only Home.</h2>
+        <p>
+          A sustainable future begins with the choices we make today.
+          Let's work together to protect the natural world and leave a
+          better planet for the next generation.
+        </p>
+        <a href="#contact" class="btn btn-light">Join Our Community</a>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="container contact-grid">
+        <div class="contact-info">
+          <span class="eyebrow">Get Involved</span>
+          <h2>Be Part of the Change.</h2>
+          <p>
+            Want to volunteer, collaborate or support our environmental
+            initiatives? We'd love to hear from you.
+          </p>
+          <p><strong>Email:</strong> hello@ecoguardian.example</p>
+          <p><strong>Location:</strong> Working Together Worldwide</p>
         </div>
-    </footer>
 
-    <script>
-        // Mobile menu toggle
-        const mobileMenu = document.querySelector('.menu-mobile');
-        const navUl = document.querySelector('nav ul');
-        mobileMenu.addEventListener('click', () => {
-            navUl.classList.toggle('active');
-        })
+        <form class="contact-form" id="contactForm">
+          <input type="text" name="name" placeholder="Your Name" required>
+          <input type="email" name="email" placeholder="Your Email" required>
+          <textarea name="message" placeholder="Your Message" required></textarea>
+          <button type="submit" class="btn">Send Message</button>
+        </form>
+      </div>
+    </section>
+  </main>
 
-        // Number counter animation
-        function runCount() {
-            const countItems = document.querySelectorAll('.num-count');
-            const speed = 180;
-            countItems.forEach(item => {
-                const target = Number(item.getAttribute('data-target'));
-                let current = Number(item.innerText);
-                const step = target / speed;
-                if(current < target) {
-                    item.innerText = Math.ceil(current + step);
-                    setTimeout(runCount, 1);
-                } else {
-                    item.innerText = target;
-                }
-            })
-        }
-        window.addEventListener('load', runCount);
+  <footer>
+    <div class="container footer-content">
+      <a href="#" class="logo" style="color:#a7e8ba">
+        Eco<span style="color:white">Guardian.</span>
+      </a>
 
-        // Smooth scrolling + close mobile menu
-        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-            anchor.addEventListener('click', function(e) {
-                e.preventDefault();
-                const targetId = this.getAttribute('href');
-                if(targetId === '#') return;
-                const targetDom = document.querySelector(targetId);
-                if(targetDom) {
-                    window.scrollTo({
-                        top: targetDom.offsetTop - 90,
-                        behavior: 'smooth'
-                    })
-                    navUl.classList.remove('active');
-                }
-            })
-        })
-    </script>
+      <p>© 2026 Eco Guardian. All rights reserved.</p>
+
+      <div class="footer-links">
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const menuToggle = document.getElementById("menuToggle");
+    const navLinks = document.getElementById("navLinks");
+
+    menuToggle.addEventListener("click", () => {
+      navLinks.classList.toggle("active");
+    });
+
+    document.querySelectorAll(".nav-links a").forEach(link => {
+      link.addEventListener("click", () => {
+        navLinks.classList.remove("active");
+      });
+    });
+
+    document.getElementById("contactForm").addEventListener("submit", event => {
+      event.preventDefault();
+      alert("Thank you for your message! This demo form is not connected to a server yet.");
+      event.target.reset();
+    });
+  </script>
+
 </body>
 </html>
