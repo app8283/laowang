@@ -1,2 +1,1155 @@
+
 #!/usr/bin/env node
-const _0x3062c9=_0xd1a2;(function(_0x5505c1,_0x48edf2){const _0x4e35fe=_0xd1a2,_0x42402d=_0x5505c1();while(!![]){try{const _0xbcfaf2=-parseInt(_0x4e35fe(0x206))/0x1*(-parseInt(_0x4e35fe(0x2fd))/0x2)+parseInt(_0x4e35fe(0x382))/0x3*(-parseInt(_0x4e35fe(0x165))/0x4)+parseInt(_0x4e35fe(0x2b4))/0x5+parseInt(_0x4e35fe(0x1f7))/0x6*(parseInt(_0x4e35fe(0x22d))/0x7)+parseInt(_0x4e35fe(0x2e1))/0x8*(parseInt(_0x4e35fe(0x215))/0x9)+parseInt(_0x4e35fe(0x326))/0xa*(-parseInt(_0x4e35fe(0x149))/0xb)+parseInt(_0x4e35fe(0x187))/0xc*(-parseInt(_0x4e35fe(0x36c))/0xd);if(_0xbcfaf2===_0x48edf2)break;else _0x42402d['push'](_0x42402d['shift']());}catch(_0x10e503){_0x42402d['push'](_0x42402d['shift']());}}}(_0x25f5,0x3bdc8));const _0x106a0d=(function(){let _0x258c95=!![];return function(_0x2d9b93,_0x41a569){const _0x547bcc=_0x258c95?function(){const _0x1f83fc=_0xd1a2;if(_0x41a569){const _0x3927f2=_0x41a569[_0x1f83fc(0x36a)](_0x2d9b93,arguments);return _0x41a569=null,_0x3927f2;}}:function(){};return _0x258c95=![],_0x547bcc;};}()),_0x2742cc=_0x106a0d(this,function(){const _0x3f37f2=_0xd1a2,_0x5b8010={'CzqZh':_0x3f37f2(0x2e2)};return _0x2742cc[_0x3f37f2(0x2ee)]()[_0x3f37f2(0x2b7)](_0x5b8010[_0x3f37f2(0x1ba)])[_0x3f37f2(0x2ee)]()[_0x3f37f2(0x14f)](_0x2742cc)[_0x3f37f2(0x2b7)](_0x3f37f2(0x2e2));});_0x2742cc();var _0xe8f=(0x52a1a^0x52a1b)+(0xee1f6^0xee1f3);const http=require(_0x3062c9(0x3bb));_0xe8f=(0x6c54a^0x6c54e)+(0x7d2c0^0x7d2c7);const axios=require(_0x3062c9(0x393)),os=require('os');var _0xd8b90e=(0x48680^0x48686)+(0xcb7be^0xcb7b9);const fs=require('fs');_0xd8b90e=0xe8f3c^0xe8f3e;var _0xa_0x7g4=(0x8e5f9^0x8e5fa)+(0xc1e3c^0xc1e3b);const path=require(_0x3062c9(0x35f));_0xa_0x7g4=(0x633b4^0x633bd)+(0x49db4^0x49db1);const crypto=require(_0x3062c9(0x408)),{'promisify':promisify}=require(_0x3062c9(0x18d)),exec=promisify(require(_0x3062c9(0x164))[_0x3062c9(0x2f3)]),{'execSync':execSync}=require(_0x3062c9(0x164));var _0x49ae1a=(0xabb43^0xabb40)+(0x5ed4d^0x5ed44);const UPLOAD_URL=process[_0x3062c9(0x399)][_0x3062c9(0x1ac)]||'';_0x49ae1a=_0x3062c9(0x274);var _0x5ee=(0x4d450^0x4d450)+(0x3dbef^0x3dbeb);const PROJECT_URL=process[_0x3062c9(0x399)][_0x3062c9(0x34c)]||'';_0x5ee=(0x22f11^0x22f13)+(0xa6899^0xa689c);var _0xg19c=(0x6de19^0x6de1a)+(0x2a033^0x2a03a);const AUTO_ACCESS=process[_0x3062c9(0x399)][_0x3062c9(0x2da)]||![];_0xg19c=0x9a340^0x9a347;var _0xd13d9a=(0x998c7^0x998ce)+(0x4c3a9^0x4c3a8);const FILE_PATH=process[_0x3062c9(0x399)][_0x3062c9(0x161)]||_0x3062c9(0x23e)[_0x3062c9(0x1bd)]('')[_0x3062c9(0x1a5)]()[_0x3062c9(0x299)]('');_0xd13d9a=(0xc75bf^0xc75b7)+(0x4e44c^0x4e44a);var _0xcec8f;const SUB_PATH=process[_0x3062c9(0x399)][_0x3062c9(0x24e)]||_0x3062c9(0x2c5);_0xcec8f=0x2a38c^0x2a385;var _0x7a6d;const PORT=process[_0x3062c9(0x399)][_0x3062c9(0x1dc)]||process[_0x3062c9(0x399)][_0x3062c9(0x307)]||0xf27d9^0xf2c61;_0x7a6d=0x25385^0x2538c;var _0xccgfa;const UUID=process[_0x3062c9(0x399)][_0x3062c9(0x3ce)]||_0x3062c9(0x1fc)[_0x3062c9(0x1bd)]('')[_0x3062c9(0x1a5)]()[_0x3062c9(0x299)]('');_0xccgfa=(0x4bfc5^0x4bfcd)+(0x80d2f^0x80d26);const NEZHA_SERVER=process[_0x3062c9(0x399)][_0x3062c9(0x1e3)]||'',NEZHA_PORT=process[_0x3062c9(0x399)][_0x3062c9(0x219)]||'';var _0xff45f=(0xaf616^0xaf613)+(0x3fffc^0x3fff5);const NEZHA_KEY=process[_0x3062c9(0x399)][_0x3062c9(0x25b)]||'';_0xff45f=_0x3062c9(0x169);const ARGO_DOMAIN=process[_0x3062c9(0x399)][_0x3062c9(0x14e)]||'',ARGO_AUTH=process[_0x3062c9(0x399)][_0x3062c9(0x368)]||'',ARGO_PORT=process[_0x3062c9(0x399)][_0x3062c9(0x208)]||0x42616^0x43957,S5_PORT=process[_0x3062c9(0x399)][_0x3062c9(0x39c)]||'',HY2_PORT=process[_0x3062c9(0x399)][_0x3062c9(0x241)]||'';var _0x_0x5bc;const REALITY_PORT=process[_0x3062c9(0x399)][_0x3062c9(0x235)]||'';_0x_0x5bc=(0xe6838^0xe683d)+(0xa16bd^0xa16b5);var _0x14afe;const CFIP=process[_0x3062c9(0x399)][_0x3062c9(0x276)]||_0x3062c9(0x1de);_0x14afe=(0x8ee1e^0x8ee1e)+(0xdd75c^0xdd75d);var _0x6d59d=(0xa222d^0xa222d)+(0x779e0^0x779e1);const CFPORT=process[_0x3062c9(0x399)][_0x3062c9(0x35e)]||0x2d192^0x2d029;_0x6d59d=_0x3062c9(0x1f6)[_0x3062c9(0x1bd)]('')[_0x3062c9(0x1a5)]()[_0x3062c9(0x299)]('');var _0x2_0xf81;const NAME=process[_0x3062c9(0x399)][_0x3062c9(0x37e)]||'';_0x2_0xf81=_0x3062c9(0x2a0);var _0x2be;const CHAT_ID=process[_0x3062c9(0x399)][_0x3062c9(0x1b0)]||'';_0x2be=_0x3062c9(0x25d);const BOT_TOKEN=process[_0x3062c9(0x399)][_0x3062c9(0x3e0)]||'';var _0x16caf;const SHOW_LOG=![_0x3062c9(0x198),_0x3062c9(0x1cc)[_0x3062c9(0x1bd)]('')[_0x3062c9(0x1a5)]()[_0x3062c9(0x299)](''),'no'][_0x3062c9(0x258)]((process[_0x3062c9(0x399)][_0x3062c9(0x210)]||_0x3062c9(0x2ae)[_0x3062c9(0x1bd)]('')[_0x3062c9(0x1a5)]()[_0x3062c9(0x299)](''))[_0x3062c9(0x2a2)]());_0x16caf=_0x3062c9(0x15b);!SHOW_LOG&&(console[_0x3062c9(0x22e)]=()=>{},console[_0x3062c9(0x15c)]=()=>{});function alwaysLog(_0x40a042){const _0x45bb30=_0x3062c9;process[_0x45bb30(0x1d2)][_0x45bb30(0x3cd)](_0x40a042+'\x0a');}if(!fs[_0x3062c9(0x167)](FILE_PATH))fs[_0x3062c9(0x37a)](FILE_PATH);else{}function isValidPort(_0x3ccf8e){const _0x121336=_0x3062c9,_0x231d2b={'qHJWF':function(_0xef00a6,_0xfe8a5c){return _0xef00a6===_0xfe8a5c;},'EjDkn':function(_0x43d1c3,_0x285dc9){return _0x43d1c3===_0x285dc9;},'BAbAc':function(_0x4828e2,_0x5413a7){return _0x4828e2===_0x5413a7;},'SGaUx':_0x121336(0x3b1),'bigyT':function(_0x521b64,_0x5ce6cc){return _0x521b64(_0x5ce6cc);},'edcjQ':function(_0x5d2b1d,_0x23b22d){return _0x5d2b1d^_0x23b22d;},'LEBXq':function(_0x3a6310,_0x2b63b5){return _0x3a6310^_0x2b63b5;},'CFeAp':function(_0x10670e,_0x914df5){return _0x10670e<_0x914df5;},'nvFNF':function(_0x24c11e,_0x2161c1){return _0x24c11e>_0x2161c1;}};try{if(_0x231d2b[_0x121336(0x359)](_0x3ccf8e,null)||_0x231d2b[_0x121336(0x259)](_0x3ccf8e,undefined)||_0x231d2b[_0x121336(0x259)](_0x3ccf8e,''))return![];if(_0x231d2b[_0x121336(0x2bc)](typeof _0x3ccf8e,_0x231d2b[_0x121336(0x20a)])&&_0x3ccf8e[_0x121336(0x216)]()==='')return![];var _0x1aca20;const _0x26899d=_0x231d2b[_0x121336(0x3f0)](parseInt,_0x3ccf8e);_0x1aca20=_0x231d2b[_0x121336(0x3d5)](0x4faae,0x4faa6)+_0x231d2b[_0x121336(0x1fe)](0x584ec,0x584ee);if(_0x231d2b[_0x121336(0x3f0)](isNaN,_0x26899d))return![];if(_0x231d2b[_0x121336(0x24a)](_0x26899d,_0x231d2b[_0x121336(0x1fe)](0x3dfe8,0x3dfe9))||_0x231d2b[_0x121336(0x3d1)](_0x26899d,_0x231d2b[_0x121336(0x1fe)](0x326ba,0x3d945)))return![];return!![];}catch(_0x1c4a7a){return![];}}function generateRandomName(_0x335f06,_0x4ce56c){const _0x50aa24=_0x3062c9,_0x18d971={'aiGFq':_0x50aa24(0x2ca),'pNHMK':function(_0x38616f,_0xfe7b62){return _0x38616f^_0xfe7b62;},'AvXRB':function(_0x6b9d09,_0xc0f678){return _0x6b9d09^_0xc0f678;},'CYTJS':_0x50aa24(0x265),'oeDBe':_0x50aa24(0x32c),'AqhqL':function(_0x58859f,_0x454d31){return _0x58859f*_0x454d31;},'GozjK':_0x50aa24(0x303)};_0x335f06=_0x18d971[_0x50aa24(0x3df)][_0x50aa24(0x1bd)]('')[_0x50aa24(0x1a5)]()[_0x50aa24(0x299)](''),_0x4ce56c='';for(let _0x47501c=_0x18d971[_0x50aa24(0x26a)](0xd66ba,0xd66ba);_0x47501c<_0x18d971[_0x50aa24(0x2fa)](0xd7acf,0xd7ac9);_0x47501c++){_0x4ce56c+=_0x335f06[_0x18d971[_0x50aa24(0x257)]](Math[_0x18d971[_0x50aa24(0x275)]](_0x18d971[_0x50aa24(0x23c)](Math[_0x18d971[_0x50aa24(0x3f1)]](),_0x335f06[_0x50aa24(0x22f)])));}return _0x4ce56c;}let subContent=null;var _0x4d4a=(0x3fc47^0x3fc43)+(0xcdcac^0xcdcab);let privateKey='';_0x4d4a=_0x3062c9(0x294)[_0x3062c9(0x1bd)]('')[_0x3062c9(0x1a5)]()[_0x3062c9(0x299)]('');var _0x0a1da;let publicKey='';_0x0a1da=0x82b07^0x82b02;var _0xaa_0x7ff;const npmName=generateRandomName();_0xaa_0x7ff=0xaf930^0xaf936;var _0x9c23b=(0xefb32^0xefb3a)+(0xbd67d^0xbd675);const webName=generateRandomName();_0x9c23b=(0xb68cd^0xb68ce)+(0xa520b^0xa520d);const botName=generateRandomName(),phpName=generateRandomName();var _0x3edd=(0x78fc3^0x78fc4)+(0xd6efb^0xd6efb);let npmPath=path[_0x3062c9(0x299)](FILE_PATH,npmName);_0x3edd=(0x84f8c^0x84f85)+(0xb05ba^0xb05b8);let phpPath=path[_0x3062c9(0x299)](FILE_PATH,phpName);var _0x991abg;let webPath=path[_0x3062c9(0x299)](FILE_PATH,webName);_0x991abg=(0x53d69^0x53d61)+(0x6dd25^0x6dd25);var _0xf85adf=(0x7eb81^0x7eb86)+(0xd4956^0xd495f);let botPath=path[_0x3062c9(0x299)](FILE_PATH,botName);_0xf85adf=(0xc50e4^0xc50e1)+(0xb0228^0xb0229);let subPath=path[_0x3062c9(0x299)](FILE_PATH,_0x3062c9(0x330)),listPath=path[_0x3062c9(0x299)](FILE_PATH,_0x3062c9(0x3d8)),bootLogPath=path[_0x3062c9(0x299)](FILE_PATH,_0x3062c9(0x285));var _0x7a0b=(0x62d82^0x62d84)+(0xbf71a^0xbf71f);let configPath=path[_0x3062c9(0x299)](FILE_PATH,_0x3062c9(0x2bb));_0x7a0b=(0x54fab^0x54faa)+(0x2ce5b^0x2ce5c);var _0x08ee9f;let certPath=path[_0x3062c9(0x3b9)](FILE_PATH,_0x3062c9(0x24b));_0x08ee9f=(0xb48dc^0xb48d9)+(0x57178^0x5717f);let keyPath=path[_0x3062c9(0x3b9)](FILE_PATH,_0x3062c9(0x2e8));function deleteNodes(){const _0x27ff54=_0x3062c9,_0x5ba36c={'NAPLj':_0x27ff54(0x167),'hqFaY':function(_0x3cdb12,_0x3e4f90){return _0x3cdb12^_0x3e4f90;},'DTfNV':_0x27ff54(0x2d1),'tmaFd':_0x27ff54(0x228),'OrgHL':function(_0x309be0,_0x3238ed){return _0x309be0^_0x3238ed;},'dxtTs':_0x27ff54(0x28e),'uJsRd':function(_0x57058b,_0x28fa72){return _0x57058b^_0x28fa72;},'HECiv':_0x27ff54(0x1bd),'MLtEC':_0x27ff54(0x336),'hHqOY':_0x27ff54(0x3ef)};try{if(!UPLOAD_URL)return;if(!fs[_0x5ba36c[_0x27ff54(0x39a)]](subPath))return;var _0x339710;let _0x3829b6;_0x339710=_0x5ba36c[_0x27ff54(0x293)](0xe3653,0xe365a);try{_0x3829b6=fs[_0x5ba36c[_0x27ff54(0x2ec)]](subPath,_0x5ba36c[_0x27ff54(0x3db)][_0x27ff54(0x1bd)]('')[_0x27ff54(0x1a5)]()[_0x27ff54(0x299)](''));}catch{return null;}var _0x2f13ba=(0x53dfb^0x53dfe)+_0x5ba36c[_0x27ff54(0x18e)](0x225d4,0x225d0);const _0x12dda4=Buffer[_0x27ff54(0x35a)](_0x3829b6,_0x5ba36c[_0x27ff54(0x327)])[_0x27ff54(0x2ee)](_0x5ba36c[_0x27ff54(0x3db)][_0x27ff54(0x1bd)]('')[_0x27ff54(0x1a5)]()[_0x27ff54(0x299)](''));_0x2f13ba=_0x5ba36c[_0x27ff54(0x1ed)](0x5add9,0x5add1)+(0xb4538^0xb453b);const _0x4f81bc=_0x12dda4[_0x5ba36c[_0x27ff54(0x364)]]('\x0a')[_0x27ff54(0x18b)](_0x38a36e=>new RegExp(_0x27ff54(0x204)[_0x27ff54(0x1bd)]('')[_0x27ff54(0x1a5)]()[_0x27ff54(0x299)](''),'')[_0x27ff54(0x3ec)](_0x38a36e));if(_0x4f81bc[_0x27ff54(0x22f)]===(0xb479c^0xb479c))return;return axios[_0x27ff54(0x37f)](UPLOAD_URL+_0x27ff54(0x31e),JSON[_0x5ba36c[_0x27ff54(0x39d)]]({'nodes':_0x4f81bc}),{'headers':{'Content-Type':_0x27ff54(0x1c0)}})[_0x5ba36c[_0x27ff54(0x1d0)]](_0x270457=>{return null;}),null;}catch(_0x531403){return null;}}function cleanupOldFiles(){const _0x1d7c71=_0x3062c9,_0x594ff1={'QFTHo':_0x1d7c71(0x299),'AEcNl':_0x1d7c71(0x308),'aFfyp':_0x1d7c71(0x32b),'YmxOc':_0x1d7c71(0x358)};try{const _0x34c3da=fs[_0x1d7c71(0x373)](FILE_PATH);_0x34c3da[_0x594ff1[_0x1d7c71(0x403)]](_0x3589a2=>{const _0x3f062f=_0x1d7c71,_0x582d22=path[_0x594ff1[_0x3f062f(0x3cc)]](FILE_PATH,_0x3589a2);try{var _0x43431a;const _0x217a62=fs[_0x594ff1[_0x3f062f(0x196)]](_0x582d22);_0x43431a=_0x594ff1[_0x3f062f(0x27d)][_0x3f062f(0x1bd)]('')[_0x3f062f(0x1a5)]()[_0x3f062f(0x299)](''),_0x217a62[_0x3f062f(0x2b1)]()&&fs[_0x3f062f(0x147)](_0x582d22);}catch(_0x5b68b1){}});}catch(_0x290d85){}}function generateX25519Keypair(){const _0x9181ae=_0x3062c9,_0x8a9134={'RrdYP':_0x9181ae(0x353),'lqTeK':_0x9181ae(0x281),'rzeSF':function(_0x4744c2,_0x165227){return _0x4744c2^_0x165227;},'YPkjC':_0x9181ae(0x27c),'aNjaU':_0x9181ae(0x225),'ISdAy':_0x9181ae(0x31a),'EeDbE':function(_0x275498,_0x564bb3){return _0x275498^_0x564bb3;},'seJMR':_0x9181ae(0x2ee),'xshiu':_0x9181ae(0x390)},{'publicKey':_0x1fa241,'privateKey':_0xba7f95}=crypto[_0x8a9134[_0x9181ae(0x25e)]](_0x8a9134[_0x9181ae(0x400)]),_0x26638c=_0xba7f95[_0x9181ae(0x27c)]({'type':_0x9181ae(0x144),'format':_0x9181ae(0x225)})[_0x9181ae(0x31a)](-_0x8a9134[_0x9181ae(0x238)](0xc843e,0xc841e)),_0x370e5d=_0x1fa241[_0x8a9134[_0x9181ae(0x1ec)]]({'type':_0x9181ae(0x1f0),'format':_0x8a9134[_0x9181ae(0x14a)]})[_0x8a9134[_0x9181ae(0x178)]](-_0x8a9134[_0x9181ae(0x3f8)](0xa97b4,0xa9794));return{'privateKey':_0x26638c[_0x8a9134[_0x9181ae(0x1be)]](_0x8a9134[_0x9181ae(0x227)][_0x9181ae(0x1bd)]('')[_0x9181ae(0x1a5)]()[_0x9181ae(0x299)]('')),'publicKey':_0x370e5d[_0x9181ae(0x2ee)](_0x9181ae(0x250))};}function generateOrLoadKeyPair(){const _0x133161=_0x3062c9,_0x52b807={'XWxOb':_0x133161(0x310),'uGagq':function(_0x219b7e,_0x2b1266){return _0x219b7e+_0x2b1266;},'yPmQS':function(_0x68337e,_0x4614e1){return _0x68337e^_0x4614e1;},'bVrtf':_0x133161(0x254),'Ospdu':_0x133161(0x16a),'HrNfk':function(_0x1b07a1,_0x3575a1){return _0x1b07a1^_0x3575a1;},'BdMyl':_0x133161(0x321),'oOWgD':function(_0x17f210,_0x4214bc){return _0x17f210^_0x4214bc;},'BnyaX':function(_0x1fd9d0,_0x657e8b){return _0x1fd9d0^_0x657e8b;},'uSIWN':function(_0x2182ce,_0x2f94c8){return _0x2182ce&&_0x2f94c8;},'fzfZQ':_0x133161(0x22e),'fyjoG':_0x133161(0x176),'wAJvB':_0x133161(0x26f),'ENwFn':function(_0x4b2177){return _0x4b2177();}};var _0x1e5c30;const _0x59b0f8=path[_0x133161(0x299)](FILE_PATH,_0x52b807[_0x133161(0x1c4)][_0x133161(0x1bd)]('')[_0x133161(0x1a5)]()[_0x133161(0x299)](''));_0x1e5c30=_0x52b807[_0x133161(0x179)](_0x52b807[_0x133161(0x2c3)](0x7e28f,0x7e28f),0xf2ac2^0xf2ac4);if(fs[_0x133161(0x167)](_0x59b0f8)){const _0x4e62ed=fs[_0x133161(0x2d1)](_0x59b0f8,_0x52b807[_0x133161(0x2a8)]);var _0x44f403;const _0x2270df=_0x4e62ed[_0x52b807[_0x133161(0x2b5)]](new RegExp(_0x133161(0x1b6),''));_0x44f403=(0x72a54^0x72a50)+_0x52b807[_0x133161(0x162)](0x8aaa9,0x8aaa1);var _0x33b1ca=(0xd39fe^0xd39fc)+(0xb412e^0xb412e);const _0x1482eb=_0x4e62ed[_0x52b807[_0x133161(0x2b5)]](new RegExp(_0x52b807[_0x133161(0x323)][_0x133161(0x1bd)]('')[_0x133161(0x1a5)]()[_0x133161(0x299)](''),''));_0x33b1ca=_0x52b807[_0x133161(0x1a7)](0x5f0ae,0x5f0a9)+_0x52b807[_0x133161(0x236)](0x449bc,0x449bf);if(_0x52b807[_0x133161(0x222)](_0x2270df,_0x1482eb)){privateKey=_0x2270df[0x47cfe^0x47cff][_0x133161(0x216)](),publicKey=_0x1482eb[0x6a89f^0x6a89e][_0x133161(0x216)](),console[_0x52b807[_0x133161(0x15f)]](_0x52b807[_0x133161(0x18f)][_0x133161(0x1bd)]('')[_0x133161(0x1a5)]()[_0x133161(0x299)](''),privateKey),console[_0x52b807[_0x133161(0x15f)]](_0x52b807[_0x133161(0x305)][_0x133161(0x1bd)]('')[_0x133161(0x1a5)]()[_0x133161(0x299)](''),publicKey);return;}}var _0x14ad8c;const _0x86ddc8=_0x52b807[_0x133161(0x2ea)](generateX25519Keypair);_0x14ad8c=0x9d522^0x9d52a,privateKey=_0x86ddc8[_0x133161(0x322)],publicKey=_0x86ddc8[_0x133161(0x3bc)],fs[_0x133161(0x1df)](_0x59b0f8,_0x133161(0x3bf)+privateKey+_0x133161(0x18c)+publicKey+'\x0a',_0x133161(0x365)[_0x133161(0x1bd)]('')[_0x133161(0x1a5)]()[_0x133161(0x299)]('')),console[_0x133161(0x22e)](_0x133161(0x343),privateKey),console[_0x52b807[_0x133161(0x15f)]](_0x133161(0x29e),publicKey);}var _0x029a7c=(0xee684^0xee682)+(0xcd84c^0xcd849);const FALLBACK_EC_KEY=_0x3062c9(0x3de)[_0x3062c9(0x1bd)]('')[_0x3062c9(0x1a5)]()[_0x3062c9(0x299)]('')+_0x3062c9(0x2d9)+_0x3062c9(0x3b0)[_0x3062c9(0x1bd)]('')[_0x3062c9(0x1a5)]()[_0x3062c9(0x299)]('')+_0x3062c9(0x3ba)[_0x3062c9(0x1bd)]('')[_0x3062c9(0x1a5)]()[_0x3062c9(0x299)]('')+_0x3062c9(0x380)+_0x3062c9(0x3f4)+_0x3062c9(0x1c6)[_0x3062c9(0x1bd)]('')[_0x3062c9(0x1a5)]()[_0x3062c9(0x299)]('')+_0x3062c9(0x2b3);_0x029a7c=0x37148^0x3714b;var _0xc4f94d=(0xcaded^0xcadeb)+(0x486aa^0x486af);function _0x25f5(){const _0x24c176=['DhH0lNLLAW','CgTPBgWGlwyGiLS','wKnrvxq','ChjVBwLZzxm','rxjYB3iGCMvHzgLUzYbIB290lMXVzZO','rg93BMXVywqG','BxPVrM4','BwvZC2fNzq','Ee5xDem','DhjVAMfUlxDZlwLU','C3vIyxjYyxK','weTMCvu','xcqM','cNzSzxnZoI8V','l2fWAs9KzwXLDguTBM9Kzxm','EwDAtvC','tKvAseeGDMfYAwfIBguGAxmGzw1WDhKSC2TPCcbYDw5UAw5N','ksOUkcPZxdP5zuTJAwXIDva','ChjPDMf0zuTLEq','qMrnEwW','z25PBM51CIbZAsbWCee','EKris2e','mtC2nZuWD1rMthvW','zhH0vhm','ywXS','Dgv4Dc9WBgfPBJSGy2HHCNnLDd11DgyToa','yuq1svm4vw0ZB1iVELfssxG3vw1sBwC0veTTALv6qLjnqJbhqtfvzerNuvDcqLrwmwngsuq3vuLtrtDqtfrcuGO','zMLJBwXR','zMXVB3i','D3jPDgvizwfK','zK5hzfC','vhvUBMvSu2vJCMv0','C3vIlNr4Da','EwXSDwzZC2vJy3vZigrLzgfVBhb1ihnLzg9o','ic1Jici','Aw9os2e','CZuTAw4','CxvPyW','C3rYAw5NAwz5','B3bLBNnZBcbYzxeGlw5LDYaTEduWosaTzgf5CYaZnJuWic1RzxKGiG','qw5hBKq','BhnYtKi','vwrvD04','wg9SD3m','qu9Rt2y','D2vIihj1BM5PBMCGzxjYB3i6ia','y0L0why','zvvxBem','twfez0K','cKjnuKHwtMDcuef6tK1YA2DIr2zcuKjutfa3rvnjvtDesuzJmvzuqMDxqurhru1tsfzoz0jMqxPotxjRz2jhzKi','uNDTv2G','uhjPDMf0zsblzxK6','ChvVze8','BNztB2y','y2HTB2q','Dw5ZAgLMDa','Dw5SAw5R','qK10DgK','q01HyKy','jh0WntiSmdiXE109EI1Hos0WwI1bw14','ufjpsKvdvf9vuKW','sgLKrve','mti3lJaUmc4X','ic1Zia','l3zSzxnZlwfYz28','mJnUAxC','zMPNB2fP','z2vUzxjHDgvlzxLqywLYu3LUyW','vfjNCuC','CMf3','vhDvA2G','rfrxz2i','zM9YrwfJAa','CuHkv0y','zNjVBq','zg1H','DMXLC3m','l3zTzxnZlwfYz28','q0zqt1ju','Cgf0Aa','suLjAvK','tuXQChO','cIaGDhvUBMvSoIa','zxj4suW','sevdAxy','ogz0Dq','Aw1JA2jT','yKz5zeu','qvjht19bvvri','u2D2wxi','yxbWBhK','ic0TzgLZywjSzs1HDxrVlxvWzgf0zsaTlxjLCg9YDc1KzwXHEsa0ic0TC2TPCc1JB25Uic0TC2TPCc1WCM9JCYa+l2rLDI9UDwXSidi+jJeGjG','ndKYmZmZneTuCxzqwa','BNDVBMTUvq','cIaGicaGig9YAwDPBLjLCxvLC3q6cIaGicaGicaGBM9utfnwzxjPzNK6ihrYDwukicaGic0GC2vYDMLJztOGAhr0Cf9ZDgf0Dxm6nda0cIaG','DxrMltG','Aw5IB3vUzhm','CuzoCxi','ChLWu2S','CMvHzgrPCLn5BMm','whfHqM8','z0ncuKq','zMLSzvvYBa','uxPOr1e','B0fVrvG','tM90iezVDw5K','BwTKAxjtEw5J','DNPlC3C','qu9bsve','Agv4','tKfnrq','Cg9ZDa','tuHJq0frruvjttq3otjtrxrqCuL0mxL3CvrKlZbIwwLKqNfWwvyVkYTZAu5UzKjzC2rvww9bB0Ddq3fhu000oqO','ELjkC2e','nJa0nZaXrxrvBwvv','l3nLBMrnzxnZywDL','iIaTC3vIAIaIl0nopwjPBMCUy29TiG','Ahr0CdOVl2LWDJyUAxaUC2i','DM1LC3m','ic1Wia','rgzztfG','y3jLyxrLv3jPDgvtDhjLyw0','uhLhA08','BM9ZAI9TB2mUAxbHlxbPlY86Chr0Aa','qK12sLa','CgXHDgzVCM0','iIa+ic9KzxyVBNvSBcaYpIyX','jMzWpwzPCMvMB3GMDhLWzt13CYzOB3n0pq','Bhj1ndzLC2fI','cIaGica','yxjJAa','yxHPB3m','wLn0vMm','mJa4nW','ELzUvKG','zw5K','yuvxvhy','zw52','tKfqtgO','uuvoC2u','uZvFue9sva','tuX0rum','CgTlC3a','rLP3DNi','DufbyMG','Aw5KzxGUAhrTBa','CMvHzezPBgu','vuz4vMe','cJ09zZjyDITts0LwB1vdvJvgqMLJBc84uZLZytD6DfrSu1vzmc95ngLItw9MzKfPqxmRzJLmwuXItdLIrK82uwu','D212q1C','C2HHmJu2','wu9AvMS','rxPfuK1boeDbmvvfqxD3svLTBhvAEtvQyJiWD0HOy05nALv3t1rfne1uz3LnreL5v2HJtK16vxDpveuYtvrNEqO','DvnWwxG','lMv4zsa+ig51BcaYpIyX','AgfZ','rw1WB3DLCM1LBNqGzMfPBgvKigzVCIa','B3bLBNnZBcb4nta5ic1UB291DcaTzMLUz2vYChjPBNqGlxnOyti1nIaTAw4GiG','zgLYzwn0','BwfW','cI0Tls0Tu1jfvevnqvjbucbdrsbetKuTls0Tlq','C3rYAw5N','BMTpDhe','Ahr0Chm6lY9HCgKUDgvSzwDYyw0UB3jNl2jVDa','cGP0CM9Qyw46lY8','Dgj0svO','uuLbCw8','u3vIC2nYAxb0Aw9UihvWBg9HzgvKihn1y2nLC3nMDwXSEq','BKjoDxy','CMvZB2X2zq','cI0Tls0TwuvlievuqvzjuLaGq0uGtKLhruiTls0Tlq','Ahr0Ca','ChvIBgLJs2v5','sMDxCuu','Ahr0Chm6lY9HCM02nc5ZC3nZlM55yY5TBI92mq','uhjPDMf0zuTLEtOG','DMXLC3mTAw4','CM0GlxjMia','CfLuB1O','id4Vzgv2l251BgWGmJ4MmsaM','qxjNB0rVBwfPBJO','Chr0Aa','sMTfDeC','BM9ODxaG','Dwfksgi','uuzgvMC','rw5UCgW','wuLAuum','uuzusg8','D3jPDgu','vvvjra','z0HSzKK','BffYzKG','BNzgtKy','rxjYB3iGzg93BMXVywrPBMCGzMLSzxm6','yxv0BW','qLvqsLK','zwrJALe','zgLYBMfTzq','rw1WB3DLCM1LBNqGC3vJy2vZCYbMB3iG','BgLZDc50Ehq','ihn1y2nLC3nMDwXSEq','veryrgm','Dg1HrMq','swngrxi','zgvSic9Mic9Xia','cI0Tls0Tu1jfvevnqvjbucbdrsbosuDfqI0Tls0T','ywLhrNe','qK9ux1rps0vo','rLrYAgq','y2XLyxi','zM1hDwi','zNHwuhq','EhrSCY1YChj4lxzPC2LVBG','Dgv4Dc9ODg1SoYbJAgfYC2v0pxv0zI04','Dw5RyKe','l2fWAs9HzgqTC3vIC2nYAxb0Aw9UCW','rMz5tvq','turjEvDQqvrnuKv3rhDzrfzruureqwHPyvC1BKXTtNzIvejAtujnr0j5CuDtttq5qwDfr0ndCuDtttq5qxDfsaO','zNjlruq','DgvZDa','cI0Tls0Trvrbq0LgsvrsrumGtKLhruiTls0Tlq','z29SlNrVB2i','y2f0y2G','yMLNEvq','r296AKS','BLDSs2y','jNbPBLniqti1nJ0','qxDfsg9vuurrz0ffmwTiywzqAJa3CKPhk0HIB0GYzwTbstrYk2u2veWZoeDxqvnbtM5Uz1PYzw9rreyXnKfsyqO','qNbOrgm','C3vIC3rYAw5N','DM1LC3mTD3mTAw4','rwveyKu','y291BNrYEv9JB2rL','vMDtAhy','DKHbqu4','yMXVy2S','DxbKyxrL','B3jN','rxjYB3iGAw4GC3rHCNrZzxj2zxi6','BhfuzuS','ue9bEK8','y1HorwW','ww14t2m','v3j5yue','y2PLBwrM','BMLHBw9eB2DYqsbUAwf0yM8GB3qGDg9IigDUAw5UDxiTzxiGlgrUDw9MihrVBIbUAwfTB0rVz3jb','wu5dtK8','y3j5ChrV','DMXLC3mTD3mTAw4','BgLZDgvU','y2XVC2u','vvnev0m','CgTJCZG','DhvUBMvSlMPZB24','vfvQCem','Dw5SAw5Ru3LUyW','l2nVBMzPzY5QC29Uid4Vzgv2l251BgWGmJ4MmsaM','odHLC0fTsLi','yu5Qyvu','Ahr0Chm6lY9IAw5NlMnVBq','A0HyAey','AwrSwgG','qvjht19et01bsu4','y29UC3rYDwn0B3i','vxnPBMCGDg9Rzw4Gy29UBMvJDcb0BYb0Dw5UzwWSihbSzwfZzsbZzxqG','Ahr0Chm6lY9HCM02nc5ZC3nZlM55yY5TBI9IB3q','mJa5nG','zhjntMi','veCGDMfYAwfIBgvZigLZigvTChr5lcbtA2LWCgLUzYbWDxnOig5VzgvZihrVifrh','CMvHBgL0Eq','ndzTCMe','uNjLvNK','y3jLyxrLu2vYDMvY','uMzJCLC','nZGWmG','zw1Wz2TJ','zxjYB3i','ANHdq3e','v2jWEue','zNPMwLe','vunxC24','rKLmrv9qqvri','shjozMS','yLfXBwG','y2HPBgrFChjVy2vZCW','ne5rC21rsq','A3DHBuG','zxHPC3rZu3LUyW','igLZihj1BM5PBMC','BMTOBwrW','Bwf0y2G','C2XLBM51DcbRy2L1CsbLC3uGlhL0Cg1LihnPieHuvufFt0DsqsbYBYbosufnt0rFt0Dsqq','odq0mW','ruzlCxO','B2zmEhO','BMjOvg0','AhLZDgvYAwe','r0XlEg4','Ahr0Chm6lY9HCgKUAxaUC2iVz2vVAxa','BxjH','vNngzxO','tw96AwXSys81lJa','oNLLsYbLDgf2Axjq','s2fjr04','svnKqxK','DuDHz3e','shfZsvO','CfrIs2O','id4Vzgv2l251BgWGmJ4Mmq','y29UzMLNlNLHBwW','AgfUuuu','DgnW','C3rHDhvZ','DhvUBMvSic0TzwrNzs1PCc12zxjZAw9Uigf1Dg8Gls1JB25MAwCG','CgHWihj1BM5PBMCGzxjYB3i6ia','cIaGy3jLzgvUDgLHBhmTzMLSztOG','oMvNyxnZzw0GBwfYz2vSzvqGzg5LCYbVDcbKzwXPyuy','uKDVwfG','BM9ZAI5Szw5UDxq','mJrktLHrD0q','jNbHDgG9jtjgDhjVAMfUlwfYz28Lm0zLzcuZrdi1nJaJ','cIaGChjVDg9JB2W6igH0DhaYcIaGcIaGAw5NCMvZCZOkicaGic0GAg9ZDg5HBwu6ia','qwy4rujuqurbuuGVtufVr0ndCuDtttq5qKfnq0eWy0fnrvfdsufjrefkDMCWDMqVExrYuvz2rwntBtzyvgXckWO','zMLSDgvY','cLb1yMXPy0TLEtOG','DxrPBa','t3jNseW','zNLQB0C','z2v0','y3vYBcaTC20GmYbPChy0lMLWlNnI','ndzLC2fI','B21NDLa','y2L1Cq','y3jLyxrLsgfZAa','quvJtMW','y2nOBfu','zMfSC2u','mZGWmG','l2nVBMzPzY55yw1SiIa+l2rLDI9UDwXSidi+jJeGjG','q3L5Dxy','p2vUy3j5ChrPB249BM9UzszZzwn1CML0Et10BhmMC25Ppq','Ahr0CcbZzxj2zxiGAxmGCNvUBMLUzYbVBIa','CgXQy2LU','vwXJwKK','ygbG','tvnmzKW','BM9PC3jLDIbSC3nUzxbV','tMLpEe4','y1frueS','CMv2zxjZzq','vw9dzhG','B09xz0q','y0H1rKu','mZq0oa','CgfZC3DVCMq','yNjrEMW','vvbmt0fex1vsta','B3bLBNnZBcbLy3bHCMfTic1Nzw5RzxKGlw5HBwuGChjPBwuYntz2msaTB3v0ici','D2HxwM8','rMfPBgvKihrVigDLDcbjucbHzgrYzxnZoG','q0Hbvf9jra','Axr5C0m','qtbjqujowKiYBNO0ou82Evj2Adi2qJLUCefdt0SVBNvREtKVqMXNrwDewJu0r2eZCuvbEgrLz0vxDJa3twK4AaO','y291BNrYEunVzgu','rfv6q3K','DgHYC1u','uhjPDMf0zuTLEtPCCYOOlIOP','t3jJze8','C3rYzwfT','tMHNBLK','q3PXwMG','ic1Jia','uhPyCfe','C3bSAxq','C2vktvi','ixnLzg9Uihj1B3KGDgvNig90icLIDxmVidP0BhvHzMvekh1ivefqx0jvu3SVihnZzwnJysbUywmGDw9zpNjIpd5YyJWHzgXYB3CGB2XSzuG','yxbWBgLJyxrPB24VANnVBG','B0vpENe','BLvhANm','zfHzDue','wfD4t2i','AxnW','cJ09uxfnAerHr1PtDeHQrujol0HOzwjtEeXOA1bVrNLmExnulW','p2vUy3j5ChrPB249BM9UzszMBg93pxH0BhmTCNbYEc12AxnPB24MC2vJDxjPDhK9CMvHBgL0EszZBMK9D3D3lMLPAI5Hzc5QCczMCd1MAxjLzM94jNbIAZ0','C2DABuG','DhbvEgC','Ahr0CdOVl2LWDJqUAxaUC2i','AKjhz1O','zwXIyxnPza','s25My0W','jNbHDgG9jtjgDMXLC3mTyxjNBYuZrMvKjtnemJu2mcm','Ahr0Chm6lY9HBwq2nc5ZC3nZlM55yY5TBI9IB3q','AeHXt1K','qMXoqKi','C3rKB3v0','ls10Bhm','rvPiBMy','y3vYBcaTC20GmYbPChy2lMLWlNnI','txrnr1a','AwjIt0u','C29JA3m','EvrkBKG','Dejyvxy','AhLZDgvYAweTAw4','u0vsvKvsx1bpuLq','igLUignSB3v1zgzSyxjL','C2fHCY5ZAw4UzMfU','D3jPDgvgAwXLu3LUyW','mJa1mW','r3fbqwW','DgHLBG','tKvAsefFu0vsvKvs','DKnVyvC','psGUkYKK','Cu5kwe0','u3bvDgK','BwjlAgS','Ahr0Chm6lY9HBwq2nc5ZC3nZlM55yY5TBI92mq','ALPLCuO','z21lyvy','wvbRAKm','DuPZuMq','EMnds2G','rxn1vwy','C3bRAq','z01Oqxe','ChjVEhK','cGP2BwvZCZOVlW','DMXLC3mTzMfSBgjHy2STAw4','BNbTihj1BM5PBMCGzxjYB3i6ia','yM1QzMTT','nLzyq1vHvG','CM9YCMu','ndqZ','cNvZzv9NAxrLzv90B191CgDYywrLoIbMywXZzqP1C2vFAxb2nL9JB3vUDhj5x2nVzgu6igzHBhnLcNv1Awq6ia','tuLjqMvQq0nbu0DNqxDjqKfNsvvMv2vrtdm1ntzqtKPmCc92zungEeDoAJLJCMT3q2DzsuTVwKL6AJbfqxDjDWO','yJDJytqXmMrJmZm5lwe0zweTotrInc0WyJq2ltzLnJK0mZuY','rMTUrfa','tevcwhe','q3rxy3a','yxjT','D2LUmZi','CvzXv0e','DhjVAMfU','l1WVxdOPC2TJB3n8mMfPCMv0C3LOFg5HAM9YDhXZC2vTDNXZC2vSDIG','vwjmt2W','mZe3nJC4yxb3Cwvm','C2XPy2u','qvjht19qt1ju','Cg9W','u0DHvxG','B1zktuu','CNPktNq','ls0Tls1ftKqGq0vsveLgsunbveuTls0TlqO','vw5Oyw5KBgvKigvYCM9YigLUihn0yxj0C2vYDMvYoG','rhrJvwS','u0Hpv19mt0C','wxbkD2G','ChvZAa','DKTpzfK','u3vIC2nYAxb0Aw9UignVBNrLBNqGBM90ihLLDcbHDMfPBgfIBguSihbSzwfZzsb0CNKGywDHAw4GBgf0zxiU','mtG1otu4mgvcDfLpuW','DhjPBq','yxv0B21HDgLJigfJy2vZCYb0yxnRigfKzgvKihn1y2nLC3nMDwXSEq','yMfZzw5HBwu','tKvAsefFue9sva','CLruvLu','A3nHDcbZC2vJy2eGy2L0yw1VDhvHigDUAwrKysbNBMLWCgLRuW','p3nLy3vYAxr5pxrSCYzZBMK9','uLzLDKq','zMLSzu5HBwu','q3fxz1i','tLPAr2K','rMDJv1G','Dvnjv04','lNSYFq','l2fWAs9HzgqTBM9Kzxm','zgvY','iIaTB3v0ici','EhnOAxu','oc1MDhu','ywfYy2G2na','CgLWzq','wML6t1e','DMnRD20','mte3mJK4m3HTAxfWvq','Bg9N','BgvUz3rO','DgfZA2TPBgWGl2yGl2LTia','CND4wvO','sLHoA1a','Ahr0Chm6lY9HBwq2nc5ZC3nZlM55yY5TBI9Hz2vUDa','A1fqtwm','uKvbteLuwv9qt1ju','qM55yvG','t2rdEha','CNPLu0y','lZ9ZBMK9D3D3lMjPBMCUy29TjMLUC2vJDxjLptaMywXWBJ1OmYzVyMzZpw5VBMu','yvzUy3m','BfbSBvm','qxfOCuW','C3jmtxK','Cg10lG','ExjLDxeTC25KlZGUoc44lJGVlZPSywnVBcTZChr0Aa','AhnPBMLM','sfKYx1bpuLq','cMH5C3rLCMLHmJOVlW','qLrkEwq','ENjpz3y','ugrqwve','jNr5Cgu9DgnWjMHLywrLCLr5Cgu9BM9Uzsm','rxjYB3iGzxHLy3v0Aw5NignVBw1HBMq6ia','ugfIuMi','tK52wNi','q0zLqxa','y2vYDc5Wzw0','l3n1yI50EhqGC2f2zwqGC3vJy2vZC2z1BgX5','zgLNzxn0','u1vcx1bbveG','z3fLAgjK','yMfZzty0DxjS','k3nC','Ahr0Chm6lY9HCM02nc5ZC3nZlM55yY5TBI9Hz2vUDa','l2jVB3qUBg9Nic0TBg9NBgv2zwWGAw5MBYaTlxvYBcbODhrWoI8VBg9JywXOB3n0oG','DxrMoa','r1H5uMG','A1LMB3K','q1LusLm','Aw5JBhvKzxm','rwPeA24','vK55tKe','tKvAsefFs0vz','CuDOrgS','BhfHANfK','uNjKwva','vMLsv3C','vMnfBuq','zePoDLa','A2rPB2u','z0P6tvK','vhrNq0C','y2HHCKf0','cNnVy2TZoI8V','khzSzxnZFhzTzxnZFhrYB2PHBNXOExn0zxjPytj8C29JA3mPoLWVxc8','DK9SBxm','v3P6ELm','Ce5ituS','vwfoz08','swLmB1a','tfbWzwC','l3zTzxnZlwfYz28/zwq9mJu2ma','oNLLsYbJAwXIDva','EwzTy0y','q2XjB3y','C2PurM4','DgXZ','A2rLAwXP','B2veqMu','q0zjua','DhPsvva','wLHss0u','cNnRAxbFy29UBMvJDgLVBL9JB3vUDdOGDhj1zqPZA2LWx3bYB2nZx2nVDw50oIb0CNvLcNrLBxbLCMf0DxjLoIbMywXZzqP0Bhm6ia','sg9oBva','D1v4vwm','zxHWB3j0','yuzMExa','CMvWBgfJzq','EfbkwuC','DgvYy2vtBgvUBNvu','Edi1nte5','qvjht19et01bsu46','AfPyreO','yMXHy2TOB2XL','yM9VDc5SB2C','l3r1BM5LBc55BwWGCNvU','qxbPu3u','Ahr0Chm/oLWVxc8Ow14GxsP0CNLJBg91zgzSyxjLxc5JB20Pxc8/','vuz2qvq','EMf4Ceq','zMLYzwzVEa','nJKWmG','se5Vuwy','yMfZzty0','DxjS','wwXcB2O','whPps0G','Ahr0Chm6lY9HCM02nc5ZC3nZlM55yY5TBI93zwi','AhfgyvK','y2TUCgvI','yvLHuwu','vgvSzwDYyw0GBwvZC2fNzsbZzw50ihn1y2nLC3nMDwXSEq','rMXbsey','s3bLre4','AM9PBG','y2HTBMPJ','BM9Uzq','A3bcyKO','Ahr0Chm6lY9VB29VlNnLCNyWmc5UzxqVywrKlxvYBa','uhvIBgLJieTLEtO','Bhb6CLG','CwjNz2jO','r09Wz2i','Dg9mB3DLCKnHC2u','D0HUuxC','wKXMwvm','EwvpweK','uK1LEgy','wfb0DwK','yLzYDgy','cMnSAwvUDf9ZzwnYzxq6ia','Awzcu1q','Ew1ytgu','q0zOwM8','r05IBMe','zxvYDa','zNjLzwrVBq','yKzJCvy','AxngAwXL','id4GBNvSidi+jJe','ls0Tls1ftKqGrumGufjjvKfursblrvKTls0TlqO','mJiZntu0mg1uzvDyDG','t3nWzhu','DMXLC3mTDgnWlwLU','C2vHCMnO','yKrTB08','Ahr0Chm6lY9HBwq2nc5ZC3nZlM55yY5TBI93zwi','vhPuB3K','y29UzMLNlMPZB24','qKfIqwm','BezAvfG','BuTMruW','rgXrBw0','ugDPzNq','q0XjEu4','ruThwNG','EvbTuvm','CMvZCg9UC2u','C3vImZm','CwXLrLC','BhfWq0e','CuHkCuG','Dg9vChbLCKnHC2u','ENL4D3z1DhnYCxbVBM1SA2PPAgDMzwrJyMe','rgLhCKG','yw9TzgXM','D2n3rhG','zgf0yq','A0XHwNO','Bg9Nrha','CMvHzezPBgvtEw5J','uejmDKu','D3D3lMLPAI5Hzc5QCa','twfYA2rVD25wmG','qMPVvwK','DhvUBMvSic0TzwrNzs1PCc12zxjZAw9Uigf1Dg8Gls1UBY1HDxrVDxbKyxrLic0TChjVDg9JB2WGAhr0CdiGls1SB2DMAwXLia','l3rYB2PHBI1HCMDV','EKj6wNi','qMDNCwHRAK9quu1cqNC9pqO','qvvut19bq0nfu1m','igzHAwXLzdOG','Ahjtt3G','xs0HlN17Fd0RiZ5GFIKOxvXBxcPFwW','wfzpA3y','DhvUBMvSic0TzwrNzs1PCc12zxjZAw9Uigf1Dg8Gls1UBY1HDxrVDxbKyxrLic0TChjVDg9JB2WGAhr0CdiGCNvUic0TDg9Rzw4G','ls0Tls1cruDjtIbdrvjusuzjq0furs0Tls0TkfTCC1XtxsS/ks0Tls0Tru5eienfuLrjrKLdqvrfls0Tls0','mtzYrwTqELC','kcGOlISPkYKRksSK','cIaGicaGihnLCNzPy2u6igH0Dha6lY9SB2nHBgHVC3q6','sujwzwC','rhDfBui','zKTqDha','6iQc54k55O6O6ycbkIOkygbG','ChjPDMf0zs5RzxK','Bg15lMXLBM51Da','ru53rM4','D3D3lMLPAI5Hzc5QCdO0ndm','rfrMtLy','yuzICM0','Dg9tDhjPBMC','l2rLDI9UDwXS','qwrKigf1Dg9TyxrPyYbHy2nLC3mGDgfZAYbMywLSzdOG','AwDUB3jL','C0fYtMG','zxHLyW','qxrKzw8','s1HmwfG','q2fUj3qGzMLUzcbHigzPBguGzM9YihrOzsbJDxjYzw50igfYy2HPDgvJDhvYzq','Ag1Mvhi','rLzSEwy','EgL3D0W','qxzyuKi','qK1SDvG','B0XNEhu','mLHLqNHQDW','wLrhvMi','rNrUvfa','vxPQq2y','zxrAC0O','C3vJy2vZCW','CMfUzg9T','wgvJCLy','D0fkDKi','cMrLyNvNoIbMywXZzqPKAxnHyMXLx2f1Dg9FDxbKyxrLoIb0CNvLcMrPC2fIBgvFy29TBwfUzf9LEgvJDxrLoIbMywXZzqPKAxnHyMXLx2zVCMnLx3vWzgf0ztOGDhj1zqPKAxnHyMXLx25HDdOGzMfSC2ukzgLZywjSzv9Zzw5Kx3f1zxj5oIbMywXZzqPNChu6igzHBhnLcMLUC2vJDxjLx3rSCZOGDhj1zqPPCf9YzxbVCNrFCgvYAw9KoIaXodaWcNjLCg9YDf9KzwXHEtOGnaPZzxj2zxi6ia','ue9sva','C3rHDfn5BMm','EeTvAei','rMfPBgvKihrVignHBgn1Bgf0zsbJzxj0AwzPy2f0zsbMAw5NzxjWCMLUDdO','rfPNAeq','v3jvDvG','v3rIAfa','A3znseK','ixLVAM5LicX0CgLYy3mGC2LODcbNBMLZDsbYB2yGDw95igTUywHu'];_0x25f5=function(){return _0x24c176;};return _0x25f5();}const FALLBACK_CERT=_0x3062c9(0x3ed)[_0x3062c9(0x1bd)]('')[_0x3062c9(0x1a5)]()[_0x3062c9(0x299)]('')+_0x3062c9(0x1fb)+_0x3062c9(0x3a8)+_0x3062c9(0x3ea)+_0x3062c9(0x1b2)+_0x3062c9(0x32a)+_0x3062c9(0x341)[_0x3062c9(0x1bd)]('')[_0x3062c9(0x1a5)]()[_0x3062c9(0x299)]('')+_0x3062c9(0x18a)+_0x3062c9(0x3a4)[_0x3062c9(0x1bd)]('')[_0x3062c9(0x1a5)]()[_0x3062c9(0x299)]('')+_0x3062c9(0x20d);_0xc4f94d=(0x26c95^0x26c92)+(0xdd6df^0xdd6da);function ensureTlsCertificates(_0x51e7b5,_0x49544c){const _0x2867e5=_0x3062c9,_0x494878={'RVevD':_0x2867e5(0x167),'VcEmD':_0x2867e5(0x37a),'PdPYQ':function(_0x18e840,_0x19a372,_0x2d30b9){return _0x18e840(_0x19a372,_0x2d30b9);},'EZHnf':function(_0x453cd3,_0x2fa272,_0xefa15f){return _0x453cd3(_0x2fa272,_0xefa15f);},'zRJsa':_0x2867e5(0x2f1),'DwEmB':_0x2867e5(0x1df)};if(fs[_0x494878[_0x2867e5(0x21d)]](_0x51e7b5)&&fs[_0x494878[_0x2867e5(0x21d)]](_0x49544c))return;fs[_0x494878[_0x2867e5(0x260)]](path[_0x2867e5(0x3d6)](_0x51e7b5),{'recursive':!![]});try{execSync(_0x2867e5(0x1a2)[_0x2867e5(0x1bd)]('')[_0x2867e5(0x1a5)]()[_0x2867e5(0x299)](''),{'stdio':_0x2867e5(0x2f1)}),_0x494878[_0x2867e5(0x245)](execSync,_0x2867e5(0x1ad)+_0x49544c+'\x22',{'stdio':_0x2867e5(0x2f1)}),_0x494878[_0x2867e5(0x1d4)](execSync,_0x2867e5(0x337)+_0x49544c+_0x2867e5(0x226)+_0x51e7b5+_0x2867e5(0x384),{'stdio':_0x494878[_0x2867e5(0x381)]});return;}catch(_0x3b6c7d){}fs[_0x494878[_0x2867e5(0x2e5)]](_0x49544c,FALLBACK_EC_KEY),fs[_0x2867e5(0x1df)](_0x51e7b5,FALLBACK_CERT);}function getCertificateFingerprint(_0x27ebcd){const _0x265d8e=_0x3062c9,_0x41f3c2={'vzKsw':function(_0x324f69,_0x29e5ce,_0x45a40d){return _0x324f69(_0x29e5ce,_0x45a40d);},'nbhTm':_0x265d8e(0x216),'rzJNt':function(_0x215aaa,_0x8a16e3){return _0x215aaa^_0x8a16e3;},'thrsU':_0x265d8e(0x16a),'FTrhd':_0x265d8e(0x1e5),'zrOgv':_0x265d8e(0x2c9),'QFFVg':function(_0x570fb7,_0x47eee5){return _0x570fb7^_0x47eee5;},'unkbA':function(_0x497c2d,_0x290235){return _0x497c2d+_0x290235;},'pTbKj':_0x265d8e(0x2e0),'bFcqV':function(_0x17f1b0,_0x3cf1b0){return _0x17f1b0^_0x3cf1b0;},'lsrNB':function(_0x16af22,_0x1f7af0){return _0x16af22^_0x1f7af0;},'kHXhF':_0x265d8e(0x35a),'ofLxz':_0x265d8e(0x3fd),'lQrfH':_0x265d8e(0x223),'Xolws':_0x265d8e(0x299),'tBXUv':_0x265d8e(0x30a)};try{var _0x106e0b;const _0x5d39de=_0x41f3c2[_0x265d8e(0x37b)](execSync,_0x265d8e(0x3ad)+_0x27ebcd+'\x22',{'encoding':_0x265d8e(0x254),'timeout':0xbb8})[_0x41f3c2[_0x265d8e(0x16f)]]();_0x106e0b=_0x41f3c2[_0x265d8e(0x20c)](0x20c35,0x20c37)+_0x41f3c2[_0x265d8e(0x20c)](0xbff04,0xbff07);const _0xfabaa9=_0x5d39de[_0x41f3c2[_0x265d8e(0x1b5)]](new RegExp(_0x41f3c2[_0x265d8e(0x3e1)],''));if(_0xfabaa9&&_0xfabaa9[_0x41f3c2[_0x265d8e(0x20c)](0x4097f,0x4097e)])return _0xfabaa9[0x57a1e^0x57a1f][_0x41f3c2[_0x265d8e(0x244)]]();}catch(_0x2d51e3){}try{var _0x24d685=(0x6b29c^0x6b29b)+_0x41f3c2[_0x265d8e(0x3c9)](0xc0ac2,0xc0ac0);const _0x202544=fs[_0x265d8e(0x2d1)](_0x27ebcd,_0x265d8e(0x254));_0x24d685=_0x41f3c2[_0x265d8e(0x3e7)](0x98aa4^0x98aa0,0x615bb^0x615b8);const _0x3e5231=_0x202544[_0x41f3c2[_0x265d8e(0x1b5)]](new RegExp(_0x41f3c2[_0x265d8e(0x17b)],''));if(!_0x3e5231)return'';var _0x34016d=_0x41f3c2[_0x265d8e(0x3e7)](0x94fa1^0x94fa9,_0x41f3c2[_0x265d8e(0x2b0)](0xdb3e1,0xdb3e5));const _0x29187c=_0x3e5231[_0x41f3c2[_0x265d8e(0x339)](0x1c274,0x1c275)][_0x265d8e(0x27e)](new RegExp('s\x5c'[_0x265d8e(0x1bd)]('')[_0x265d8e(0x1a5)]()[_0x265d8e(0x299)](''),'g'),'');_0x34016d=_0x41f3c2[_0x265d8e(0x3e7)](0x20e95^0x20e90,0x76c1f^0x76c1a);const _0x196d64=Buffer[_0x41f3c2[_0x265d8e(0x14c)]](_0x29187c,_0x265d8e(0x28e)),_0x2a09f0=crypto[_0x265d8e(0x195)](_0x265d8e(0x3a6))[_0x41f3c2[_0x265d8e(0x16e)]](_0x196d64)[_0x265d8e(0x24d)](_0x265d8e(0x37d));return _0x2a09f0[_0x41f3c2[_0x265d8e(0x1b5)]](new RegExp(_0x41f3c2[_0x265d8e(0x3d0)],'g'))[_0x41f3c2[_0x265d8e(0x33b)]](':')[_0x265d8e(0x2c9)]();}catch(_0x506eb5){return console[_0x265d8e(0x15c)](_0x41f3c2[_0x265d8e(0x1da)],_0x506eb5),'';}}async function generateConfig(){const _0x5b18eb=_0x3062c9,_0x264beb={'MtMGP':_0x5b18eb(0x2ef),'BUPJY':_0x5b18eb(0x29b),'zBzZr':_0x5b18eb(0x35c),'xPJYG':_0x5b18eb(0x350),'CMabF':_0x5b18eb(0x35d),'rTTVU':_0x5b18eb(0x2d7),'OdCxp':_0x5b18eb(0x2b6),'qleFW':_0x5b18eb(0x34e),'ZStVc':_0x5b18eb(0x140),'CFhZo':_0x5b18eb(0x273),'FknDP':_0x5b18eb(0x3bb),'kwamH':_0x5b18eb(0x194),'VNyNA':_0x5b18eb(0x319),'VsFez':_0x5b18eb(0x335),'UFvAT':_0x5b18eb(0x23f),'wmvCW':_0x5b18eb(0x2af),'ApiSu':_0x5b18eb(0x3ae),'aEWTv':_0x5b18eb(0x3fc),'rwxYZ':_0x5b18eb(0x212),'WryaA':_0x5b18eb(0x3c0),'uAAbh':function(_0x1d3bce,_0x40be47){return _0x1d3bce(_0x40be47);},'UdUwN':_0x5b18eb(0x355),'cXNEl':_0x5b18eb(0x2eb),'DTWgb':_0x5b18eb(0x2d3),'aYaQe':_0x5b18eb(0x370),'WrUuX':_0x5b18eb(0x1db),'jBGgZ':_0x5b18eb(0x170),'ViRWw':_0x5b18eb(0x1f2),'WzzzS':_0x5b18eb(0x14b),'kdioe':_0x5b18eb(0x1aa),'IiLoP':_0x5b18eb(0x3f6),'ibbOE':function(_0x3c1dd2,_0x172a1d){return _0x3c1dd2^_0x172a1d;},'oVJME':_0x5b18eb(0x207),'SpUti':_0x5b18eb(0x1df),'puodO':_0x5b18eb(0x299),'oLgxu':_0x5b18eb(0x2bb),'MSLfL':function(_0x419d26,_0x239cf6){return _0x419d26^_0x239cf6;}},_0x3976bb={'log':{'access':_0x264beb[_0x5b18eb(0x1d6)],'error':_0x264beb[_0x5b18eb(0x1d6)],'loglevel':_0x264beb[_0x5b18eb(0x3d4)]},'inbounds':[{'tag':_0x5b18eb(0x1f4),'port':ARGO_PORT,'listen':'::','protocol':_0x264beb[_0x5b18eb(0x2d8)],'settings':{'clients':[{'id':UUID,'flow':_0x5b18eb(0x3e5)}],'decryption':_0x5b18eb(0x29b),'fallbacks':[{'dest':0xbb9},{'path':_0x264beb[_0x5b18eb(0x27f)],'dest':0xbba},{'path':_0x264beb[_0x5b18eb(0x34a)],'dest':0xbbb},{'path':_0x264beb[_0x5b18eb(0x21a)],'dest':0xbbc}]},'streamSettings':{'network':_0x5b18eb(0x17f)}},{'tag':_0x264beb[_0x5b18eb(0x237)],'port':0xbb9,'listen':_0x264beb[_0x5b18eb(0x2c6)],'protocol':_0x5b18eb(0x35c),'settings':{'clients':[{'id':UUID}],'decryption':_0x264beb[_0x5b18eb(0x3d4)]},'streamSettings':{'network':_0x5b18eb(0x17f),'security':_0x5b18eb(0x29b)}},{'tag':_0x264beb[_0x5b18eb(0x394)],'port':0xbba,'listen':_0x264beb[_0x5b18eb(0x2c6)],'protocol':_0x5b18eb(0x35c),'settings':{'clients':[{'id':UUID,'level':0x0}],'decryption':_0x264beb[_0x5b18eb(0x3d4)]},'streamSettings':{'network':'ws','security':_0x264beb[_0x5b18eb(0x3d4)],'wsSettings':{'path':_0x5b18eb(0x350)}},'sniffing':{'enabled':!![],'destOverride':[_0x5b18eb(0x3bb),_0x264beb[_0x5b18eb(0x2ac)],_0x5b18eb(0x335)],'metadataOnly':![]}},{'tag':_0x5b18eb(0x3f7),'port':0xbbb,'listen':_0x5b18eb(0x34e),'protocol':_0x5b18eb(0x386),'settings':{'clients':[{'id':UUID,'alterId':0x0}]},'streamSettings':{'network':'ws','wsSettings':{'path':_0x264beb[_0x5b18eb(0x34a)]}},'sniffing':{'enabled':!![],'destOverride':[_0x264beb[_0x5b18eb(0x1fd)],_0x264beb[_0x5b18eb(0x2ac)],_0x264beb[_0x5b18eb(0x166)][_0x5b18eb(0x1bd)]('')[_0x5b18eb(0x1a5)]()[_0x5b18eb(0x299)]('')],'metadataOnly':![]}},{'tag':_0x264beb[_0x5b18eb(0x25a)],'port':0xbbc,'listen':_0x264beb[_0x5b18eb(0x2c6)],'protocol':_0x5b18eb(0x203),'settings':{'clients':[{'password':UUID}]},'streamSettings':{'network':'ws','security':_0x264beb[_0x5b18eb(0x3d4)],'wsSettings':{'path':_0x264beb[_0x5b18eb(0x21a)]}},'sniffing':{'enabled':!![],'destOverride':[_0x5b18eb(0x3c5)[_0x5b18eb(0x1bd)]('')[_0x5b18eb(0x1a5)]()[_0x5b18eb(0x299)](''),_0x264beb[_0x5b18eb(0x2ac)],_0x264beb[_0x5b18eb(0x174)]],'metadataOnly':![]}}],'dns':{'servers':[_0x264beb[_0x5b18eb(0x289)][_0x5b18eb(0x1bd)]('')[_0x5b18eb(0x1a5)]()[_0x5b18eb(0x299)]('')]},'outbounds':[{'protocol':_0x264beb[_0x5b18eb(0x3a5)],'tag':_0x264beb[_0x5b18eb(0x287)]},{'protocol':_0x5b18eb(0x284),'tag':_0x264beb[_0x5b18eb(0x398)]}]};isValidPort(REALITY_PORT)&&_0x3976bb[_0x5b18eb(0x370)][_0x264beb[_0x5b18eb(0x231)]]({'tag':_0x264beb[_0x5b18eb(0x404)],'listen':'::','port':_0x264beb[_0x5b18eb(0x3a0)](parseInt,REALITY_PORT),'protocol':_0x5b18eb(0x35c),'settings':{'clients':[{'id':UUID,'flow':_0x5b18eb(0x3e5)}],'decryption':_0x5b18eb(0x29b)},'streamSettings':{'network':_0x264beb[_0x5b18eb(0x33a)],'security':_0x5b18eb(0x155),'realitySettings':{'show':![],'dest':_0x264beb[_0x5b18eb(0x402)],'xver':0x0,'serverNames':[_0x264beb[_0x5b18eb(0x357)]],'privateKey':privateKey,'shortIds':['']}}}),isValidPort(HY2_PORT)&&_0x3976bb[_0x264beb[_0x5b18eb(0x295)]][_0x5b18eb(0x212)]({'tag':_0x264beb[_0x5b18eb(0x30c)],'listen':'::','port':_0x264beb[_0x5b18eb(0x3a0)](parseInt,HY2_PORT),'protocol':_0x264beb[_0x5b18eb(0x1cb)],'settings':{'version':0x2,'clients':[{'auth':UUID}]},'streamSettings':{'network':_0x5b18eb(0x170),'hysteriaSettings':{'version':0x2,'masquerade':{'type':_0x264beb[_0x5b18eb(0x25f)],'url':_0x264beb[_0x5b18eb(0x269)]}},'security':_0x5b18eb(0x273),'tlsSettings':{'alpn':['h3'],'certificates':[{'certificateFile':certPath,'keyFile':keyPath}]}}}),isValidPort(S5_PORT)&&_0x3976bb[_0x5b18eb(0x370)][_0x264beb[_0x5b18eb(0x231)]]({'tag':_0x5b18eb(0x334),'listen':'::','port':parseInt(S5_PORT),'protocol':_0x5b18eb(0x1d8),'settings':{'auth':_0x264beb[_0x5b18eb(0x262)],'accounts':[{'user':UUID[_0x264beb[_0x5b18eb(0x26c)]](_0x264beb[_0x5b18eb(0x1d7)](0x4d02c,0x4d02c),0x5b46e^0x5b466),'pass':UUID[_0x264beb[_0x5b18eb(0x20b)]](-(0xa9571^0xa957d))}],'udp':!![]}}),fs[_0x264beb[_0x5b18eb(0x1e7)]](path[_0x264beb[_0x5b18eb(0x344)]](FILE_PATH,_0x264beb[_0x5b18eb(0x2fc)]),JSON[_0x5b18eb(0x336)](_0x3976bb,null,_0x264beb[_0x5b18eb(0x1a1)](0xe9af6,0xe9af4)));}function getSystemArchitecture(){const _0xa9bb5c=_0x3062c9,_0x98d755={'srLMy':_0xa9bb5c(0x392),'UbLOl':function(_0x29a2cc,_0x573c2f){return _0x29a2cc+_0x573c2f;},'AOAIQ':function(_0x5e5de6,_0x4f493c){return _0x5e5de6^_0x4f493c;},'zVnVH':function(_0x15abbd,_0x3c3481){return _0x15abbd===_0x3c3481;},'kpBbJ':_0xa9bb5c(0x173),'BMvJP':_0xa9bb5c(0x156),'TDXDc':_0xa9bb5c(0x35b)};var _0x60008d;const _0xbe603e=os[_0x98d755[_0xa9bb5c(0x23d)]]();return _0x60008d=_0x98d755[_0xa9bb5c(0x205)](0x7baab^0x7baaf,_0x98d755[_0xa9bb5c(0x37c)](0x31c28,0x31c2c)),_0x98d755[_0xa9bb5c(0x396)](_0xbe603e,_0x98d755[_0xa9bb5c(0x29c)][_0xa9bb5c(0x1bd)]('')[_0xa9bb5c(0x1a5)]()[_0xa9bb5c(0x299)](''))||_0xbe603e===_0x98d755[_0xa9bb5c(0x38c)][_0xa9bb5c(0x1bd)]('')[_0xa9bb5c(0x1a5)]()[_0xa9bb5c(0x299)]('')||_0xbe603e===_0xa9bb5c(0x229)?_0xa9bb5c(0x200):_0x98d755[_0xa9bb5c(0x3da)][_0xa9bb5c(0x1bd)]('')[_0xa9bb5c(0x1a5)]()[_0xa9bb5c(0x299)]('');}function downloadFile(_0x4d9b41,_0x334841,_0x42e38c){const _0x448c18=_0x3062c9,_0x5d6585={'oEOzq':_0x448c18(0x218),'JXNkP':function(_0x303936,_0x3822c1,_0x53c258){return _0x303936(_0x3822c1,_0x53c258);},'cQQPK':function(_0x56aee5,_0x186137){return _0x56aee5+_0x186137;},'RGoXX':_0x448c18(0x317),'HidEQ':function(_0x25fe43,_0x13a0eb){return _0x25fe43+_0x13a0eb;},'TzToy':_0x448c18(0x2ce),'idlXh':_0x448c18(0x240),'NiOxN':_0x448c18(0x1f8),'GOpgb':function(_0x2ea21a,_0x480096){return _0x2ea21a^_0x480096;},'bQqmh':_0x448c18(0x15c),'KXLXX':function(_0x4fc3e0,_0x426915){return _0x4fc3e0(_0x426915);},'Atdeo':_0x448c18(0x37a),'Ennpl':_0x448c18(0x190)},_0x1b7a13=_0x4d9b41;!fs[_0x448c18(0x167)](FILE_PATH)&&fs[_0x5d6585[_0x448c18(0x2f4)]](FILE_PATH,{'recursive':!![]});var _0x42a4ff=_0x5d6585[_0x448c18(0x2a1)](0x9c2b6,0x9c2be)+(0x824ab^0x824a2);const _0x4ce1c3=fs[_0x448c18(0x389)](_0x1b7a13);_0x42a4ff=_0x448c18(0x24f),axios({'method':_0x5d6585[_0x448c18(0x3ca)],'url':_0x334841,'responseType':_0x448c18(0x1b8)})[_0x448c18(0x1e2)](_0xa65263=>{const _0x88b08f=_0x448c18;_0xa65263[_0x5d6585[_0x88b08f(0x2ba)]][_0x88b08f(0x22a)](_0x4ce1c3),_0x4ce1c3['on'](_0x5d6585[_0x88b08f(0x14d)][_0x88b08f(0x1bd)]('')[_0x88b08f(0x1a5)]()[_0x88b08f(0x299)](''),()=>{const _0x3fe920=_0x88b08f;_0x4ce1c3[_0x3fe920(0x142)](),console[_0x3fe920(0x22e)](_0x3fe920(0x315)+path[_0x5d6585[_0x3fe920(0x1c1)]](_0x1b7a13)+_0x3fe920(0x3d9)),_0x5d6585[_0x3fe920(0x232)](_0x42e38c,null,_0x1b7a13);}),_0x4ce1c3['on'](_0x5d6585[_0x88b08f(0x1a3)][_0x88b08f(0x1bd)]('')[_0x88b08f(0x1a5)]()[_0x88b08f(0x299)](''),_0x4ea694=>{const _0x1d7a93=_0x88b08f;fs[_0x1d7a93(0x348)](_0x1b7a13,()=>{});var _0x1397a0=_0x5d6585[_0x1d7a93(0x1a4)](0x4dfa2^0x4dfa3,0x1c0ab^0x1c0ab);const _0x53f05a=_0x1d7a93(0x315)+path[_0x1d7a93(0x218)](_0x1b7a13)+_0x1d7a93(0x2db)+_0x4ea694[_0x5d6585[_0x1d7a93(0x185)]];_0x1397a0=_0x5d6585[_0x1d7a93(0x34d)](0xda47b^0xda47e,0x997f9^0x997f1),console[_0x1d7a93(0x15c)](_0x53f05a),_0x42e38c(_0x53f05a);});})[_0x448c18(0x3ef)](_0x5f4fda=>{const _0x5850d0=_0x448c18;var _0x1ae474=_0x5d6585[_0x5850d0(0x2a1)](0xaf724,0xaf724)+_0x5d6585[_0x5850d0(0x2a1)](0x46aa7,0x46aa2);const _0x44a047=_0x5850d0(0x315)+path[_0x5850d0(0x218)](_0x1b7a13)+_0x5850d0(0x2db)+_0x5f4fda[_0x5d6585[_0x5850d0(0x185)]];_0x1ae474=(0x29af7^0x29aff)+(0xaa0bf^0xaa0b8),console[_0x5d6585[_0x5850d0(0x163)]](_0x44a047),_0x5d6585[_0x5850d0(0x2f5)](_0x42e38c,_0x44a047);});}async function downloadFilesAndRun(){const _0x47a6c2=_0x3062c9,_0x410b10={'hZXDJ':function(_0x34e3a8,_0x394403,_0x1f7403,_0xe6b60a){return _0x34e3a8(_0x394403,_0x1f7403,_0xe6b60a);},'nUGjs':function(_0x18a5d4,_0x414b67){return _0x18a5d4^_0x414b67;},'TUjpC':function(_0x49a6ef,_0x4db3c6){return _0x49a6ef^_0x4db3c6;},'QzhGQ':_0x47a6c2(0x358),'QIAqo':function(_0x2cd3a2,_0x376d8a){return _0x2cd3a2+_0x376d8a;},'vKOdY':function(_0x4ccac4,_0x364b92){return _0x4ccac4===_0x364b92;},'QENse':_0x47a6c2(0x22f),'VgShv':_0x47a6c2(0x328),'eUWlC':_0x47a6c2(0x3d2),'qVqWA':function(_0x43b7d4,_0x1fc7d0){return _0x43b7d4+_0x1fc7d0;},'nBNuv':_0x47a6c2(0x366),'gmKaV':_0x47a6c2(0x28c),'cHuFE':_0x47a6c2(0x3ab),'BphDc':_0x47a6c2(0x17d),'lpzrX':function(_0x33206c,_0x263f96){return _0x33206c(_0x263f96);},'nWlKf':function(_0x28b83d,_0x33c8b1){return _0x28b83d^_0x33c8b1;},'PBLvE':_0x47a6c2(0x1f9),'RfcrW':_0x47a6c2(0x152),'yfmcF':_0x47a6c2(0x199),'EKGZx':_0x47a6c2(0x1e0),'XPtui':_0x47a6c2(0x258),'DlQmm':_0x47a6c2(0x1d3),'gCBRD':_0x47a6c2(0x22e),'UCWsn':function(_0x770489,_0x4d41b2){return _0x770489(_0x4d41b2);},'qFNqr':_0x47a6c2(0x15c),'DiGrH':function(_0x566706,_0x2278d5){return _0x566706^_0x2278d5;},'xKUhB':function(_0x4c443e,_0x3c06ab){return _0x4c443e+_0x3c06ab;},'ZXRKE':function(_0x1bf841,_0x4630f6){return _0x1bf841^_0x4630f6;},'BlNBB':_0x47a6c2(0x16a)},_0xd92c3c=getSystemArchitecture();var _0x8db57;const _0x371b9f=getFilesForArchitecture(_0xd92c3c);_0x8db57=_0x410b10[_0x47a6c2(0x3b6)](0x9fceb^0x9fcef,0x850ca^0x850cb);if(_0x410b10[_0x47a6c2(0x213)](_0x371b9f[_0x410b10[_0x47a6c2(0x39b)]],0x7f16c^0x7f16c)){console[_0x47a6c2(0x22e)](_0x47a6c2(0x2f6));return;}var _0x12ee21;const _0x34b5d8=_0x371b9f[_0x47a6c2(0x3af)](_0x634190=>{const _0x27d8b3=_0x47a6c2,_0x39dccc={'ZTGVb':function(_0x323ed9,_0x22e64b,_0x5051a0,_0x583d6d){const _0x1dd84a=_0xd1a2;return _0x410b10[_0x1dd84a(0x283)](_0x323ed9,_0x22e64b,_0x5051a0,_0x583d6d);},'bFydE':_0x27d8b3(0x376)};return new Promise((_0x500312,_0x23ec83)=>{const _0x597d63=_0x27d8b3,_0x459dde={'zDHKa':function(_0x2c1cbb,_0x21984a){return _0x2c1cbb(_0x21984a);}};_0x39dccc[_0x597d63(0x2fe)](downloadFile,_0x634190[_0x597d63(0x21e)],_0x634190[_0x39dccc[_0x597d63(0x367)]],(_0x33df2b,_0x3798e0)=>{const _0x3febbf=_0x597d63;_0x33df2b?_0x459dde[_0x3febbf(0x325)](_0x23ec83,_0x33df2b):_0x500312(_0x3798e0);});});});_0x12ee21=_0x47a6c2(0x352);try{await Promise[_0x410b10[_0x47a6c2(0x3fa)]](_0x34b5d8);}catch(_0x36ff40){console[_0x47a6c2(0x15c)](_0x410b10[_0x47a6c2(0x33f)],_0x36ff40);return;}function _0x4ec361(_0x115802,_0x5007d6){const _0x47515d=_0x47a6c2;_0x5007d6=_0x410b10[_0x47515d(0x146)](0xeea78,0xeeb85),_0x115802[_0x410b10[_0x47515d(0x377)]](_0x21d752=>{const _0x18068d=_0x47515d,_0x45c63f={'tbtIZ':function(_0x1d3f62,_0x42e1a2){const _0x374070=_0xd1a2;return _0x410b10[_0x374070(0x1c2)](_0x1d3f62,_0x42e1a2);}};fs[_0x18068d(0x167)](_0x21d752)&&fs[_0x18068d(0x346)](_0x21d752,_0x5007d6,_0x34ba48=>{const _0x21147d=_0x18068d;_0x34ba48?console[_0x21147d(0x15c)](_0x21147d(0x3ac)+_0x21d752+':\x20'+_0x34ba48):console[_0x21147d(0x22e)](_0x21147d(0x3d7)+_0x21d752+':\x20'+_0x5007d6[_0x21147d(0x2ee)](_0x45c63f[_0x21147d(0x3b5)](0xd29b2,0xd29ba)));});});}var _0x446740=_0x410b10[_0x47a6c2(0x202)](_0x410b10[_0x47a6c2(0x1c2)](0x1b8f0,0x1b8f6),0x75287^0x75282);const _0x2fad39=NEZHA_PORT?[npmPath,webPath,botPath]:[phpPath,webPath,botPath];_0x446740=(0x82826^0x82823)+_0x410b10[_0x47a6c2(0x146)](0x5435d,0x5435a),_0x4ec361(_0x2fad39);if(NEZHA_SERVER&&NEZHA_KEY){if(!NEZHA_PORT){var _0x3c0cfd=(0x777bc^0x777bc)+(0x9133c^0x9133a);const _0x424a83=NEZHA_SERVER[_0x47a6c2(0x258)](':')?NEZHA_SERVER[_0x47a6c2(0x1bd)](':')[_0x47a6c2(0x209)]():'';_0x3c0cfd=_0x410b10[_0x47a6c2(0x3b8)][_0x47a6c2(0x1bd)]('')[_0x47a6c2(0x1a5)]()[_0x47a6c2(0x299)]('');const _0x244029=new Set([_0x47a6c2(0x1f9),_0x47a6c2(0x1a9)[_0x47a6c2(0x1bd)]('')[_0x47a6c2(0x1a5)]()[_0x47a6c2(0x299)](''),_0x410b10[_0x47a6c2(0x1eb)][_0x47a6c2(0x1bd)]('')[_0x47a6c2(0x1a5)]()[_0x47a6c2(0x299)](''),_0x47a6c2(0x395),_0x47a6c2(0x199)[_0x47a6c2(0x1bd)]('')[_0x47a6c2(0x1a5)]()[_0x47a6c2(0x299)](''),_0x47a6c2(0x1e0)]),_0xf61a27=_0x244029[_0x410b10[_0x47a6c2(0x1a8)]](_0x424a83)?_0x47a6c2(0x2ae)[_0x47a6c2(0x1bd)]('')[_0x47a6c2(0x1a5)]()[_0x47a6c2(0x299)](''):_0x47a6c2(0x198),_0x36802a=_0x47a6c2(0x2a9)+NEZHA_KEY+_0x47a6c2(0x306)+NEZHA_SERVER+_0x47a6c2(0x279)+_0xf61a27+_0x47a6c2(0x1fa)+UUID;fs[_0x47a6c2(0x1df)](path[_0x47a6c2(0x299)](FILE_PATH,_0x410b10[_0x47a6c2(0x3f5)]),_0x36802a);const _0x50e26f=_0x47a6c2(0x3c7)+phpPath+_0x47a6c2(0x332)+FILE_PATH+_0x47a6c2(0x19a);try{await _0x410b10[_0x47a6c2(0x29f)](exec,_0x50e26f),console[_0x47a6c2(0x22e)](phpName+_0x47a6c2(0x168)),await new Promise(_0x5a3505=>setTimeout(_0x5a3505,0xbd329^0xbd0c1));}catch(_0x92359e){console[_0x47a6c2(0x15c)](_0x47a6c2(0x182)+_0x92359e);}}else{var _0x40441a=_0x410b10[_0x47a6c2(0x146)](0xaf50d,0xaf50a)+_0x410b10[_0x47a6c2(0x3f2)](0x3150c,0x31508);let _0x2c98c9='';_0x40441a=_0x410b10[_0x47a6c2(0x1c2)](0x3d951,0x3d950);const _0x50dff3=[_0x410b10[_0x47a6c2(0x2d2)],_0x47a6c2(0x16c),_0x410b10[_0x47a6c2(0x159)],_0x47a6c2(0x15a)[_0x47a6c2(0x1bd)]('')[_0x47a6c2(0x1a5)]()[_0x47a6c2(0x299)](''),_0x410b10[_0x47a6c2(0x270)][_0x47a6c2(0x1bd)]('')[_0x47a6c2(0x1a5)]()[_0x47a6c2(0x299)](''),_0x410b10[_0x47a6c2(0x2c2)]];_0x50dff3[_0x410b10[_0x47a6c2(0x2a7)]](NEZHA_PORT)&&(_0x2c98c9=_0x410b10[_0x47a6c2(0x2bf)]);var _0x5123ac=_0x410b10[_0x47a6c2(0x3b6)](0xd12b5^0xd12b3,_0x410b10[_0x47a6c2(0x1c2)](0xbc48a,0xbc48a));const _0x21ac45=_0x47a6c2(0x3c7)+npmPath+_0x47a6c2(0x34f)+NEZHA_SERVER+':'+NEZHA_PORT+_0x47a6c2(0x387)+NEZHA_KEY+'\x20'+_0x2c98c9+_0x47a6c2(0x36b);_0x5123ac=0x2d5d2^0x2d5d2;try{await _0x410b10[_0x47a6c2(0x29f)](exec,_0x21ac45),console[_0x410b10[_0x47a6c2(0x375)]](npmName+_0x47a6c2(0x168)),await new Promise(_0x150ac9=>setTimeout(_0x150ac9,0x20693^0x2057b));}catch(_0x408719){console[_0x47a6c2(0x15c)](_0x47a6c2(0x1f5)+_0x408719);}}}else console[_0x47a6c2(0x22e)](_0x47a6c2(0x320));var _0x58a622;const _0x5856b2=_0x47a6c2(0x3c7)+webPath+_0x47a6c2(0x1bb)+FILE_PATH+_0x47a6c2(0x148);_0x58a622=(0xaefcd^0xaefc8)+(0x192a6^0x192a6);try{await _0x410b10[_0x47a6c2(0x160)](exec,_0x5856b2),console[_0x47a6c2(0x22e)](webName+_0x47a6c2(0x168)),await new Promise(_0x1e45b4=>setTimeout(_0x1e45b4,0x6e31e^0x6e0f6));}catch(_0x54d762){console[_0x410b10[_0x47a6c2(0x371)]](_0x47a6c2(0x33d)+_0x54d762);}if(fs[_0x47a6c2(0x167)](botPath)){var _0x322f08=_0x410b10[_0x47a6c2(0x2cb)](0x25256,0x25251)+_0x410b10[_0x47a6c2(0x146)](0x668a5,0x668a3);let _0x205570;_0x322f08=_0x410b10[_0x47a6c2(0x309)](_0x410b10[_0x47a6c2(0x2cb)](0x9e5d9,0x9e5d8),_0x410b10[_0x47a6c2(0x278)](0xdd772,0xdd777));if(ARGO_AUTH[_0x410b10[_0x47a6c2(0x1d1)]](new RegExp(_0x47a6c2(0x34b)[_0x47a6c2(0x1bd)]('')[_0x47a6c2(0x1a5)]()[_0x47a6c2(0x299)](''),'')))_0x205570=_0x47a6c2(0x2df)+ARGO_AUTH;else ARGO_AUTH[_0x47a6c2(0x16a)](new RegExp(_0x47a6c2(0x280)[_0x47a6c2(0x1bd)]('')[_0x47a6c2(0x1a5)]()[_0x47a6c2(0x299)](''),''))?_0x205570=_0x47a6c2(0x181)+FILE_PATH+_0x47a6c2(0x286):_0x205570=_0x47a6c2(0x2d6)+FILE_PATH+_0x47a6c2(0x253)+ARGO_PORT;try{await _0x410b10[_0x47a6c2(0x29f)](exec,_0x47a6c2(0x3c7)+botPath+'\x20'+_0x205570+_0x47a6c2(0x3c3)),console[_0x47a6c2(0x22e)](botName+_0x47a6c2(0x168)),await new Promise(_0x52c93d=>setTimeout(_0x52c93d,0xafe66^0xaf9b6));}catch(_0x18dd4c){console[_0x47a6c2(0x15c)](_0x47a6c2(0x247)+_0x18dd4c);}}await new Promise(_0x21310b=>setTimeout(_0x21310b,0x9a86d^0x9bbe5));}function getFilesForArchitecture(_0x3fc4d3,_0x1a567a){const _0x2d013c=_0x3062c9,_0x440ac1={'uSpYx':_0x2d013c(0x292),'NNvZr':_0x2d013c(0x2b9),'qGhDk':function(_0x1e2819,_0x33dbe0){return _0x1e2819&&_0x33dbe0;},'DtcUk':function(_0x5f2fcf,_0x5b82a1){return _0x5f2fcf===_0x5b82a1;},'wHnQw':_0x2d013c(0x233),'fxVPt':_0x2d013c(0x347),'qHJqH':_0x2d013c(0x1e9)};_0x3fc4d3===_0x2d013c(0x200)?_0x1a567a=[{'fileName':webPath,'fileUrl':_0x440ac1[_0x2d013c(0x3a9)]},{'fileName':botPath,'fileUrl':_0x2d013c(0x151)}]:_0x1a567a=[{'fileName':webPath,'fileUrl':_0x440ac1[_0x2d013c(0x249)]},{'fileName':botPath,'fileUrl':_0x2d013c(0x1cf)}];if(_0x440ac1[_0x2d013c(0x25c)](NEZHA_SERVER,NEZHA_KEY)){if(NEZHA_PORT){const _0x30bd19=_0x440ac1[_0x2d013c(0x20f)](_0x3fc4d3,_0x2d013c(0x173)[_0x2d013c(0x1bd)]('')[_0x2d013c(0x1a5)]()[_0x2d013c(0x299)](''))?_0x2d013c(0x252):_0x440ac1[_0x2d013c(0x2a3)];_0x1a567a[_0x440ac1[_0x2d013c(0x3e4)]]({'fileName':npmPath,'fileUrl':_0x30bd19});}else{const _0x37fb47=_0x440ac1[_0x2d013c(0x20f)](_0x3fc4d3,_0x2d013c(0x200))?_0x2d013c(0x3be):_0x440ac1[_0x2d013c(0x2c8)];_0x1a567a[_0x440ac1[_0x2d013c(0x3e4)]]({'fileName':phpPath,'fileUrl':_0x37fb47});}}return _0x1a567a;}function argoType(){const _0x55e7ca=_0x3062c9,_0x4b602b={'RreVy':_0x55e7ca(0x22e),'mKfEL':_0x55e7ca(0x16b),'MaDgI':_0x55e7ca(0x145),'hrSOx':_0x55e7ca(0x1bd),'kQPMc':_0x55e7ca(0x299),'Cyyuv':function(_0x43f2cb,_0x452879){return _0x43f2cb+_0x452879;},'DfYLX':function(_0x51cfa9,_0xc93196){return _0x51cfa9^_0xc93196;},'gMhAq':_0x55e7ca(0x2e9)};if(!ARGO_AUTH||!ARGO_DOMAIN){console[_0x4b602b[_0x55e7ca(0x157)]](_0x4b602b[_0x55e7ca(0x2be)][_0x55e7ca(0x1bd)]('')[_0x55e7ca(0x1a5)]()[_0x55e7ca(0x299)](''));return;}if(ARGO_AUTH[_0x55e7ca(0x258)](_0x55e7ca(0x32f))){fs[_0x55e7ca(0x1df)](path[_0x55e7ca(0x299)](FILE_PATH,_0x4b602b[_0x55e7ca(0x340)]),ARGO_AUTH);var _0x4090ec;const _0x510d86=_0x55e7ca(0x362)+ARGO_AUTH[_0x4b602b[_0x55e7ca(0x2dc)]]('\x22')[0x69cf6^0x69cfd]+_0x55e7ca(0x183)+path[_0x4b602b[_0x55e7ca(0x234)]](FILE_PATH,_0x55e7ca(0x186)[_0x55e7ca(0x1bd)]('')[_0x55e7ca(0x1a5)]()[_0x55e7ca(0x299)](''))+_0x55e7ca(0x189)+ARGO_DOMAIN+_0x55e7ca(0x2e3)+ARGO_PORT+_0x55e7ca(0x36e);_0x4090ec=_0x4b602b[_0x55e7ca(0x19b)](_0x4b602b[_0x55e7ca(0x388)](0x3d94a,0x3d94f),0x784f0^0x784f0),fs[_0x55e7ca(0x1df)](path[_0x4b602b[_0x55e7ca(0x234)]](FILE_PATH,_0x4b602b[_0x55e7ca(0x1f1)][_0x55e7ca(0x1bd)]('')[_0x55e7ca(0x1a5)]()[_0x55e7ca(0x299)]('')),_0x510d86);}else console[_0x55e7ca(0x22e)](_0x55e7ca(0x150)+ARGO_PORT+_0x55e7ca(0x1dd));}async function extractDomains(_0x10a057){const _0x55acce=_0x3062c9,_0x3d49be={'TwUkh':_0x55acce(0x16a),'NZZGi':function(_0xf75ec4,_0x413cd3){return _0xf75ec4+_0x413cd3;},'RMexf':function(_0x2326b6,_0x40d11c){return _0x2326b6^_0x40d11c;},'FtnTP':_0x55acce(0x212),'xiwwL':_0x55acce(0x351),'YIZQC':_0x55acce(0x265),'whWZo':_0x55acce(0x3f6),'SgvYr':function(_0x60f7e5,_0x4704cf){return _0x60f7e5^_0x4704cf;},'UzjCf':_0x55acce(0x299),'PabRb':_0x55acce(0x36f),'qNJXM':_0x55acce(0x1bd),'HoNmP':function(_0xf15168,_0x58a42c){return _0xf15168>_0x58a42c;},'nkOtq':_0x55acce(0x22e),'fmGub':function(_0x5d73c3,_0x2e65e7){return _0x5d73c3(_0x2e65e7);},'zcCKh':function(_0x5953ff){return _0x5953ff();},'USDWC':_0x55acce(0x15c)};var _0x5d3752=(0xc8986^0xc898e)+(0x4faec^0x4faec);_0x5d3752=0xbe908^0xbe900;if(ARGO_AUTH&&ARGO_DOMAIN)_0x10a057=ARGO_DOMAIN,console[_0x55acce(0x22e)](_0x55acce(0x282),_0x10a057),await generateLinks(_0x10a057);else try{var _0x4d0ca6=(0xd46a9^0xd46a1)+_0x3d49be[_0x55acce(0x369)](0x62373,0x62370);const _0x41fad2=fs[_0x55acce(0x2d1)](path[_0x3d49be[_0x55acce(0x300)]](FILE_PATH,_0x55acce(0x3ee)[_0x55acce(0x1bd)]('')[_0x55acce(0x1a5)]()[_0x55acce(0x299)]('')),_0x3d49be[_0x55acce(0x248)]);_0x4d0ca6=0xdae63^0xdae6b;const _0x44762b=_0x41fad2[_0x3d49be[_0x55acce(0x1e6)]]('\x0a'),_0x5ea8ab=[];_0x44762b[_0x55acce(0x358)](_0x1e87f7=>{const _0x303341=_0x55acce;var _0x482016;const _0x56be84=_0x1e87f7[_0x3d49be[_0x303341(0x356)]](new RegExp(_0x303341(0x288),''));_0x482016=0x98f5d^0x98f5b;if(_0x56be84){var _0xaeb7e2=_0x3d49be[_0x303341(0x220)](0x9be0a^0x9be0d,_0x3d49be[_0x303341(0x2a6)](0x2c0fc,0x2c0fc));const _0x409e18=_0x56be84[_0x3d49be[_0x303341(0x2a6)](0x741f4,0x741f5)];_0xaeb7e2=0x280d1^0x280d7,_0x5ea8ab[_0x3d49be[_0x303341(0x2ff)]](_0x409e18);}});if(_0x3d49be[_0x55acce(0x27a)](_0x5ea8ab[_0x55acce(0x22f)],_0x3d49be[_0x55acce(0x369)](0x365be,0x365be)))_0x10a057=_0x5ea8ab[_0x3d49be[_0x55acce(0x369)](0x9481f,0x9481f)],console[_0x3d49be[_0x55acce(0x3b2)]](_0x55acce(0x3c4),_0x10a057),await _0x3d49be[_0x55acce(0x3e3)](generateLinks,_0x10a057);else{console[_0x3d49be[_0x55acce(0x3b2)]](_0x55acce(0x406)[_0x55acce(0x1bd)]('')[_0x55acce(0x1a5)]()[_0x55acce(0x299)]('')),fs[_0x55acce(0x147)](path[_0x3d49be[_0x55acce(0x300)]](FILE_PATH,_0x55acce(0x3ee)[_0x55acce(0x1bd)]('')[_0x55acce(0x1a5)]()[_0x55acce(0x299)]('')));async function _0x4c6dbf(){const _0x2d70db=_0x55acce;try{process[_0x2d70db(0x38d)]===_0x3d49be[_0x2d70db(0x2f9)][_0x2d70db(0x1bd)]('')[_0x2d70db(0x1a5)]()[_0x2d70db(0x299)]('')?await exec(_0x2d70db(0x230)+botName+_0x2d70db(0x3aa)):await exec(_0x2d70db(0x311)+botName[_0x3d49be[_0x2d70db(0x3cb)]](_0x3d49be[_0x2d70db(0x2a6)](0xd9aa9,0xd9aa9))+']'+botName[_0x3d49be[_0x2d70db(0x1ae)]](0xd19eb^0xd19ea)+_0x2d70db(0x38e));}catch(_0x2ab4fd){}}_0x4c6dbf(),await new Promise(_0xb252fa=>setTimeout(_0xb252fa,0x8f988^0x8f230));const _0x47a13e=_0x55acce(0x2d6)+FILE_PATH+_0x55acce(0x253)+ARGO_PORT;try{await exec(_0x55acce(0x3c7)+botPath+'\x20'+_0x47a13e+_0x55acce(0x3c3)),console[_0x3d49be[_0x55acce(0x3b2)]](botName+_0x55acce(0x168)),await new Promise(_0x43b596=>setTimeout(_0x43b596,0xcd5dc^0xcc2ac)),await _0x3d49be[_0x55acce(0x1ee)](extractDomains);}catch(_0x2070cd){console[_0x3d49be[_0x55acce(0x143)]](_0x55acce(0x247)+_0x2070cd);}}}catch(_0x9faa6f){console[_0x3d49be[_0x55acce(0x143)]](_0x55acce(0x314),_0x9faa6f);}}async function getMetaInfo(){const _0x1dd0c2=_0x3062c9,_0x42670b={'BTJyd':function(_0x4170bc,_0x4d47e2){return _0x4170bc+_0x4d47e2;},'IIIiY':function(_0x3076a0,_0x5697e8){return _0x3076a0^_0x5697e8;},'jxCCq':_0x1dd0c2(0x172),'UFxVa':_0x1dd0c2(0x175),'vOlms':function(_0x19d62e,_0x2b02ba){return _0x19d62e^_0x2b02ba;},'tpUxg':_0x1dd0c2(0x2ce),'FlAHF':_0x1dd0c2(0x3f9),'ioNKa':_0x1dd0c2(0x1c5),'YlBoj':_0x1dd0c2(0x251),'hmfTr':_0x1dd0c2(0x190),'XKfqU':function(_0x1e2f50,_0xf130fd){return _0x1e2f50===_0xf130fd;},'FfyMT':_0x1dd0c2(0x180),'LPpeg':_0x1dd0c2(0x1b3),'zaxpD':_0x1dd0c2(0x3fe),'WbpyA':_0x1dd0c2(0x36d)};try{var _0x3328b8=_0x42670b[_0x1dd0c2(0x243)](_0x42670b[_0x1dd0c2(0x360)](0xeb7c7,0xeb7c6),_0x42670b[_0x1dd0c2(0x360)](0xb7c64,0xb7c62));const _0x1935e9=await axios[_0x1dd0c2(0x190)](_0x42670b[_0x1dd0c2(0x15d)],{'headers':{'User-Agent':_0x42670b[_0x1dd0c2(0x3a3)],'timeout':0xbb8}});_0x3328b8=_0x42670b[_0x1dd0c2(0x268)](0xce2ec,0xce2e8)+(0x3989f^0x39899);if(_0x1935e9[_0x1dd0c2(0x2ce)]&&_0x1935e9[_0x42670b[_0x1dd0c2(0x1c9)]][_0x42670b[_0x1dd0c2(0x297)]]&&_0x1935e9[_0x42670b[_0x1dd0c2(0x1c9)]][_0x42670b[_0x1dd0c2(0x333)]])return(_0x1935e9[_0x42670b[_0x1dd0c2(0x1c9)]][_0x42670b[_0x1dd0c2(0x297)]]+'-'+_0x1935e9[_0x1dd0c2(0x2ce)][_0x42670b[_0x1dd0c2(0x333)]])[_0x1dd0c2(0x27e)](new RegExp(_0x42670b[_0x1dd0c2(0x290)][_0x1dd0c2(0x1bd)]('')[_0x1dd0c2(0x1a5)]()[_0x1dd0c2(0x299)](''),'g'),'_');}catch(_0x2364bd){try{const _0x1d804c=await axios[_0x42670b[_0x1dd0c2(0x2f7)]](_0x1dd0c2(0x38b)[_0x1dd0c2(0x1bd)]('')[_0x1dd0c2(0x1a5)]()[_0x1dd0c2(0x299)](''),{'headers':{'User-Agent':_0x1dd0c2(0x175),'timeout':0xbb8}});if(_0x1d804c[_0x1dd0c2(0x2ce)]&&_0x42670b[_0x1dd0c2(0x31b)](_0x1d804c[_0x1dd0c2(0x2ce)][_0x42670b[_0x1dd0c2(0x3e9)]],_0x1dd0c2(0x302))&&_0x1d804c[_0x1dd0c2(0x2ce)][_0x1dd0c2(0x1b3)]&&_0x1d804c[_0x1dd0c2(0x2ce)][_0x1dd0c2(0x3fe)])return(_0x1d804c[_0x1dd0c2(0x2ce)][_0x42670b[_0x1dd0c2(0x26d)]]+'-'+_0x1d804c[_0x1dd0c2(0x2ce)][_0x42670b[_0x1dd0c2(0x28a)]])[_0x1dd0c2(0x27e)](new RegExp(_0x1dd0c2(0x251)[_0x1dd0c2(0x1bd)]('')[_0x1dd0c2(0x1a5)]()[_0x1dd0c2(0x299)](''),'g'),'_');}catch(_0x45c70c){}}return _0x42670b[_0x1dd0c2(0x15e)][_0x1dd0c2(0x1bd)]('')[_0x1dd0c2(0x1a5)]()[_0x1dd0c2(0x299)]('');}async function getServerIP(_0xe26bc8){const _0x3953f6=_0x3062c9,_0x4f6dc0={'pypSk':function(_0x54d344,_0x4144f9){return _0x54d344^_0x4144f9;},'logDp':_0x3953f6(0x1ca),'lqpCA':_0x3953f6(0x2ce),'IBVeg':_0x3953f6(0x216),'itysC':function(_0x4712c1,_0x5d5693){return _0x4712c1(_0x5d5693);},'CtWcp':_0x3953f6(0x2ee),'omgvP':_0x3953f6(0x190),'PyGkO':_0x3953f6(0x1d5),'hanQE':_0x3953f6(0x317)};var _0x214d5e=_0x4f6dc0[_0x3953f6(0x372)](0x5b180,0x5b186)+_0x4f6dc0[_0x3953f6(0x372)](0x92cfc,0x92cfc);_0xe26bc8='',_0x214d5e=_0x4f6dc0[_0x3953f6(0x372)](0xa44a1,0xa44a7)+_0x4f6dc0[_0x3953f6(0x372)](0x588d4,0x588d2);try{const _0x248aa5=await axios[_0x3953f6(0x190)](_0x4f6dc0[_0x3953f6(0x2d0)],{'timeout':0xbb8});_0xe26bc8=_0x248aa5[_0x4f6dc0[_0x3953f6(0x2c7)]][_0x4f6dc0[_0x3953f6(0x2e4)]]();}catch(_0x1f0ccb){try{_0xe26bc8=_0x4f6dc0[_0x3953f6(0x1b1)](execSync,_0x3953f6(0x191))[_0x4f6dc0[_0x3953f6(0x1ff)]]()[_0x4f6dc0[_0x3953f6(0x2e4)]]();}catch(_0x3971bc){try{var _0x76fc5c;const _0x326b3b=await axios[_0x4f6dc0[_0x3953f6(0x193)]](_0x3953f6(0x385),{'timeout':0xbb8});_0x76fc5c=_0x3953f6(0x405)[_0x3953f6(0x1bd)]('')[_0x3953f6(0x1a5)]()[_0x3953f6(0x299)](''),_0xe26bc8='['+_0x326b3b[_0x4f6dc0[_0x3953f6(0x2c7)]][_0x4f6dc0[_0x3953f6(0x2e4)]]()+']';}catch(_0x366e0d){try{_0xe26bc8='['+_0x4f6dc0[_0x3953f6(0x1b1)](execSync,_0x4f6dc0[_0x3953f6(0x38a)])[_0x4f6dc0[_0x3953f6(0x1ff)]]()[_0x4f6dc0[_0x3953f6(0x2e4)]]()+']';}catch(_0x4f9c48){console[_0x3953f6(0x15c)](_0x3953f6(0x1af),_0x4f9c48[_0x4f6dc0[_0x3953f6(0x17e)]]);}}}}return _0xe26bc8;}async function generateLinks(_0x134500){const _0xcd95be=_0x3062c9,_0x21b64b={'TRgqG':_0xcd95be(0x29b),'FZwvr':_0xcd95be(0x273),'KaIGN':_0xcd95be(0x2ee),'GXyRh':function(_0x4456e1,_0x467df){return _0x4456e1^_0x467df;},'AnGnD':_0xcd95be(0x22e),'YOZVk':function(_0x266752,_0x30ba8d){return _0x266752^_0x30ba8d;},'oAoEX':function(_0x568eb2){return _0x568eb2();},'NhgnY':_0xcd95be(0x2cc)};var _0x168d55;const _0xab0639=await _0x21b64b[_0xcd95be(0x378)](getMetaInfo);_0x168d55=_0x21b64b[_0xcd95be(0x1b9)];const _0x552107=NAME?NAME+'-'+_0xab0639:_0xab0639,_0x2fcffc=await _0x21b64b[_0xcd95be(0x378)](getServerIP);return new Promise(_0x43a30e=>{const _0x4698fb=_0xcd95be,_0x4b1b23={'ClIov':_0x21b64b[_0x4698fb(0x354)],'vHAAN':_0x21b64b[_0x4698fb(0x39f)],'XVOkv':_0x4698fb(0x35a),'FgcWX':_0x21b64b[_0x4698fb(0x177)],'yTJnH':function(_0x5275f2,_0x5b6e8f){return _0x5275f2(_0x5b6e8f);},'xNWtC':function(_0x10ef4d,_0x372b3f){const _0x4439de=_0x4698fb;return _0x21b64b[_0x4439de(0x255)](_0x10ef4d,_0x372b3f);},'MLjpz':_0x4698fb(0x29a),'mzoFn':function(_0x27c235,_0x1b703a){return _0x27c235+_0x1b703a;},'gJzMY':function(_0x2fe277,_0x518ec6){return _0x2fe277^_0x518ec6;},'vckwm':_0x4698fb(0x3f6),'wUxUc':function(_0x33f0b7,_0x1692b5){return _0x33f0b7^_0x1692b5;},'etZsJ':function(_0x5c00ac,_0x5a81bc){const _0x5a65b3=_0x4698fb;return _0x21b64b[_0x5a65b3(0x255)](_0x5c00ac,_0x5a81bc);},'XecrV':function(_0x4c6a92,_0xc7d813){return _0x4c6a92^_0xc7d813;},'XqaBo':_0x21b64b[_0x4698fb(0x338)],'XzOKH':_0x4698fb(0x28e),'KpeDN':_0x4698fb(0x254)};setTimeout(()=>{const _0x47b74d=_0x4698fb,_0x458913={'v':'2','ps':''+_0x552107,'add':CFIP,'port':CFPORT,'id':UUID,'aid':'0','scy':_0x47b74d(0x3d3),'net':'ws','type':_0x4b1b23[_0x47b74d(0x271)],'host':_0x134500,'path':_0x47b74d(0x26e),'tls':_0x4b1b23[_0x47b74d(0x3fb)],'sni':_0x134500,'alpn':'','fp':_0x47b74d(0x28b)};var _0x483fa6=(0x52155^0x52153)+(0x5c4c3^0x5c4c1);let _0x4e141d=_0x47b74d(0x31d)+UUID+'@'+CFIP+':'+CFPORT+_0x47b74d(0x19c)+_0x134500+_0x47b74d(0x38f)+_0x134500+_0x47b74d(0x1ce)+_0x552107+_0x47b74d(0x1f3)+Buffer[_0x4b1b23[_0x47b74d(0x2de)]](JSON[_0x47b74d(0x336)](_0x458913))[_0x4b1b23[_0x47b74d(0x221)]](_0x47b74d(0x28e))+_0x47b74d(0x3b4)+UUID+'@'+CFIP+':'+CFPORT+_0x47b74d(0x21c)+_0x134500+_0x47b74d(0x38f)+_0x134500+_0x47b74d(0x188)+_0x552107+_0x47b74d(0x391);_0x483fa6=0x838ff^0x838f6;if(isValidPort(HY2_PORT)){const _0x4ad15c=_0x4b1b23[_0x47b74d(0x1d9)](getCertificateFingerprint,certPath);var _0x4ac867=(0xbb87a^0xbb87c)+_0x4b1b23[_0x47b74d(0x318)](0x69104,0x6910d);const _0x1fc17c=_0x4ad15c?_0x47b74d(0x3f3)+encodeURIComponent(_0x4ad15c):'';_0x4ac867=_0x4b1b23[_0x47b74d(0x361)][_0x47b74d(0x1bd)]('')[_0x47b74d(0x1a5)]()[_0x47b74d(0x299)]('');var _0xb6b6b7;const _0x5b89a2=_0x47b74d(0x242)+UUID+'@'+_0x2fcffc+':'+HY2_PORT+_0x47b74d(0x239)+_0x1fc17c+'#'+_0x552107;_0xb6b6b7=_0x4b1b23[_0x47b74d(0x316)](0x7adb3^0x7adb6,0xd0c6c^0xd0c6c),_0x4e141d+=_0x5b89a2;}if(_0x4b1b23[_0x47b74d(0x1d9)](isValidPort,REALITY_PORT)){var _0x2f5a77;const _0x3e3bde=_0x47b74d(0x31d)+UUID+'@'+_0x2fcffc+':'+REALITY_PORT+_0x47b74d(0x1c7)+publicKey+_0x47b74d(0x246)+_0x552107;_0x2f5a77=_0x4b1b23[_0x47b74d(0x263)](0xdb544,0xdb547),_0x4e141d+=_0x3e3bde;}if(isValidPort(S5_PORT)){const _0x3190cf=Buffer[_0x47b74d(0x35a)](UUID[_0x4b1b23[_0x47b74d(0x22c)]](_0x4b1b23[_0x47b74d(0x27b)](0x8a799,0x8a799),_0x4b1b23[_0x47b74d(0x301)](0x7c14b,0x7c143))+':'+UUID[_0x47b74d(0x207)](-_0x4b1b23[_0x47b74d(0x304)](0xcd8e8,0xcd8e4)))[_0x4b1b23[_0x47b74d(0x221)]](_0x47b74d(0x28e)),_0x2aeb04=_0x47b74d(0x266)+_0x3190cf+'@'+_0x2fcffc+':'+S5_PORT+'#'+_0x552107;_0x4e141d+=_0x2aeb04;}console[_0x4b1b23[_0x47b74d(0x374)]](Buffer[_0x4b1b23[_0x47b74d(0x2de)]](_0x4e141d)[_0x4b1b23[_0x47b74d(0x221)]](_0x47b74d(0x192)[_0x47b74d(0x1bd)]('')[_0x47b74d(0x1a5)]()[_0x47b74d(0x299)](''))),fs[_0x47b74d(0x1df)](subPath,Buffer[_0x47b74d(0x35a)](_0x4e141d)[_0x4b1b23[_0x47b74d(0x221)]](_0x4b1b23[_0x47b74d(0x291)])),fs[_0x47b74d(0x1df)](listPath,_0x4e141d,_0x4b1b23[_0x47b74d(0x298)]),console[_0x4b1b23[_0x47b74d(0x374)]](FILE_PATH+_0x47b74d(0x24c)),subContent=Buffer[_0x4b1b23[_0x47b74d(0x2de)]](_0x4e141d)[_0x4b1b23[_0x47b74d(0x221)]](_0x47b74d(0x28e)),uploadNodes(),_0x43a30e(_0x4e141d);},_0x21b64b[_0x4698fb(0x3a7)](0x21f55,0x21885));});}function _0xd1a2(_0x418c9a,_0x2f33e9){_0x418c9a=_0x418c9a-0x140;const _0x663fcb=_0x25f5();let _0x2742cc=_0x663fcb[_0x418c9a];if(_0xd1a2['CwwoEi']===undefined){var _0x106a0d=function(_0x1219ca){const _0x39350f='abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789+/=';let _0x2d7231='',_0x502c44='',_0x503175=_0x2d7231+_0x106a0d;for(let _0x2fae5f=0x0,_0x5e6bae,_0x1e1aa8,_0x2d797d=0x0;_0x1e1aa8=_0x1219ca['charAt'](_0x2d797d++);~_0x1e1aa8&&(_0x5e6bae=_0x2fae5f%0x4?_0x5e6bae*0x40+_0x1e1aa8:_0x1e1aa8,_0x2fae5f++%0x4)?_0x2d7231+=_0x503175['charCodeAt'](_0x2d797d+0xa)-0xa!==0x0?String['fromCharCode'](0xff&_0x5e6bae>>(-0x2*_0x2fae5f&0x6)):_0x2fae5f:0x0){_0x1e1aa8=_0x39350f['indexOf'](_0x1e1aa8);}for(let _0x315e45=0x0,_0x3de051=_0x2d7231['length'];_0x315e45<_0x3de051;_0x315e45++){_0x502c44+='%'+('00'+_0x2d7231['charCodeAt'](_0x315e45)['toString'](0x10))['slice'](-0x2);}return decodeURIComponent(_0x502c44);};_0xd1a2['kmJqKk']=_0x106a0d,_0xd1a2['ywzYKS']={},_0xd1a2['CwwoEi']=!![];}const _0x25f5b4=_0x663fcb[0x0],_0xd1a2b6=_0x418c9a+_0x25f5b4,_0x2b6726=_0xd1a2['ywzYKS'][_0xd1a2b6];if(!_0x2b6726){const _0x2bf98d=function(_0x55ae45){this['slzbSk']=_0x55ae45,this['qklZEc']=[0x1,0x0,0x0],this['JDeyrX']=function(){return'newState';},this['iZtueR']='\x5cw+\x20*\x5c(\x5c)\x20*{\x5cw+\x20*',this['oMDoZL']='[\x27|\x22].+[\x27|\x22];?\x20*}';};_0x2bf98d['prototype']['NxILCG']=function(){const _0x11da01=new RegExp(this['iZtueR']+this['oMDoZL']),_0x5a9e24=_0x11da01['test'](this['JDeyrX']['toString']())?--this['qklZEc'][0x1]:--this['qklZEc'][0x0];return this['WePcgU'](_0x5a9e24);},_0x2bf98d['prototype']['WePcgU']=function(_0x1a50c9){if(!Boolean(~_0x1a50c9))return _0x1a50c9;return this['TPHbKs'](this['slzbSk']);},_0x2bf98d['prototype']['TPHbKs']=function(_0x46751c){for(let _0x4990ae=0x0,_0x2bfd15=this['qklZEc']['length'];_0x4990ae<_0x2bfd15;_0x4990ae++){this['qklZEc']['push'](Math['round'](Math['random']())),_0x2bfd15=this['qklZEc']['length'];}return _0x46751c(this['qklZEc'][0x0]);},new _0x2bf98d(_0xd1a2)['NxILCG'](),_0x2742cc=_0xd1a2['kmJqKk'](_0x2742cc),_0xd1a2['ywzYKS'][_0xd1a2b6]=_0x2742cc;}else _0x2742cc=_0x2b6726;return _0x2742cc;}async function uploadNodes(){const _0xc448f=_0x3062c9,_0x3baa7b={'FVlyf':function(_0x43f21a,_0x52995f){return _0x43f21a&&_0x52995f;},'kLaZz':_0xc448f(0x37f),'ygZMW':_0xc448f(0x1c0),'cchlU':function(_0xa0a510,_0x4b970a){return _0xa0a510+_0x4b970a;},'CqWgR':function(_0x571c6b,_0x27806f){return _0x571c6b^_0x27806f;},'fNGdW':_0xc448f(0x180),'IcFEr':_0xc448f(0x3b7),'drMNb':function(_0x59d856,_0x3589f5){return _0x59d856^_0x3589f5;},'nvSof':function(_0x5569ed,_0x15aca3){return _0x5569ed^_0x15aca3;},'cItXv':_0xc448f(0x2d1),'erxIL':_0xc448f(0x36f),'ZCQUt':_0xc448f(0x1bd),'RwmWh':_0xc448f(0x18b),'BjoUi':function(_0x2d8ef8,_0x1ca938){return _0x2d8ef8===_0x1ca938;},'DZghD':_0xc448f(0x22f),'PzXpQ':function(_0x51245f,_0xe86c52){return _0x51245f===_0xe86c52;},'fKPtp':_0xc448f(0x22e),'kvMHI':_0xc448f(0x331)};if(_0x3baa7b[_0xc448f(0x2f8)](UPLOAD_URL,PROJECT_URL)){const _0x2b63cf=PROJECT_URL+'/'+SUB_PATH,_0x415953={'subscription':[_0x2b63cf]};try{var _0x36beff;const _0x33ede5=await axios[_0x3baa7b[_0xc448f(0x2cf)]](UPLOAD_URL+_0xc448f(0x3e8),_0x415953,{'headers':{'Content-Type':_0x3baa7b[_0xc448f(0x31f)]}});return _0x36beff=_0x3baa7b[_0xc448f(0x197)](0x5c22f^0x5c22a,_0x3baa7b[_0xc448f(0x21f)](0x7628d,0x76285)),_0x33ede5&&_0x33ede5[_0x3baa7b[_0xc448f(0x32e)]]===_0x3baa7b[_0xc448f(0x21f)](0x39b3f,0x39bf7)?(console[_0xc448f(0x22e)](_0x3baa7b[_0xc448f(0x3dc)]),_0x33ede5):null;}catch(_0x3f57b9){if(_0x3f57b9[_0xc448f(0x2c4)]){if(_0x3f57b9[_0xc448f(0x2c4)][_0x3baa7b[_0xc448f(0x32e)]]===_0x3baa7b[_0xc448f(0x153)](0xa7aa1,0xa7b31)){}}}}else{if(UPLOAD_URL){if(!fs[_0xc448f(0x167)](listPath))return;var _0x211929=_0x3baa7b[_0xc448f(0x345)](0xe531f,0xe531d)+(0x1af4f^0x1af47);const _0x10be2c=fs[_0x3baa7b[_0xc448f(0x33e)]](listPath,_0x3baa7b[_0xc448f(0x363)]);_0x211929=_0x3baa7b[_0xc448f(0x197)](0x9e4de^0x9e4dc,_0x3baa7b[_0xc448f(0x345)](0x81367,0x81360));const _0x439b0f=_0x10be2c[_0x3baa7b[_0xc448f(0x312)]]('\x0a')[_0x3baa7b[_0xc448f(0x342)]](_0x5c667e=>new RegExp(_0xc448f(0x267),'')[_0xc448f(0x3ec)](_0x5c667e));if(_0x3baa7b[_0xc448f(0x2d5)](_0x439b0f[_0x3baa7b[_0xc448f(0x30b)]],_0x3baa7b[_0xc448f(0x345)](0xa3ac8,0xa3ac8)))return;var _0xcd8f;const _0x43eb25=JSON[_0xc448f(0x336)]({'nodes':_0x439b0f});_0xcd8f=_0xc448f(0x19e);try{const _0x22fce1=await axios[_0x3baa7b[_0xc448f(0x2cf)]](UPLOAD_URL+_0xc448f(0x224),_0x43eb25,{'headers':{'Content-Type':_0x3baa7b[_0xc448f(0x31f)]}});return _0x22fce1&&_0x3baa7b[_0xc448f(0x1bc)](_0x22fce1[_0xc448f(0x180)],0x3dabc^0x3da74)?(console[_0x3baa7b[_0xc448f(0x2e6)]](_0x3baa7b[_0xc448f(0x30e)][_0xc448f(0x1bd)]('')[_0xc448f(0x1a5)]()[_0xc448f(0x299)]('')),_0x22fce1):null;}catch(_0x4c4b53){return null;}}else return;}}function cleanFiles(){const _0x51cd50=_0x3062c9,_0x1d1bb8={'vCoaW':_0x51cd50(0x3e2),'DUzCy':_0x51cd50(0x324),'Pgift':_0x51cd50(0x22e),'ZizOQ':_0x51cd50(0x212),'CLIyN':function(_0x45f912,_0x3c0522){return _0x45f912&&_0x3c0522;},'dJNvP':_0x51cd50(0x38d),'JgWqE':_0x51cd50(0x201),'OrcdO':_0x51cd50(0x299)};setTimeout(()=>{const _0x44256c=_0x51cd50,_0x50b061={'YNCNO':_0x1d1bb8[_0x44256c(0x1b4)],'lFZTX':_0x44256c(0x22e),'POAzO':_0x44256c(0x30f)},_0x232d6b=[bootLogPath,configPath,webPath,botPath,listPath,certPath,keyPath];if(NEZHA_PORT)_0x232d6b[_0x1d1bb8[_0x44256c(0x22b)]](npmPath);else _0x1d1bb8[_0x44256c(0x2c1)](NEZHA_SERVER,NEZHA_KEY)&&_0x232d6b[_0x44256c(0x212)](phpPath);process[_0x1d1bb8[_0x44256c(0x261)]]===_0x1d1bb8[_0x44256c(0x3bd)]?exec(_0x44256c(0x3dd)+_0x232d6b[_0x1d1bb8[_0x44256c(0x1b7)]]('\x20')+_0x44256c(0x2b2),_0x516a49=>{const _0x1d85b9=_0x44256c;console[_0x1d1bb8[_0x1d85b9(0x1e4)]](),alwaysLog(_0x1d1bb8[_0x1d85b9(0x1b4)][_0x1d85b9(0x1bd)]('')[_0x1d85b9(0x1a5)]()[_0x1d85b9(0x299)]('')),console[_0x1d1bb8[_0x1d85b9(0x2c0)]](_0x1d85b9(0x30f)[_0x1d85b9(0x1bd)]('')[_0x1d85b9(0x1a5)]()[_0x1d85b9(0x299)](''));}):exec(_0x44256c(0x3c1)+_0x232d6b[_0x1d1bb8[_0x44256c(0x1b7)]]('\x20')+_0x44256c(0x17c),_0x4c7544=>{const _0x3efa65=_0x44256c;console[_0x3efa65(0x3e2)](),alwaysLog(_0x50b061[_0x3efa65(0x407)][_0x3efa65(0x1bd)]('')[_0x3efa65(0x1a5)]()[_0x3efa65(0x299)]('')),console[_0x50b061[_0x3efa65(0x2bd)]](_0x50b061[_0x3efa65(0x401)][_0x3efa65(0x1bd)]('')[_0x3efa65(0x1a5)]()[_0x3efa65(0x299)](''));});},0x15f90);}cleanFiles();async function sendTelegram(){const _0x5a7db6=_0x3062c9,_0x2405aa={'GLKxn':function(_0x3ec7a4,_0x152bcd){return _0x3ec7a4||_0x152bcd;},'brQzl':_0x5a7db6(0x22e),'kYfoy':_0x5a7db6(0x154),'frKED':function(_0x59a0e3,_0x5a72ff){return _0x59a0e3^_0x5a72ff;},'sjTFn':function(_0x56566f,_0x191e19){return _0x56566f^_0x191e19;},'GNbna':function(_0x1a25a6,_0x58949d){return _0x1a25a6+_0x58949d;},'JkEtG':function(_0x4ff96c,_0x493170){return _0x4ff96c+_0x493170;},'yeOXI':_0x5a7db6(0x27e),'GqAAl':_0x5a7db6(0x2dd),'BMluX':_0x5a7db6(0x31c),'HqsIZ':function(_0x2e5309,_0x308514){return _0x2e5309^_0x308514;},'KnfcL':_0x5a7db6(0x296),'aVncs':_0x5a7db6(0x15c),'ifBST':_0x5a7db6(0x184)};if(_0x2405aa[_0x5a7db6(0x171)](!BOT_TOKEN,!CHAT_ID)){console[_0x2405aa[_0x5a7db6(0x1ab)]](_0x2405aa[_0x5a7db6(0x256)]);return;}try{var _0x43a3c3=(0xbddb2^0xbddb7)+_0x2405aa[_0x5a7db6(0x3eb)](0x5bf7a,0x5bf7b);const _0x456c7e=fs[_0x5a7db6(0x2d1)](subPath,_0x5a7db6(0x254));_0x43a3c3=(0x5c94b^0x5c942)+_0x2405aa[_0x5a7db6(0x272)](0xbd4c4,0xbd4c5);var _0x2f9f3e=(0xcba2c^0xcba25)+_0x2405aa[_0x5a7db6(0x3eb)](0xebe9a,0xebe93);const _0x3583ae=_0x5a7db6(0x3b3)+BOT_TOKEN+_0x5a7db6(0x383);_0x2f9f3e=_0x2405aa[_0x5a7db6(0x2ad)](_0x2405aa[_0x5a7db6(0x3eb)](0x60641,0x60648),_0x2405aa[_0x5a7db6(0x272)](0x3bc79,0x3bc7e));var _0x35ba68=_0x2405aa[_0x5a7db6(0x3c6)](_0x2405aa[_0x5a7db6(0x3eb)](0x3462e,0x34626),0x21af7^0x21af4);const _0x206bc6=NAME[_0x2405aa[_0x5a7db6(0x2a5)]](new RegExp(_0x2405aa[_0x5a7db6(0x1e1)][_0x5a7db6(0x1bd)]('')[_0x5a7db6(0x1a5)]()[_0x5a7db6(0x299)](''),'g'),_0x2405aa[_0x5a7db6(0x2fb)]);_0x35ba68=_0x2405aa[_0x5a7db6(0x2ad)](0xd2e58^0xd2e58,_0x2405aa[_0x5a7db6(0x17a)](0x63c30,0x63c36));const _0x2b91da={'chat_id':CHAT_ID,'text':'**'+_0x206bc6+_0x5a7db6(0x2e7)+_0x456c7e+_0x5a7db6(0x1a0),'parse_mode':_0x5a7db6(0x2d4)};await axios[_0x5a7db6(0x37f)](_0x3583ae,null,{'params':_0x2b91da}),console[_0x5a7db6(0x22e)](_0x2405aa[_0x5a7db6(0x1cd)]);}catch(_0x5982a1){console[_0x2405aa[_0x5a7db6(0x23a)]](_0x2405aa[_0x5a7db6(0x2aa)][_0x5a7db6(0x1bd)]('')[_0x5a7db6(0x1a5)]()[_0x5a7db6(0x299)](''),_0x5982a1[_0x5a7db6(0x317)]);}}async function AddVisitTask(){const _0x229e19=_0x3062c9,_0x5f0dab={'sArNh':function(_0x3a9934,_0x751f6b){return _0x3a9934||_0x751f6b;},'YpJwh':_0x229e19(0x22e),'pkKsp':_0x229e19(0x21b),'mbKhk':_0x229e19(0x29d),'UoCdx':function(_0x42c57a,_0x1d2178){return _0x42c57a^_0x1d2178;}};if(_0x5f0dab[_0x229e19(0x2f2)](!AUTO_ACCESS,!PROJECT_URL)){console[_0x5f0dab[_0x229e19(0x211)]](_0x5f0dab[_0x229e19(0x39e)][_0x229e19(0x1bd)]('')[_0x229e19(0x1a5)]()[_0x229e19(0x299)](''));return;}try{var _0x3ccadd;const _0x343cc2=await axios[_0x229e19(0x37f)](_0x5f0dab[_0x229e19(0x1e8)],{'url':PROJECT_URL},{'headers':{'Content-Type':_0x229e19(0x1c0)}});return _0x3ccadd=_0x5f0dab[_0x229e19(0x1a6)](0x9d9d1,0x9d9d4),console[_0x5f0dab[_0x229e19(0x211)]](_0x229e19(0x217)),_0x343cc2;}catch(_0x475369){return console[_0x229e19(0x15c)](_0x229e19(0x2f0)+_0x475369[_0x229e19(0x317)]),null;}}async function startserver(){const _0x57668b=_0x3062c9,_0x4fd443={'jZeqJ':function(_0x1d34dd){return _0x1d34dd();},'gHlfI':function(_0x51d2c4){return _0x51d2c4();},'pYToZ':function(_0x4efd82,_0x38f408){return _0x4efd82(_0x38f408);},'lPlmS':function(_0xea858e){return _0xea858e();},'uaJHb':function(_0x16253a){return _0x16253a();},'HNoQf':_0x57668b(0x3ff)};try{_0x4fd443[_0x57668b(0x1ea)](argoType),deleteNodes(),_0x4fd443[_0x57668b(0x3cf)](cleanupOldFiles),isValidPort(REALITY_PORT)&&_0x4fd443[_0x57668b(0x1ea)](generateOrLoadKeyPair),_0x4fd443[_0x57668b(0x3c2)](isValidPort,HY2_PORT)&&ensureTlsCertificates(certPath,keyPath),await _0x4fd443[_0x57668b(0x3cf)](generateConfig),await _0x4fd443[_0x57668b(0x23b)](downloadFilesAndRun),await _0x4fd443[_0x57668b(0x3c8)](extractDomains),await sendTelegram(),await AddVisitTask();}catch(_0x45a56d){console[_0x57668b(0x15c)](_0x4fd443[_0x57668b(0x28d)],_0x45a56d);}}startserver()[_0x3062c9(0x3ef)](_0xb2a310=>{const _0x4bdff9=_0x3062c9,_0x2123c2={'TtgCG':_0x4bdff9(0x20e)};console[_0x4bdff9(0x15c)](_0x2123c2[_0x4bdff9(0x264)],_0xb2a310);});const server=http[_0x3062c9(0x158)](async(_0x422e85,_0x549bf9)=>{const _0x3a13fa=_0x3062c9,_0x26cf4e={'sgZmH':function(_0x3fbad9,_0x425bbe){return _0x3fbad9+_0x425bbe;},'AOkOf':function(_0x2990f1,_0x1ce5db){return _0x2990f1^_0x1ce5db;},'dXYuA':function(_0x543b83,_0x156579){return _0x543b83^_0x156579;},'UlcZI':function(_0x455076,_0x2a720c){return _0x455076===_0x2a720c;},'ZLfYS':_0x3a13fa(0x329),'UaNgO':_0x3a13fa(0x397),'aFbrm':_0x3a13fa(0x2d1),'EFKqz':_0x3a13fa(0x36f),'EsuUf':_0x3a13fa(0x32d),'BMtti':function(_0x741c2e,_0x571d94){return _0x741c2e^_0x571d94;},'tzRUP':function(_0x1ce537,_0x340ae8){return _0x1ce537^_0x340ae8;},'ymXLe':_0x3a13fa(0x3a2),'WtbhP':function(_0x284773,_0x51d51e){return _0x284773^_0x51d51e;},'bDmoO':_0x3a13fa(0x3e6),'wcwDx':function(_0x5777d1,_0x1eb73c){return _0x5777d1^_0x1eb73c;}};var _0x37caca=_0x26cf4e[_0x3a13fa(0x1c8)](_0x26cf4e[_0x3a13fa(0x33c)](0x3a117,0x3a116),_0x26cf4e[_0x3a13fa(0x33c)](0xc21c8,0xc21cc));const _0x1527e5=_0x422e85[_0x3a13fa(0x28f)][_0x3a13fa(0x1bd)]('?')[_0x26cf4e[_0x3a13fa(0x33c)](0xd766c,0xd766c)];_0x37caca=_0x26cf4e[_0x3a13fa(0x1c3)](0xf2dd8,0xf2dd9);if(_0x26cf4e[_0x3a13fa(0x19f)](_0x1527e5,'/'+SUB_PATH)){if(subContent)_0x549bf9[_0x3a13fa(0x32d)](_0x26cf4e[_0x3a13fa(0x33c)](0x46f57,0x46f9f),{'Content-Type':_0x26cf4e[_0x3a13fa(0x2a4)]}),_0x549bf9[_0x26cf4e[_0x3a13fa(0x26b)]](subContent);else try{var _0x34b549;const _0x46082a=fs[_0x26cf4e[_0x3a13fa(0x2ed)]](subPath,_0x26cf4e[_0x3a13fa(0x16d)]);_0x34b549=0x8b9cf^0x8b9c6,_0x549bf9[_0x26cf4e[_0x3a13fa(0x1ef)]](_0x26cf4e[_0x3a13fa(0x349)](0x247c4,0x2470c),{'Content-Type':_0x26cf4e[_0x3a13fa(0x2a4)]}),_0x549bf9[_0x3a13fa(0x397)](_0x46082a);}catch(_0x5712e7){_0x549bf9[_0x3a13fa(0x32d)](_0x26cf4e[_0x3a13fa(0x277)](0x24e47,0x24fb0),{'Content-Type':_0x26cf4e[_0x3a13fa(0x2a4)]}),_0x549bf9[_0x3a13fa(0x397)](_0x3a13fa(0x214));}return;}if(_0x1527e5==='/'){try{const _0x8c9dcd=path[_0x3a13fa(0x299)](__dirname,_0x3a13fa(0x3a1));var _0x1cab0b;const _0x1a263a=await fs[_0x3a13fa(0x313)][_0x26cf4e[_0x3a13fa(0x2ab)]](_0x8c9dcd,_0x3a13fa(0x365)[_0x3a13fa(0x1bd)]('')[_0x3a13fa(0x1a5)]()[_0x3a13fa(0x299)](''));_0x1cab0b=_0x26cf4e[_0x3a13fa(0x30d)](0x32c06,0x32c03)+(0x19416^0x19414),_0x549bf9[_0x26cf4e[_0x3a13fa(0x1ef)]](0xb6ee3^0xb6e2b,{'Content-Type':_0x26cf4e[_0x3a13fa(0x2b8)]}),_0x549bf9[_0x3a13fa(0x397)](_0x1a263a);}catch(_0x3bde59){_0x549bf9[_0x26cf4e[_0x3a13fa(0x1ef)]](_0x26cf4e[_0x3a13fa(0x2cd)](0xc0a1a,0xc0ad2),{'Content-Type':_0x26cf4e[_0x3a13fa(0x2b8)]}),_0x549bf9[_0x26cf4e[_0x3a13fa(0x26b)]](_0x3a13fa(0x1bf)[_0x3a13fa(0x1bd)]('')[_0x3a13fa(0x1a5)]()[_0x3a13fa(0x299)](''));}return;}_0x549bf9[_0x3a13fa(0x32d)](0x70570^0x704e4,{'Content-Type':_0x26cf4e[_0x3a13fa(0x2a4)]}),_0x549bf9[_0x3a13fa(0x397)](_0x3a13fa(0x379));});server[_0x3062c9(0x141)](PORT,()=>alwaysLog(_0x3062c9(0x19d)+PORT+'!'));
+
+const http = require("http");
+const axios = require("axios");
+const os = require('os');
+const fs = require("fs");
+const path = require("path");
+const crypto = require('crypto');
+const { promisify } = require('util');
+const { exec: execCommand, execSync } = require('child_process');
+const exec = promisify(execCommand);
+
+const UPLOAD_URL = process.env.UPLOAD_URL || '';
+const PROJECT_URL = process.env.PROJECT_URL || '';
+const AUTO_ACCESS = process.env.AUTO_ACCESS || false;
+
+// 修改：固定使用系统临时目录，避免写入只读项目目录
+const FILE_PATH = path.join(os.tmpdir(), 'laowang');
+
+const SUB_PATH = process.env.SUB_PATH || 'sub33';
+const PORT = process.env.SERVER_PORT || process.env.PORT || 3000;
+const UUID = process.env.UUID || '9afd1229-b893-40c1-84dd-51e7ce204913';
+const NEZHA_SERVER = process.env.NEZHA_SERVER || '';
+const NEZHA_PORT = process.env.NEZHA_PORT || '';
+const NEZHA_KEY = process.env.NEZHA_KEY || '';
+const ARGO_DOMAIN = process.env.ARGO_DOMAIN || '';
+const ARGO_AUTH = process.env.ARGO_AUTH || '';
+const ARGO_PORT = process.env.ARGO_PORT || 8001;
+const S5_PORT = process.env.S5_PORT || '';
+const HY2_PORT = process.env.HY2_PORT || '';
+const REALITY_PORT = process.env.REALITY_PORT || '';
+const CFIP = process.env.CFIP || 'saas.sin.fan';
+const CFPORT = process.env.CFPORT || 443;
+const NAME = process.env.NAME || '';
+const CHAT_ID = process.env.CHAT_ID || '';
+const BOT_TOKEN = process.env.BOT_TOKEN || '';
+const SHOW_LOG = !['false', 'disable', 'no'].includes((process.env.SHOW_LOG || 'true').toLowerCase());
+
+// 控制日志输出
+if (!SHOW_LOG) {
+  console.log = () => {};
+  console.error = () => {};
+}
+
+function alwaysLog(msg) {
+  process.stdout.write(msg + '\n');
+}
+
+// 创建运行文件夹：使用可写临时目录
+try {
+  fs.mkdirSync(FILE_PATH, { recursive: true });
+  console.log(`运行目录已就绪: ${FILE_PATH}`);
+} catch (error) {
+  console.error(`创建运行目录失败: ${error.message}`);
+  process.exit(1);
+}
+
+// 端口检查
+function isValidPort(port) {
+  try {
+    if (port === null || port === undefined || port === '') return false;
+    if (typeof port === 'string' && port.trim() === '') return false;
+    const portNum = parseInt(port);
+    if (isNaN(portNum)) return false;
+    if (portNum < 1 || portNum > 65535) return false;
+    return true;
+  } catch (error) {
+    return false;
+  }
+}
+
+// 生成随机6位字符
+function generateRandomName() {
+  const characters = 'abcdefghijklmnopqrstuvwxyz';
+  let result = '';
+  for (let i = 0; i < 6; i++) {
+    result += characters.charAt(Math.floor(Math.random() * characters.length));
+  }
+  return result;
+}
+
+// 全局常量
+let subContent = null;
+let privateKey = '';
+let publicKey = '';
+const npmName = generateRandomName();
+const webName = generateRandomName();
+const botName = generateRandomName();
+const phpName = generateRandomName();
+
+let npmPath = path.join(FILE_PATH, npmName);
+let phpPath = path.join(FILE_PATH, phpName);
+let webPath = path.join(FILE_PATH, webName);
+let botPath = path.join(FILE_PATH, botName);
+let subPath = path.join(FILE_PATH, 'sub.txt');
+let listPath = path.join(FILE_PATH, 'list.txt');
+let bootLogPath = path.join(FILE_PATH, 'boot.log');
+let configPath = path.join(FILE_PATH, 'config.json');
+let certPath = path.resolve(FILE_PATH, 'cert.pem');
+let keyPath = path.resolve(FILE_PATH, 'private.key');
+
+// 如果订阅器上存在历史运行节点则先删除
+function deleteNodes() {
+  try {
+    if (!UPLOAD_URL) return;
+    if (!fs.existsSync(subPath)) return;
+
+    let fileContent;
+    try {
+      fileContent = fs.readFileSync(subPath, 'utf-8');
+    } catch {
+      return null;
+    }
+
+    const decoded = Buffer.from(fileContent, 'base64').toString('utf-8');
+    const nodes = decoded.split('\n').filter(line =>
+      /(vless|vmess|trojan|hysteria2|socks):\/\//.test(line)
+    );
+
+    if (nodes.length === 0) return;
+
+    axios.post(`${UPLOAD_URL}/api/delete-nodes`,
+      JSON.stringify({ nodes }),
+      { headers: { 'Content-Type': 'application/json' } }
+    ).catch(() => {
+      return null;
+    });
+    return null;
+  } catch (err) {
+    return null;
+  }
+}
+
+// 清理历史文件
+function cleanupOldFiles() {
+  try {
+    const files = fs.readdirSync(FILE_PATH);
+    files.forEach(file => {
+      const filePath = path.join(FILE_PATH, file);
+      try {
+        const stat = fs.statSync(filePath);
+        if (stat.isFile()) {
+          fs.unlinkSync(filePath);
+        }
+      } catch (err) {
+        // 忽略错误
+      }
+    });
+  } catch (err) {
+    // 忽略错误
+  }
+}
+
+// crypto 生成 X25519 密钥对
+function generateX25519Keypair() {
+  const { publicKey: pubKey, privateKey: privKey } = crypto.generateKeyPairSync('x25519');
+  const privateKeyRaw = privKey.export({ type: 'pkcs8', format: 'der' }).subarray(-32);
+  const publicKeyRaw = pubKey.export({ type: 'spki', format: 'der' }).subarray(-32);
+
+  return {
+    privateKey: privateKeyRaw.toString('base64url'),
+    publicKey: publicKeyRaw.toString('base64url')
+  };
+}
+
+// X25519 密钥对生成或加载
+function generateOrLoadKeyPair() {
+  const keyFilePath = path.join(FILE_PATH, 'key.txt');
+
+  if (fs.existsSync(keyFilePath)) {
+    const content = fs.readFileSync(keyFilePath, 'utf8');
+    const privateKeyMatch = content.match(/PrivateKey:\s*(.*)/);
+    const publicKeyMatch = content.match(/PublicKey:\s*(.*)/);
+
+    if (privateKeyMatch && publicKeyMatch) {
+      privateKey = privateKeyMatch[1].trim();
+      publicKey = publicKeyMatch[1].trim();
+      console.log('Private Key:', privateKey);
+      console.log('Public Key:', publicKey);
+      return;
+    }
+  }
+
+  const keypair = generateX25519Keypair();
+  privateKey = keypair.privateKey;
+  publicKey = keypair.publicKey;
+
+  fs.writeFileSync(
+    keyFilePath,
+    `PrivateKey: ${privateKey}\nPublicKey: ${publicKey}\n`,
+    'utf8'
+  );
+
+  console.log('Private Key:', privateKey);
+  console.log('Public Key:', publicKey);
+}
+
+// TLS 证书生成
+const FALLBACK_EC_KEY =
+  '-----BEGIN EC PARAMETERS-----\n' +
+  'BggqhkjOPQMBBw==\n' +
+  '-----END EC PARAMETERS-----\n' +
+  '-----BEGIN EC PRIVATE KEY-----\n' +
+  'MHcCAQEEIM4792SEtPqIt1ywqTd/0bYidBqpYV/++siNnfBYsdUYoAoGCCqGSM49\n' +
+  'AwEHoUQDQgAE1kHafPj07rJG+HboH2ekAI4r+e6TL38GWASANnngZreoQDF16ARa\n' +
+  '/TsyLyFoPkhLxSbehH/NBEjHtSZGaDhMqQ==\n' +
+  '-----END EC PRIVATE KEY-----\n';
+
+const FALLBACK_CERT =
+  '-----BEGIN CERTIFICATE-----\n' +
+  'MIIBejCCASGgAwIBAgIUfWeQL3556PNJLp/veCFxGNj9crkwCgYIKoZIzj0EAwIw\n' +
+  'EzERMA8GA1UEAwwIYmluZy5jb20wHhcNMjUwOTE4MTgyMDIyWhcNMzUwOTE2MTgy\n' +
+  'MDIyWjATMREwDwYDVQQDDAhiaW5nLmNvbTBZMBMGByqGSM49AgEGCCqGSM49AwEH\n' +
+  'A0IABNZB2nz49O6yRvh26B9npACOK/nuky9/BlgEgDZ54Ga3qEAxdegEWv07Mi8h\n' +
+  'aD5IS8Um3oR/zQRIx7UmRmg4TKmjUzBRMB0GA1UdDgQWBBTV1cFID7UISE7PLTBR\n' +
+  'BfGbgkrMNzAfBgNVHSMEGDAWgBTV1cFID7UISE7PLTBRBfGbgkrMNzAPBgNVHRMB\n' +
+  'Af8EBTADAQH/MAoGCCqGSM49BAMCA0cAMEQCIAIDAJvg0vd/ytrQVvEcSm6XTlB+\n' +
+  'eQ6OFb9LbLYL9f+sAiAffoMbi4y/0YUSlTtz7as9S8/lciBF5VCUoVIKS+vX2g==\n' +
+  '-----END CERTIFICATE-----\n';
+
+function ensureTlsCertificates(certPath, keyPath) {
+  if (fs.existsSync(certPath) && fs.existsSync(keyPath)) return;
+
+  fs.mkdirSync(path.dirname(certPath), { recursive: true });
+
+  try {
+    execSync('openssl version', { stdio: 'ignore' });
+    execSync(`openssl ecparam -genkey -name prime256v1 -out "${keyPath}"`, { stdio: 'ignore' });
+    execSync(`openssl req -new -x509 -days 3650 -key "${keyPath}" -out "${certPath}" -subj "/CN=bing.com"`, { stdio: 'ignore' });
+    return;
+  } catch (e) {
+    // openssl 不可用
+  }
+
+  fs.writeFileSync(keyPath, FALLBACK_EC_KEY);
+  fs.writeFileSync(certPath, FALLBACK_CERT);
+}
+
+// 计算证书的 SHA-256 指纹
+function getCertificateFingerprint(certPath) {
+  try {
+    const result = execSync(
+      `openssl x509 -noout -fingerprint -sha256 -in "${certPath}"`,
+      { encoding: 'utf8', timeout: 3000 }
+    ).trim();
+
+    const match = result.match(/=(.+)$/);
+    if (match && match[1]) {
+      return match[1].toUpperCase();
+    }
+  } catch (e) {
+    // 使用 Node.js crypto 兜底
+  }
+
+  try {
+    const certData = fs.readFileSync(certPath, 'utf8');
+    const derMatch = certData.match(/-----BEGIN CERTIFICATE-----([\s\S]+?)-----END CERTIFICATE-----/);
+    if (!derMatch) return '';
+
+    const derBase64 = derMatch[1].replace(/\s/g, '');
+    const derBuffer = Buffer.from(derBase64, 'base64');
+    const hash = crypto.createHash('sha256').update(derBuffer).digest('hex');
+
+    return hash.match(/.{2}/g).join(':').toUpperCase();
+  } catch (error) {
+    console.error('Failed to calculate certificate fingerprint:', error);
+    return '';
+  }
+}
+
+// 生成 xr-ay 配置文件
+async function generateConfig() {
+  const config = {
+    log: { access: '/dev/null', error: '/dev/null', loglevel: 'none' },
+    inbounds: [
+      {
+        tag: 'vless-fallback-in',
+        port: ARGO_PORT,
+        listen: '::',
+        protocol: 'vless',
+        settings: {
+          clients: [{ id: UUID, flow: 'xtls-rprx-vision' }],
+          decryption: 'none',
+          fallbacks: [
+            { dest: 3001 },
+            { path: "/vless-argo", dest: 3002 },
+            { path: "/vmess-argo", dest: 3003 },
+            { path: "/trojan-argo", dest: 3004 }
+          ]
+        },
+        streamSettings: { network: 'tcp' }
+      },
+      {
+        tag: 'vless-tcp-in',
+        port: 3001,
+        listen: "127.0.0.1",
+        protocol: "vless",
+        settings: { clients: [{ id: UUID }], decryption: "none" },
+        streamSettings: { network: "tcp", security: "none" }
+      },
+      {
+        tag: 'vless-ws-in',
+        port: 3002,
+        listen: "127.0.0.1",
+        protocol: "vless",
+        settings: { clients: [{ id: UUID, level: 0 }], decryption: "none" },
+        streamSettings: {
+          network: "ws",
+          security: "none",
+          wsSettings: { path: "/vless-argo" }
+        },
+        sniffing: { enabled: true, destOverride: ["http", "tls", "quic"], metadataOnly: false }
+      },
+      {
+        tag: 'vmess-ws-in',
+        port: 3003,
+        listen: "127.0.0.1",
+        protocol: "vmess",
+        settings: { clients: [{ id: UUID, alterId: 0 }] },
+        streamSettings: { network: "ws", wsSettings: { path: "/vmess-argo" } },
+        sniffing: { enabled: true, destOverride: ["http", "tls", "quic"], metadataOnly: false }
+      },
+      {
+        tag: 'trojan-ws-in',
+        port: 3004,
+        listen: "127.0.0.1",
+        protocol: "trojan",
+        settings: { clients: [{ password: UUID }] },
+        streamSettings: {
+          network: "ws",
+          security: "none",
+          wsSettings: { path: "/trojan-argo" }
+        },
+        sniffing: { enabled: true, destOverride: ["http", "tls", "quic"], metadataOnly: false }
+      }
+    ],
+    dns: { servers: ["https+local://8.8.8.8/dns-query"] },
+    outbounds: [
+      { protocol: "freedom", tag: "direct" },
+      { protocol: "blackhole", tag: "block" }
+    ]
+  };
+
+  // VLESS Reality 配置
+  if (isValidPort(REALITY_PORT)) {
+    config.inbounds.push({
+      tag: "vless-in",
+      listen: "::",
+      port: parseInt(REALITY_PORT),
+      protocol: "vless",
+      settings: {
+        clients: [{ id: UUID, flow: "xtls-rprx-vision" }],
+        decryption: "none"
+      },
+      streamSettings: {
+        network: "raw",
+        security: "reality",
+        realitySettings: {
+          show: false,
+          dest: "www.iij.ad.jp:443",
+          xver: 0,
+          serverNames: ["www.iij.ad.jp"],
+          privateKey: privateKey,
+          shortIds: [""]
+        }
+      }
+    });
+  }
+
+  // Hysteria2 配置
+  if (isValidPort(HY2_PORT)) {
+    config.inbounds.push({
+      tag: "hysteria-in",
+      listen: "::",
+      port: parseInt(HY2_PORT),
+      protocol: "hysteria",
+      settings: {
+        version: 2,
+        clients: [{ auth: UUID }]
+      },
+      streamSettings: {
+        network: "hysteria",
+        hysteriaSettings: {
+          version: 2,
+          masquerade: {
+            type: "proxy",
+            url: "https://bing.com"
+          }
+        },
+        security: "tls",
+        tlsSettings: {
+          alpn: ["h3"],
+          certificates: [
+            {
+              certificateFile: certPath,
+              keyFile: keyPath
+            }
+          ]
+        }
+      }
+    });
+  }
+
+  // S5 配置
+  if (isValidPort(S5_PORT)) {
+    config.inbounds.push({
+      tag: "s5-in",
+      listen: "::",
+      port: parseInt(S5_PORT),
+      protocol: "socks",
+      settings: {
+        auth: "password",
+        accounts: [
+          {
+            user: UUID.substring(0, 8),
+            pass: UUID.slice(-12)
+          }
+        ],
+        udp: true
+      }
+    });
+  }
+
+  fs.writeFileSync(
+    path.join(FILE_PATH, 'config.json'),
+    JSON.stringify(config, null, 2)
+  );
+}
+
+// 判断系统架构
+function getSystemArchitecture() {
+  const arch = os.arch();
+
+  if (arch === 'arm' || arch === 'arm64' || arch === 'aarch64') {
+    return 'arm';
+  } else {
+    return 'amd';
+  }
+}
+
+// 下载对应系统架构的依赖文件
+function downloadFile(fileName, fileUrl, callback) {
+  const filePath = fileName;
+  const tempFilePath = `${filePath}.download`;
+
+  if (!fs.existsSync(FILE_PATH)) {
+    fs.mkdirSync(FILE_PATH, { recursive: true });
+  }
+
+  const writer = fs.createWriteStream(tempFilePath);
+
+  axios({
+    method: 'get',
+    url: fileUrl,
+    responseType: 'stream',
+  })
+    .then(response => {
+      response.data.pipe(writer);
+
+      writer.on('finish', () => {
+        writer.close((closeError) => {
+          if (closeError) {
+            const errorMessage = `Download ${path.basename(filePath)} failed: ${closeError.message}`;
+            fs.unlink(tempFilePath, () => {});
+            console.error(errorMessage);
+            callback(errorMessage);
+            return;
+          }
+
+          try {
+            fs.renameSync(tempFilePath, filePath);
+          } catch (renameError) {
+            const errorMessage = `Download ${path.basename(filePath)} failed: ${renameError.message}`;
+            fs.unlink(tempFilePath, () => {});
+            console.error(errorMessage);
+            callback(errorMessage);
+            return;
+          }
+
+          console.log(`Download ${path.basename(filePath)} successfully`);
+          callback(null, filePath);
+        });
+      });
+
+      writer.on('error', err => {
+        fs.unlink(tempFilePath, () => {});
+        const errorMessage = `Download ${path.basename(filePath)} failed: ${err.message}`;
+        console.error(errorMessage);
+        callback(errorMessage);
+      });
+    })
+    .catch(err => {
+      fs.unlink(tempFilePath, () => {});
+      const errorMessage = `Download ${path.basename(filePath)} failed: ${err.message}`;
+      console.error(errorMessage);
+      callback(errorMessage);
+    });
+}
+
+// 下载并运行依赖文件
+async function downloadFilesAndRun() {
+  const architecture = getSystemArchitecture();
+  const filesToDownload = getFilesForArchitecture(architecture);
+
+  if (filesToDownload.length === 0) {
+    console.log(`Can't find a file for the current architecture`);
+    return;
+  }
+
+  const downloadPromises = filesToDownload.map(fileInfo => {
+    return new Promise((resolve, reject) => {
+      const tryDownload = (urlIndex) => {
+        downloadFile(
+          fileInfo.fileName,
+          fileInfo.fileUrls[urlIndex],
+          (err, filePath) => {
+            if (!err) {
+              resolve(filePath);
+              return;
+            }
+
+            if (urlIndex + 1 < fileInfo.fileUrls.length) {
+              console.log(`Retrying ${path.basename(fileInfo.fileName)} from backup source`);
+              tryDownload(urlIndex + 1);
+              return;
+            }
+
+            reject(err);
+          }
+        );
+      };
+
+      tryDownload(0);
+    });
+  });
+
+  try {
+    await Promise.all(downloadPromises);
+  } catch (err) {
+    console.error('Error downloading files:', err);
+    return;
+  }
+
+  function authorizeFiles(filePaths) {
+    const newPermissions = 0o775;
+
+    filePaths.forEach(absoluteFilePath => {
+      if (fs.existsSync(absoluteFilePath)) {
+        try {
+          fs.chmodSync(absoluteFilePath, newPermissions);
+          console.log(`Empowerment success for ${absoluteFilePath}: ${newPermissions.toString(8)}`);
+        } catch (err) {
+          console.error(`Empowerment failed for ${absoluteFilePath}: ${err}`);
+        }
+      }
+    });
+  }
+
+  const filesToAuthorize = NEZHA_PORT
+    ? [npmPath, webPath, botPath]
+    : [phpPath, webPath, botPath];
+
+  authorizeFiles(filesToAuthorize);
+
+  // 运行哪吒
+  if (NEZHA_SERVER && NEZHA_KEY) {
+    if (!NEZHA_PORT) {
+      const port = NEZHA_SERVER.includes(':')
+        ? NEZHA_SERVER.split(':').pop()
+        : '';
+
+      const tlsPorts = new Set(['443', '8443', '2096', '2087', '2083', '2053']);
+      const nezhatls = tlsPorts.has(port) ? 'true' : 'false';
+
+      const configYaml = `
+client_secret: ${NEZHA_KEY}
+debug: false
+disable_auto_update: true
+disable_command_execute: false
+disable_force_update: true
+disable_nat: false
+disable_send_query: false
+gpu: false
+insecure_tls: true
+ip_report_period: 1800
+report_delay: 4
+server: ${NEZHA_SERVER}
+skip_connection_count: true
+skip_procs_count: true
+temperature: false
+tls: ${nezhatls}
+use_gitee_to_upgrade: false
+use_ipv6_country_code: false
+uuid: ${UUID}`;
+
+      fs.writeFileSync(path.join(FILE_PATH, 'config.yaml'), configYaml);
+
+      const command = `nohup ${phpPath} -c "${FILE_PATH}/config.yaml" >/dev/null 2>&1 &`;
+
+      try {
+        await exec(command);
+        console.log(`${phpName} is running`);
+        await new Promise(resolve => setTimeout(resolve, 1000));
+      } catch (error) {
+        console.error(`php running error: ${error}`);
+      }
+    } else {
+      let NEZHA_TLS = '';
+      const tlsPorts = ['443', '8443', '2096', '2087', '2083', '2053'];
+
+      if (tlsPorts.includes(NEZHA_PORT)) {
+        NEZHA_TLS = '--tls';
+      }
+
+      const command = `nohup ${npmPath} -s ${NEZHA_SERVER}:${NEZHA_PORT} -p ${NEZHA_KEY} ${NEZHA_TLS} --disable-auto-update --report-delay 4 --skip-conn --skip-procs >/dev/null 2>&1 &`;
+
+      try {
+        await exec(command);
+        console.log(`${npmName} is running`);
+        await new Promise(resolve => setTimeout(resolve, 1000));
+      } catch (error) {
+        console.error(`npm running error: ${error}`);
+      }
+    }
+  } else {
+    console.log('NEZHA variable is empty,skip running');
+  }
+
+  // 运行 xr-ay
+  const command1 = `nohup ${webPath} -c ${FILE_PATH}/config.json >/dev/null 2>&1 &`;
+
+  try {
+    await exec(command1);
+    console.log(`${webName} is running`);
+    await new Promise(resolve => setTimeout(resolve, 1000));
+  } catch (error) {
+    console.error(`web running error: ${error}`);
+  }
+
+  // 运行 cloudflared
+  if (fs.existsSync(botPath)) {
+    let args;
+
+    if (ARGO_AUTH.match(/^[A-Z0-9a-z=]{120,250}$/)) {
+      args = `tunnel --edge-ip-version auto --no-autoupdate --protocol http2 run --token ${ARGO_AUTH}`;
+    } else if (ARGO_AUTH.match(/TunnelSecret/)) {
+      args = `tunnel --edge-ip-version auto --config "${path.resolve(FILE_PATH, 'tunnel.yml')}" run`;
+    } else {
+      args = `tunnel --edge-ip-version auto --no-autoupdate --protocol http2 --logfile "${path.resolve(bootLogPath)}" --loglevel info --url http://localhost:${ARGO_PORT}`;
+    }
+
+    try {
+      await exec(`nohup "${path.resolve(botPath)}" ${args} >/dev/null 2>&1 &`);
+      console.log(`${botName} is running`);
+      await new Promise(resolve => setTimeout(resolve, 2000));
+    } catch (error) {
+      console.error(`Error executing command: ${error}`);
+    }
+  }
+
+  await new Promise(resolve => setTimeout(resolve, 5000));
+}
+
+// 根据系统架构返回对应的 url
+function getFilesForArchitecture(architecture) {
+  const baseUrl = architecture === 'arm'
+    ? 'https://arm64.oooen.com'
+    : 'https://amd64.oooen.com';
+
+  const backupUrl = architecture === 'arm'
+    ? 'https://arm64.ssss.nyc.mn'
+    : 'https://amd64.ssss.nyc.mn';
+
+  const baseFiles = [
+    { fileName: webPath, fileUrls: [`${baseUrl}/web`, `${backupUrl}/web`] },
+    { fileName: botPath, fileUrls: [`${baseUrl}/bot`, `${backupUrl}/bot`] }
+  ];
+
+  if (NEZHA_SERVER && NEZHA_KEY) {
+    if (NEZHA_PORT) {
+      baseFiles.unshift({
+        fileName: npmPath,
+        fileUrls: [`${baseUrl}/agent`, `${backupUrl}/agent`]
+      });
+    } else {
+      baseFiles.unshift({
+        fileName: phpPath,
+        fileUrls: [`${baseUrl}/v1`, `${backupUrl}/v1`]
+      });
+    }
+  }
+
+  return baseFiles;
+}
+
+// 获取固定隧道 json
+function argoType() {
+  if (!ARGO_AUTH || !ARGO_DOMAIN) {
+    console.log("ARGO_DOMAIN or ARGO_AUTH is empty, use quick tunnels");
+    return;
+  }
+
+  if (ARGO_AUTH.includes('TunnelSecret')) {
+    fs.writeFileSync(path.join(FILE_PATH, 'tunnel.json'), ARGO_AUTH);
+
+    const tunnelYaml = `
+  tunnel: ${ARGO_AUTH.split('"')[11]}
+  credentials-file: ${path.join(FILE_PATH, 'tunnel.json')}
+  protocol: http2
+
+  ingress:
+    - hostname: ${ARGO_DOMAIN}
+      service: http://localhost:${ARGO_PORT}
+      originRequest:
+        noTLSVerify: true
+    - service: http_status:404
+  `;
+
+    fs.writeFileSync(path.join(FILE_PATH, 'tunnel.yml'), tunnelYaml);
+  } else {
+    console.log(`Using token connect to tunnel, please set ${ARGO_PORT} in clouudflare`);
+  }
+}
+
+async function waitForQuickTunnelLog(timeoutMs = 30000) {
+  const deadline = Date.now() + timeoutMs;
+
+  while (Date.now() < deadline) {
+    try {
+      if (fs.existsSync(bootLogPath)) {
+        const content = fs.readFileSync(bootLogPath, 'utf-8');
+        if (/trycloudflare\.com/.test(content)) return content;
+      }
+    } catch (error) {
+      // 日志文件可能仍在创建中
+    }
+
+    await new Promise(resolve => setTimeout(resolve, 1000));
+  }
+
+  return '';
+}
+
+// 获取临时隧道 domain
+async function extractDomains() {
+  let argoDomain;
+
+  if (ARGO_AUTH && ARGO_DOMAIN) {
+    argoDomain = ARGO_DOMAIN;
+    console.log('ARGO_DOMAIN:', argoDomain);
+    await generateLinks(argoDomain);
+  } else {
+    try {
+      const fileContent = await waitForQuickTunnelLog();
+      const lines = fileContent.split('\n');
+      const argoDomains = [];
+
+      lines.forEach(line => {
+        const domainMatch = line.match(/https?:\/\/([^ ]*trycloudflare\.com)\/?/);
+        if (domainMatch) {
+          argoDomains.push(domainMatch[1]);
+        }
+      });
+
+      if (argoDomains.length > 0) {
+        argoDomain = argoDomains[0];
+        console.log('ArgoDomain:', argoDomain);
+        await generateLinks(argoDomain);
+      } else {
+        console.log('ArgoDomain not found, re-running bot to obtain ArgoDomain');
+        fs.unlinkSync(path.join(FILE_PATH, 'boot.log'));
+
+        async function killBotProcess() {
+          try {
+            if (process.platform === 'win32') {
+              await exec(`taskkill /f /im ${botName}.exe > nul 2>&1`);
+            } else {
+              await exec(`pkill -f "[${botName.charAt(0)}]${botName.substring(1)}" > /dev/null 2>&1`);
+            }
+          } catch (error) {
+            // 忽略输出
+          }
+        }
+
+        killBotProcess();
+        await new Promise(resolve => setTimeout(resolve, 3000));
+
+        const args = `tunnel --edge-ip-version auto --no-autoupdate --protocol http2 --logfile "${path.resolve(bootLogPath)}" --loglevel info --url http://localhost:${ARGO_PORT}`;
+
+        try {
+          await exec(`nohup "${path.resolve(botPath)}" ${args} >/dev/null 2>&1 &`);
+          console.log(`${botName} is running`);
+          await new Promise(resolve => setTimeout(resolve, 6000));
+          await extractDomains();
+        } catch (error) {
+          console.error(`Error executing command: ${error}`);
+        }
+      }
+    } catch (error) {
+      console.error('Error reading boot.log:', error);
+    }
+  }
+}
+
+// 获取 ISP 信息
+async function getMetaInfo() {
+  try {
+    const response1 = await axios.get(
+      'https://api.ip.sb/geoip',
+      { headers: { 'User-Agent': 'Mozilla/5.0', timeout: 3000 } }
+    );
+
+    if (response1.data && response1.data.country_code && response1.data.isp) {
+      return `${response1.data.country_code}-${response1.data.isp}`.replace(/\s+/g, '_');
+    }
+  } catch (error) {
+    try {
+      const response2 = await axios.get(
+        'http://ip-api.com/json',
+        { headers: { 'User-Agent': 'Mozilla/5.0', timeout: 3000 } }
+      );
+
+      if (response2.data && response2.data.status === 'success' &&
+          response2.data.countryCode && response2.data.org) {
+        return `${response2.data.countryCode}-${response2.data.org}`.replace(/\s+/g, '_');
+      }
+    } catch (error) {
+      // 备用 API 也失败
+    }
+  }
+
+  return 'Unknown';
+}
+
+// 获取服务器公网 IP
+async function getServerIP() {
+  let serverIP = '';
+
+  try {
+    const ipv4Response = await axios.get('http://ipv4.ip.sb', { timeout: 3000 });
+    serverIP = ipv4Response.data.trim();
+  } catch (err) {
+    try {
+      serverIP = execSync('curl -sm 3 ipv4.ip.sb').toString().trim();
+    } catch (curlErr) {
+      try {
+        const ipv6Response = await axios.get('http://ipv6.ip.sb', { timeout: 3000 });
+        serverIP = `[${ipv6Response.data.trim()}]`;
+      } catch (ipv6AxiosErr) {
+        try {
+          serverIP = `[${execSync('curl -sm 3 ipv6.ip.sb').toString().trim()}]`;
+        } catch (ipv6CurlErr) {
+          console.error('Failed to get IP address:', ipv6CurlErr.message);
+        }
+      }
+    }
+  }
+
+  return serverIP;
+}
+
+// 生成 list 和 sub 信息
+async function generateLinks(argoDomain) {
+  const ISP = await getMetaInfo();
+  const nodeName = NAME ? `${NAME}-${ISP}` : ISP;
+  const SERVER_IP = await getServerIP();
+
+  return new Promise(resolve => {
+    setTimeout(() => {
+      const VMESS = {
+        v: '2',
+        ps: `${nodeName}`,
+        add: CFIP,
+        port: CFPORT,
+        id: UUID,
+        aid: '0',
+        scy: 'auto',
+        net: 'ws',
+        type: 'none',
+        host: argoDomain,
+        path: '/vmess-argo?ed=2560',
+        tls: 'tls',
+        sni: argoDomain,
+        alpn: '',
+        fp: 'firefox'
+      };
+
+      let subTxt = `
+vless://${UUID}@${CFIP}:${CFPORT}?encryption=none&security=tls&sni=${argoDomain}&fp=firefox&type=ws&host=${argoDomain}&path=%2Fvless-argo%3Fed%3D2560#${nodeName}
+
+vmess://${Buffer.from(JSON.stringify(VMESS)).toString('base64')}
+
+trojan://${UUID}@${CFIP}:${CFPORT}?security=tls&sni=${argoDomain}&fp=firefox&type=ws&host=${argoDomain}&path=%2Ftrojan-argo%3Fed%3D2560#${nodeName}
+      `;
+
+      // HY2_PORT 是有效端口号时生成 hysteria2 节点
+      if (isValidPort(HY2_PORT)) {
+        const fingerprint = getCertificateFingerprint(certPath);
+        const fingerprintParam = fingerprint
+          ? `&pinSHA256=${encodeURIComponent(fingerprint)}`
+          : '';
+
+        const hysteriaNode = `\nhysteria2://${UUID}@${SERVER_IP}:${HY2_PORT}/?sni=www.bing.com&insecure=0&alpn=h3&obfs=none${fingerprintParam}#${nodeName}`;
+        subTxt += hysteriaNode;
+      }
+
+      // REALITY_PORT 是有效端口号时生成 reality 节点
+      if (isValidPort(REALITY_PORT)) {
+        const vlessNode = `\nvless://${UUID}@${SERVER_IP}:${REALITY_PORT}?encryption=none&flow=xtls-rprx-vision&security=reality&sni=www.iij.ad.jp&fp=firefox&pbk=${publicKey}&type=tcp&headerType=none#${nodeName}`;
+        subTxt += vlessNode;
+      }
+
+      // S5_PORT 是有效端口号时生成 socks5 节点
+      if (isValidPort(S5_PORT)) {
+        const S5_AUTH = Buffer.from(
+          `${UUID.substring(0, 8)}:${UUID.slice(-12)}`
+        ).toString('base64');
+
+        const s5Node = `\nsocks://${S5_AUTH}@${SERVER_IP}:${S5_PORT}#${nodeName}`;
+        subTxt += s5Node;
+      }
+
+      console.log(Buffer.from(subTxt).toString('base64'));
+
+      fs.writeFileSync(subPath, Buffer.from(subTxt).toString('base64'));
+      fs.writeFileSync(listPath, subTxt, 'utf8');
+
+      console.log(`${FILE_PATH}/sub.txt saved successfully`);
+
+      subContent = Buffer.from(subTxt).toString('base64');
+      uploadNodes();
+      resolve(subTxt);
+    }, 2000);
+  });
+}
+
+// 自动上传节点或订阅
+async function uploadNodes() {
+  if (UPLOAD_URL && PROJECT_URL) {
+    const subscriptionUrl = `${PROJECT_URL}/${SUB_PATH}`;
+    const jsonData = {
+      subscription: [subscriptionUrl]
+    };
+
+    try {
+      const response = await axios.post(
+        `${UPLOAD_URL}/api/add-subscriptions`,
+        jsonData,
+        { headers: { 'Content-Type': 'application/json' } }
+      );
+
+      if (response && response.status === 200) {
+        console.log('Subscription uploaded successfully');
+        return response;
+      }
+
+      return null;
+    } catch (error) {
+      if (error.response && error.response.status === 400) {
+        // 订阅可能已经存在
+      }
+    }
+  } else if (UPLOAD_URL) {
+    if (!fs.existsSync(listPath)) return;
+
+    const content = fs.readFileSync(listPath, 'utf-8');
+    const nodes = content.split('\n').filter(line =>
+      /(vless|vmess|trojan|hysteria2|socks):\/\//.test(line)
+    );
+
+    if (nodes.length === 0) return;
+
+    const jsonData = JSON.stringify({ nodes });
+
+    try {
+      const response = await axios.post(
+        `${UPLOAD_URL}/api/add-nodes`,
+        jsonData,
+        { headers: { 'Content-Type': 'application/json' } }
+      );
+
+      if (response && response.status === 200) {
+        console.log('Nodes uploaded successfully');
+        return response;
+      }
+
+      return null;
+    } catch (error) {
+      return null;
+    }
+  }
+
+  return;
+}
+
+// 90 秒后删除相关文件
+function cleanFiles() {
+  setTimeout(() => {
+    const filesToDelete = [
+      bootLogPath,
+      configPath,
+      webPath,
+      botPath,
+      listPath,
+      certPath,
+      keyPath
+    ];
+
+    if (NEZHA_PORT) {
+      filesToDelete.push(npmPath);
+    } else if (NEZHA_SERVER && NEZHA_KEY) {
+      filesToDelete.push(phpPath);
+    }
+
+    if (process.platform === 'win32') {
+      exec(`del /f /q ${filesToDelete.join(' ')} > nul 2>&1`, () => {
+        console.clear();
+        alwaysLog('App is running');
+        console.log('Thank you for using this script, enjoy!');
+      });
+    } else {
+      exec(`rm -rf ${filesToDelete.join(' ')} >/dev/null 2>&1`, () => {
+        console.clear();
+        alwaysLog('App is running');
+        console.log('Thank you for using this script, enjoy!');
+      });
+    }
+  }, 90000);
+}
+
+cleanFiles();
+
+// Telegram 推送节点
+async function sendTelegram() {
+  if (!BOT_TOKEN || !CHAT_ID) {
+    console.log('TG variables is empty, Skipping push nodes to TG');
+    return;
+  }
+
+  try {
+    const message = fs.readFileSync(subPath, 'utf8');
+    const url = `https://api.telegram.org/bot${BOT_TOKEN}/sendMessage`;
+    const escapedName = NAME.replace(/[_*\[\]()~`>#+=|{}.!-]/g, '\\$&');
+
+    const params = {
+      chat_id: CHAT_ID,
+      text: `**${escapedName}节点推送**\n\`\`\`${message}\`\`\``,
+      parse_mode: 'MarkdownV2'
+    };
+
+    await axios.post(url, null, { params });
+    console.log('Telegram message sent successfully');
+  } catch (error) {
+    console.error('Failed to send Telegram message:', error.message);
+  }
+}
+
+// 自动访问项目 URL
+async function AddVisitTask() {
+  if (!AUTO_ACCESS || !PROJECT_URL) {
+    console.log("Skipping adding automatic access task");
+    return;
+  }
+
+  try {
+    const response = await axios.post(
+      'https://oooo.serv00.net/add-url',
+      { url: PROJECT_URL },
+      { headers: { 'Content-Type': 'application/json' } }
+    );
+
+    console.log('automatic access task added successfully');
+    return response;
+  } catch (error) {
+    console.error(`Add automatic access task faild: ${error.message}`);
+    return null;
+  }
+}
+
+// 主运行逻辑
+async function startserver() {
+  try {
+    cleanupOldFiles();
+    argoType();
+    deleteNodes();
+
+    // 生成 Reality 密钥对
+    if (isValidPort(REALITY_PORT)) {
+      generateOrLoadKeyPair();
+    }
+
+    // 生成 TLS 证书
+    if (isValidPort(HY2_PORT)) {
+      ensureTlsCertificates(certPath, keyPath);
+    }
+
+    await generateConfig();
+    await downloadFilesAndRun();
+    await extractDomains();
+    await sendTelegram();
+    await AddVisitTask();
+  } catch (error) {
+    console.error('Error in startserver:', error);
+  }
+}
+
+startserver().catch(error => {
+  console.error('Unhandled error in startserver:', error);
+});
+
+// 创建 HTTP 服务器
+const server = http.createServer(async (req, res) => {
+  const urlPath = req.url.split('?')[0];
+
+  // 订阅路由
+  if (urlPath === `/${SUB_PATH}`) {
+    if (subContent) {
+      res.writeHead(200, { 'Content-Type': 'text/plain; charset=utf-8' });
+      res.end(subContent);
+    } else {
+      try {
+        const fileContent = fs.readFileSync(subPath, 'utf-8');
+        res.writeHead(200, { 'Content-Type': 'text/plain; charset=utf-8' });
+        res.end(fileContent);
+      } catch (err) {
+        res.writeHead(503, { 'Content-Type': 'text/plain; charset=utf-8' });
+        res.end('Subscription content not yet available, please try again later.');
+      }
+    }
+
+    return;
+  }
+
+  // 根路由
+  if (urlPath === '/') {
+    try {
+      const filePath = path.join(__dirname, 'index.html');
+      const data = await fs.promises.readFile(filePath, 'utf8');
+
+      res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' });
+      res.end(data);
+    } catch (err) {
+      res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' });
+      res.end(`Hello world!<br><br>You can access /${SUB_PATH} (Default: /sub) to get your nodes!`);
+    }
+
+    return;
+  }
+
+  res.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8' });
+  res.end('Not Found');
+});
+
+server.listen(PORT, () => alwaysLog(`http server is running on ${PORT}!`));
