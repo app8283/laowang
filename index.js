@@ -1,5 +1,10 @@
 
-#!/usr/bin/env node
+const http = require("http");
+const axios = require("axios");
+const os = require("os");
+const fs = require("fs");
+const path = require("path");
+const crypto = require("crypto");
 
 const http = require("http");
 const axios = require("axios");
