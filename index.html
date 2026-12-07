@@ -2,653 +2,753 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Join Eco Guardian to protect our planet, reduce pollution and build a sustainable future.">
-  <title>Eco Guardian | Protect Our Planet</title>
-
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-
-  <style>
-    :root {
-      --green: #238653;
-      --dark: #173c2c;
-      --light: #f3f8f3;
-      --text: #53645a;
-      --white: #ffffff;
-    }
-
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
-
-    html {
-      scroll-behavior: smooth;
-    }
-
-    body {
-      font-family: "DM Sans", sans-serif;
-      color: var(--dark);
-      background: var(--white);
-      line-height: 1.6;
-    }
-
-    a {
-      text-decoration: none;
-      color: inherit;
-    }
-
-    .container {
-      width: min(1120px, 90%);
-      margin: auto;
-    }
-
-    header {
-      position: sticky;
-      top: 0;
-      z-index: 100;
-      background: rgba(255,255,255,.95);
-      backdrop-filter: blur(12px);
-      box-shadow: 0 2px 15px rgba(0,0,0,.05);
-    }
-
-    .navbar {
-      height: 76px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
-
-    .logo {
-      font-family: "Outfit", sans-serif;
-      font-size: 25px;
-      font-weight: 800;
-      color: var(--green);
-    }
-
-    .logo span {
-      color: var(--dark);
-    }
-
-    .nav-links {
-      display: flex;
-      align-items: center;
-      gap: 30px;
-      list-style: none;
-    }
-
-    .nav-links a {
-      font-size: 14px;
-      font-weight: 600;
-      transition: .3s;
-    }
-
-    .nav-links a:hover {
-      color: var(--green);
-    }
-
-    .btn {
-      display: inline-block;
-      padding: 13px 25px;
-      border-radius: 30px;
-      background: var(--green);
-      color: white;
-      font-weight: 700;
-      transition: .3s;
-      border: none;
-      cursor: pointer;
-    }
-
-    .btn:hover {
-      background: var(--dark);
-      transform: translateY(-2px);
-    }
-
-    .hero {
-      min-height: 650px;
-      display: flex;
-      align-items: center;
-      color: white;
-      background:
-        linear-gradient(90deg, rgba(10,38,25,.82), rgba(10,38,25,.25)),
-        url("https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=2000&q=85")
-        center/cover no-repeat;
-    }
-
-    .hero-content {
-      max-width: 650px;
-      padding: 100px 0;
-    }
-
-    .eyebrow {
-      display: inline-block;
-      margin-bottom: 20px;
-      color: #b8edc8;
-      font-size: 13px;
-      font-weight: 700;
-      letter-spacing: 3px;
-      text-transform: uppercase;
-    }
-
-    h1 {
-      font-family: "Outfit", sans-serif;
-      font-size: clamp(42px, 6vw, 72px);
-      line-height: 1.08;
-      margin-bottom: 25px;
-    }
-
-    .hero p {
-      max-width: 550px;
-      font-size: 17px;
-      color: rgba(255,255,255,.88);
-      margin-bottom: 35px;
-    }
-
-    .btn-light {
-      background: white;
-      color: var(--dark);
-    }
-
-    .btn-light:hover {
-      background: #dff3e5;
-      color: var(--dark);
-    }
-
-    section {
-      padding: 90px 0;
-    }
-
-    .section-heading {
-      text-align: center;
-      max-width: 650px;
-      margin: 0 auto 50px;
-    }
-
-    .section-heading span {
-      color: var(--green);
-      font-weight: 700;
-      font-size: 13px;
-      letter-spacing: 2px;
-      text-transform: uppercase;
-    }
-
-    .section-heading h2 {
-      font-family: "Outfit", sans-serif;
-      font-size: clamp(30px, 4vw, 44px);
-      margin: 12px 0;
-    }
-
-    .section-heading p {
-      color: var(--text);
-    }
-
-    .about-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 55px;
-      align-items: center;
-    }
-
-    .about-image img {
-      width: 100%;
-      height: 430px;
-      object-fit: cover;
-      border-radius: 18px;
-    }
-
-    .about-content h2 {
-      font-family: "Outfit", sans-serif;
-      font-size: 38px;
-      line-height: 1.2;
-      margin-bottom: 20px;
-    }
-
-    .about-content p {
-      color: var(--text);
-      margin-bottom: 18px;
-    }
-
-    .stats {
-      background: var(--light);
-    }
-
-    .stats-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 25px;
-      text-align: center;
-    }
-
-    .stat-item h3 {
-      font-family: "Outfit", sans-serif;
-      font-size: 42px;
-      color: var(--green);
-    }
-
-    .stat-item p {
-      color: var(--text);
-      font-size: 14px;
-    }
-
-    .projects-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 25px;
-    }
-
-    .project-card {
-      overflow: hidden;
-      border-radius: 16px;
-      background: white;
-      box-shadow: 0 8px 30px rgba(0,0,0,.07);
-      transition: .3s;
-    }
-
-    .project-card:hover {
-      transform: translateY(-7px);
-    }
-
-    .project-card img {
-      width: 100%;
-      height: 230px;
-      object-fit: cover;
-    }
-
-    .project-content {
-      padding: 25px;
-    }
-
-    .project-content h3 {
-      font-family: "Outfit", sans-serif;
-      font-size: 21px;
-      margin-bottom: 10px;
-    }
-
-    .project-content p {
-      color: var(--text);
-      font-size: 14px;
-      margin-bottom: 15px;
-    }
-
-    .project-content a {
-      color: var(--green);
-      font-weight: 700;
-      font-size: 14px;
-    }
-
-    .mission {
-      text-align: center;
-      color: white;
-      background:
-        linear-gradient(rgba(17,58,39,.88), rgba(17,58,39,.88)),
-        url("https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?auto=format&fit=crop&w=1800&q=85")
-        center/cover;
-    }
-
-    .mission h2 {
-      font-family: "Outfit", sans-serif;
-      font-size: clamp(32px, 5vw, 48px);
-      margin-bottom: 20px;
-    }
-
-    .mission p {
-      max-width: 650px;
-      margin: 0 auto 30px;
-      color: rgba(255,255,255,.85);
-    }
-
-    .contact-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 50px;
-    }
-
-    .contact-info h2 {
-      font-family: "Outfit", sans-serif;
-      font-size: 36px;
-      margin-bottom: 20px;
-    }
-
-    .contact-info p {
-      color: var(--text);
-      margin-bottom: 15px;
-    }
-
-    .contact-form {
-      display: grid;
-      gap: 15px;
-    }
-
-    .contact-form input,
-    .contact-form textarea {
-      width: 100%;
-      padding: 15px;
-      border: 1px solid #dce7df;
-      border-radius: 8px;
-      font: inherit;
-      outline: none;
-    }
-
-    .contact-form input:focus,
-    .contact-form textarea:focus {
-      border-color: var(--green);
-    }
-
-    .contact-form textarea {
-      min-height: 130px;
-      resize: vertical;
-    }
-
-    footer {
-      background: #153526;
-      color: white;
-      padding: 35px 0;
-    }
-
-    .footer-content {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 20px;
-    }
-
-    footer p {
-      color: rgba(255,255,255,.7);
-      font-size: 13px;
-    }
-
-    .footer-links {
-      display: flex;
-      gap: 20px;
-      font-size: 13px;
-    }
-
-    .menu-toggle {
-      display: none;
-      border: none;
-      background: none;
-      color: var(--dark);
-      font-size: 28px;
-      cursor: pointer;
-    }
-
-    @media (max-width: 768px) {
-      .menu-toggle {
-        display: block;
-      }
-
-      .nav-links {
-        display: none;
-        position: absolute;
-        top: 76px;
-        left: 0;
-        width: 100%;
-        padding: 25px;
-        background: white;
-        flex-direction: column;
-        gap: 20px;
-        box-shadow: 0 10px 20px rgba(0,0,0,.08);
-      }
-
-      .nav-links.active {
-        display: flex;
-      }
-
-      .about-grid,
-      .contact-grid {
-        grid-template-columns: 1fr;
-      }
-
-      .stats-grid {
-        grid-template-columns: repeat(2, 1fr);
-        gap: 35px;
-      }
-
-      .projects-grid {
-        grid-template-columns: 1fr;
-      }
-
-      .hero {
-        min-height: 570px;
-      }
-
-      section {
-        padding: 65px 0;
-      }
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101b15">
+<title>TERRA 01 — The Living Planet</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --bg: #101b15;
+  --panel: #18271e;
+  --green: #c6f36b;
+  --white: #f0f0e8;
+  --muted: #8d9b8e;
+  --line: rgba(240,240,232,.16);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--white);
+  font-family: "Space Grotesk", sans-serif;
+  overflow-x: hidden;
+}
+
+a { color: inherit; text-decoration: none; }
+
+.mono {
+  font-family: "DM Mono", monospace;
+  font-size: 11px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+}
+
+.container {
+  width: min(1320px, 90%);
+  margin: auto;
+}
+
+header {
+  height: 82px;
+  border-bottom: 1px solid var(--line);
+  display: flex;
+  align-items: center;
+  position: relative;
+  z-index: 10;
+}
+
+.nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.brand {
+  font-size: 21px;
+  font-weight: 700;
+  letter-spacing: -1px;
+}
+
+.brand span { color: var(--green); }
+
+.nav-links {
+  display: flex;
+  gap: 35px;
+  align-items: center;
+}
+
+.nav-links a {
+  font-size: 12px;
+  color: #c1c9bf;
+  transition: color .25s;
+}
+
+.nav-links a:hover { color: var(--green); }
+
+.nav-cta {
+  border: 1px solid var(--green);
+  color: var(--green) !important;
+  padding: 12px 19px;
+}
+
+.hero {
+  min-height: 740px;
+  display: grid;
+  grid-template-columns: 1.1fr .9fr;
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-copy { padding: 100px 0; position: relative; z-index: 2; }
+
+.tag {
+  color: var(--green);
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  margin-bottom: 30px;
+}
+
+.tag:before {
+  content: "";
+  width: 35px;
+  height: 1px;
+  background: var(--green);
+}
+
+h1 {
+  font-size: clamp(65px, 9vw, 125px);
+  line-height: .87;
+  letter-spacing: -9px;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+h1 em {
+  color: var(--green);
+  font-style: normal;
+}
+
+.hero-description {
+  max-width: 410px;
+  margin-top: 40px;
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.9;
+}
+
+.hero-actions {
+  display: flex;
+  gap: 15px;
+  margin-top: 35px;
+  flex-wrap: wrap;
+}
+
+.button {
+  padding: 16px 24px;
+  background: var(--green);
+  color: var(--bg);
+  font-size: 12px;
+  font-weight: 700;
+  display: inline-block;
+  transition: .3s;
+}
+
+.button:hover {
+  background: white;
+  transform: translateY(-4px);
+}
+
+.button-outline {
+  border: 1px solid var(--line);
+  color: var(--white);
+  background: transparent;
+}
+
+.hero-art {
+  position: relative;
+  min-height: 580px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.earth {
+  width: min(39vw, 490px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background:
+    linear-gradient(135deg, rgba(198,243,107,.1), transparent 55%),
+    url("https://images.unsplash.com/photo-1614730321146-b6fa6a46bcb4?auto=format&fit=crop&w=1100&q=90")
+    center/cover;
+  box-shadow:
+    0 0 80px rgba(139,206,93,.13),
+    inset -35px -25px 70px rgba(0,0,0,.7);
+  animation: float 7s ease-in-out infinite;
+  position: relative;
+}
+
+.earth:after {
+  content: "";
+  position: absolute;
+  inset: -25px;
+  border: 1px solid rgba(198,243,107,.25);
+  border-radius: 50%;
+}
+
+.orbit {
+  position: absolute;
+  width: 115%;
+  height: 35%;
+  border: 1px solid rgba(198,243,107,.5);
+  border-radius: 50%;
+  transform: rotate(-28deg);
+}
+
+.orbit:after {
+  content: "";
+  position: absolute;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--green);
+  top: 10%;
+  left: 15%;
+  box-shadow: 0 0 20px var(--green);
+}
+
+.earth-label {
+  position: absolute;
+  right: 0;
+  bottom: 10%;
+  background: var(--green);
+  color: var(--bg);
+  padding: 15px 20px;
+  font-size: 11px;
+  font-family: "DM Mono", monospace;
+  z-index: 2;
+}
+
+@keyframes float {
+  0%,100% { transform: translateY(0); }
+  50% { transform: translateY(-18px); }
+}
+
+.hero-bottom {
+  position: absolute;
+  bottom: 30px;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: space-between;
+  color: var(--muted);
+}
+
+.section {
+  padding: 130px 0;
+  border-top: 1px solid var(--line);
+}
+
+.section-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 30px;
+  margin-bottom: 65px;
+}
+
+.section-number { color: var(--green); }
+
+.section-title {
+  font-size: clamp(42px, 6vw, 78px);
+  line-height: .98;
+  letter-spacing: -4px;
+  max-width: 800px;
+}
+
+.section-title span { color: var(--green); }
+
+.section-intro {
+  max-width: 300px;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.9;
+}
+
+.manifesto {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 70px;
+  align-items: center;
+}
+
+.manifesto-image {
+  min-height: 500px;
+  background:
+    linear-gradient(0deg, rgba(16,27,21,.2), transparent),
+    url("https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&fit=crop&w=1200&q=85")
+    center/cover;
+  position: relative;
+}
+
+.image-caption {
+  position: absolute;
+  bottom: 20px;
+  left: 20px;
+  background: var(--bg);
+  padding: 12px 15px;
+  color: var(--green);
+}
+
+.manifesto-copy h3 {
+  font-size: clamp(35px, 4vw, 55px);
+  line-height: 1.08;
+  letter-spacing: -2px;
+  margin-bottom: 25px;
+}
+
+.manifesto-copy p {
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 2;
+  margin-bottom: 20px;
+}
+
+.stats {
+  background: var(--green);
+  color: var(--bg);
+  padding: 65px 0;
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 25px;
+}
+
+.stat {
+  border-left: 1px solid rgba(16,27,21,.25);
+  padding-left: 25px;
+}
+
+.stat strong {
+  display: block;
+  font-size: clamp(38px, 5vw, 65px);
+  letter-spacing: -4px;
+}
+
+.stat span {
+  font-family: "DM Mono", monospace;
+  font-size: 10px;
+  text-transform: uppercase;
+}
+
+.projects {
+  display: grid;
+  grid-template-columns: 1.15fr .85fr;
+  gap: 20px;
+}
+
+.project {
+  position: relative;
+  min-height: 420px;
+  overflow: hidden;
+  background: var(--panel);
+}
+
+.project img {
+  width: 100%;
+  height: 100%;
+  min-height: 420px;
+  object-fit: cover;
+  opacity: .7;
+  transition: transform .6s, opacity .6s;
+}
+
+.project:hover img {
+  transform: scale(1.05);
+  opacity: .95;
+}
+
+.project-info {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 30px;
+  background: linear-gradient(transparent, rgba(0,0,0,.85));
+}
+
+.project-info h3 {
+  font-size: 30px;
+  margin: 10px 0;
+}
+
+.project-info p {
+  color: #d3ddd2;
+  font-size: 12px;
+  max-width: 400px;
+}
+
+.project-side {
+  display: grid;
+  gap: 20px;
+}
+
+.project-side .project,
+.project-side .project img {
+  min-height: 200px;
+}
+
+.join {
+  background: var(--panel);
+  padding: 100px 0;
+  text-align: center;
+}
+
+.join h2 {
+  font-size: clamp(45px, 8vw, 100px);
+  letter-spacing: -6px;
+  line-height: .95;
+  margin: 25px 0;
+}
+
+.join h2 span { color: var(--green); }
+
+.join p {
+  color: var(--muted);
+  max-width: 500px;
+  margin: 0 auto 30px;
+  font-size: 14px;
+}
+
+footer {
+  padding: 35px 0;
+  border-top: 1px solid var(--line);
+}
+
+.footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.footer p { color: var(--muted); font-size: 11px; }
+
+.reveal {
+  opacity: 0;
+  transform: translateY(35px);
+  transition: opacity .8s, transform .8s;
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media(max-width: 800px) {
+  .nav-links {
+    display: none;
+    position: absolute;
+    top: 82px;
+    left: 0;
+    right: 0;
+    background: var(--panel);
+    padding: 25px 5%;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .nav-links.open { display: flex; }
+
+  .menu {
+    background: none;
+    color: var(--green);
+    border: 0;
+    font-size: 25px;
+    cursor: pointer;
+  }
+
+  .hero {
+    grid-template-columns: 1fr;
+    padding-bottom: 70px;
+  }
+
+  .hero-copy { padding: 90px 0 20px; }
+
+  h1 { letter-spacing: -5px; }
+
+  .hero-art { min-height: 390px; }
+
+  .earth { width: min(68vw, 360px); }
+
+  .hero-bottom { bottom: 20px; }
+
+  .section { padding: 85px 0; }
+
+  .section-top { flex-direction: column; }
+
+  .manifesto { grid-template-columns: 1fr; gap: 35px; }
+
+  .manifesto-image { min-height: 350px; }
+
+  .stats-grid { grid-template-columns: 1fr 1fr; }
+
+  .projects { grid-template-columns: 1fr; }
+
+  .project, .project img { min-height: 300px; }
+
+  .project-side { grid-template-columns: 1fr; }
+
+  .join h2 { letter-spacing: -3px; }
+}
+
+@media(min-width: 801px) {
+  .menu { display: none; }
+}
+</style>
 </head>
 
 <body>
 
-  <header>
-    <div class="container navbar">
-      <a href="#" class="logo">Eco<span>Guardian.</span></a>
+<header>
+  <div class="container nav">
+    <a class="brand" href="#">TERRA<span>01.</span></a>
 
-      <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation">
-        ☰
-      </button>
+    <button class="menu" id="menu" aria-label="Open menu">☰</button>
 
-      <ul class="nav-links" id="navLinks">
-        <li><a href="#home">Home</a></li>
-        <li><a href="#about">About Us</a></li>
-        <li><a href="#impact">Our Impact</a></li>
-        <li><a href="#projects">Projects</a></li>
-        <li><a href="#contact">Contact</a></li>
-        <li><a href="#contact" class="btn">Get Involved</a></li>
-      </ul>
+    <nav class="nav-links" id="navLinks">
+      <a href="#vision">VISION</a>
+      <a href="#impact">IMPACT</a>
+      <a href="#projects">INITIATIVES</a>
+      <a href="#join" class="nav-cta">JOIN THE MOVEMENT ↗</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+<section class="container hero">
+  <div class="hero-copy">
+    <div class="tag mono">A NEW EARTH IS POSSIBLE</div>
+
+    <h1>
+      THE<br>
+      PLANET<br>
+      <em>IS OURS.</em>
+    </h1>
+
+    <p class="hero-description">
+      Nature doesn't need another promise. It needs action.
+      We are building a movement for a living planet —
+      one meaningful change at a time.
+    </p>
+
+    <div class="hero-actions">
+      <a href="#vision" class="button">EXPLORE OUR VISION ↗</a>
+      <a href="#projects" class="button button-outline">OUR INITIATIVES</a>
     </div>
-  </header>
+  </div>
 
-  <main>
-    <section class="hero" id="home">
-      <div class="container">
-        <div class="hero-content">
-          <span class="eyebrow">Together for a Greener Future</span>
-          <h1>Protect Our Planet, Preserve Our Future.</h1>
-          <p>
-            Every small action matters. Join our global community and help
-            create a cleaner, healthier and more sustainable world for
-            generations to come.
-          </p>
-          <a href="#about" class="btn btn-light">Discover Our Mission</a>
-        </div>
+  <div class="hero-art">
+    <div class="earth">
+      <div class="orbit"></div>
+    </div>
+    <div class="earth-label">01 / ONE PLANET. ONE FUTURE.</div>
+  </div>
+
+  <div class="hero-bottom mono">
+    <span>EST. FOR THE FUTURE</span>
+    <span>SCROLL TO DISCOVER ↓</span>
+    <span>EARTH / 001</span>
+  </div>
+</section>
+
+<section class="section" id="vision">
+  <div class="container">
+    <div class="section-top reveal">
+      <div>
+        <div class="section-number mono">01 — OUR MANIFESTO</div>
+        <h2 class="section-title">
+          THE FUTURE<br>
+          IS NOT <span>GUARANTEED.</span>
+        </h2>
       </div>
-    </section>
+      <p class="section-intro">
+        The world is changing. The question is whether
+        we choose to change with it — before it's too late.
+      </p>
+    </div>
 
-    <section id="about">
-      <div class="container about-grid">
-        <div class="about-image">
-          <img
-            src="https://images.unsplash.com/photo-1472396961693-142e6e269027?auto=format&fit=crop&w=1000&q=85"
-            alt="Wildlife in a natural forest"
-          >
-        </div>
-
-        <div class="about-content">
-          <span class="eyebrow">Who We Are</span>
-          <h2>Small Changes Today, A Better Tomorrow.</h2>
-          <p>
-            Eco Guardian is a community-driven environmental initiative
-            dedicated to protecting nature and promoting sustainable living.
-          </p>
-          <p>
-            We believe that protecting the Earth is a shared responsibility.
-            Through education, conservation and collective action, we work
-            toward a future where people and nature thrive together.
-          </p>
-          <a href="#projects" class="btn">Explore Our Work</a>
-        </div>
+    <div class="manifesto reveal">
+      <div class="manifesto-image">
+        <div class="image-caption mono">FIG. 001 — THE NATURAL WORLD</div>
       </div>
-    </section>
 
-    <section class="stats" id="impact">
-      <div class="container">
-        <div class="section-heading">
-          <span>Our Impact</span>
-          <h2>Making A Difference Together</h2>
-          <p>
-            Every contribution brings us one step closer to a healthier planet.
-          </p>
-        </div>
-
-        <div class="stats-grid">
-          <div class="stat-item">
-            <h3>12K+</h3>
-            <p>Trees Planted</p>
-          </div>
-          <div class="stat-item">
-            <h3>850+</h3>
-            <p>Active Volunteers</p>
-          </div>
-          <div class="stat-item">
-            <h3>35</h3>
-            <p>Communities Reached</p>
-          </div>
-          <div class="stat-item">
-            <h3>20+</h3>
-            <p>Conservation Projects</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section id="projects">
-      <div class="container">
-        <div class="section-heading">
-          <span>What We Do</span>
-          <h2>Our Environmental Projects</h2>
-          <p>
-            Discover the initiatives helping us protect ecosystems and
-            build a sustainable future.
-          </p>
-        </div>
-
-        <div class="projects-grid">
-          <article class="project-card">
-            <img
-              src="https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?auto=format&fit=crop&w=900&q=85"
-              alt="Green forest conservation"
-            >
-            <div class="project-content">
-              <h3>Forest Restoration</h3>
-              <p>
-                Restoring damaged forests and planting native trees to
-                protect biodiversity and improve air quality.
-              </p>
-              <a href="#contact">Learn More →</a>
-            </div>
-          </article>
-
-          <article class="project-card">
-            <img
-              src="https://images.unsplash.com/photo-1500375592092-40eb2168fd21?auto=format&fit=crop&w=900&q=85"
-              alt="Clean ocean water"
-            >
-            <div class="project-content">
-              <h3>Ocean Protection</h3>
-              <p>
-                Reducing plastic pollution and supporting cleaner oceans
-                for marine wildlife and coastal communities.
-              </p>
-              <a href="#contact">Learn More →</a>
-            </div>
-          </article>
-
-          <article class="project-card">
-            <img
-              src="https://images.unsplash.com/photo-1497435334941-8c899ee9e8e9?auto=format&fit=crop&w=900&q=85"
-              alt="Renewable energy wind turbines"
-            >
-            <div class="project-content">
-              <h3>Clean Energy</h3>
-              <p>
-                Encouraging renewable energy and sustainable lifestyles
-                to reduce our environmental footprint.
-              </p>
-              <a href="#contact">Learn More →</a>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section class="mission">
-      <div class="container">
-        <h2>The Earth Is Our Only Home.</h2>
+      <div class="manifesto-copy">
+        <h3>We don't inherit the Earth. We borrow it.</h3>
         <p>
-          A sustainable future begins with the choices we make today.
-          Let's work together to protect the natural world and leave a
-          better planet for the next generation.
+          Forests are disappearing. Oceans are changing.
+          Biodiversity is under pressure. These are not distant
+          headlines — they are challenges that affect every living thing.
         </p>
-        <a href="#contact" class="btn btn-light">Join Our Community</a>
-      </div>
-    </section>
-
-    <section id="contact">
-      <div class="container contact-grid">
-        <div class="contact-info">
-          <span class="eyebrow">Get Involved</span>
-          <h2>Be Part of the Change.</h2>
-          <p>
-            Want to volunteer, collaborate or support our environmental
-            initiatives? We'd love to hear from you.
-          </p>
-          <p><strong>Email:</strong> hello@ecoguardian.example</p>
-          <p><strong>Location:</strong> Working Together Worldwide</p>
-        </div>
-
-        <form class="contact-form" id="contactForm">
-          <input type="text" name="name" placeholder="Your Name" required>
-          <input type="email" name="email" placeholder="Your Email" required>
-          <textarea name="message" placeholder="Your Message" required></textarea>
-          <button type="submit" class="btn">Send Message</button>
-        </form>
-      </div>
-    </section>
-  </main>
-
-  <footer>
-    <div class="container footer-content">
-      <a href="#" class="logo" style="color:#a7e8ba">
-        Eco<span style="color:white">Guardian.</span>
-      </a>
-
-      <p>© 2026 Eco Guardian. All rights reserved.</p>
-
-      <div class="footer-links">
-        <a href="#home">Home</a>
-        <a href="#about">About</a>
-        <a href="#contact">Contact</a>
+        <p>
+          TERRA 01 exists to turn awareness into meaningful action.
+          Through conservation, education and community-led projects,
+          we believe a better relationship with nature is still possible.
+        </p>
+        <a href="#projects" class="button">DISCOVER OUR WORK ↗</a>
       </div>
     </div>
-  </footer>
+  </div>
+</section>
 
-  <script>
-    const menuToggle = document.getElementById("menuToggle");
-    const navLinks = document.getElementById("navLinks");
+<section class="stats" id="impact">
+  <div class="container stats-grid">
+    <div class="stat">
+      <strong data-target="12000">0</strong>
+      <span>Trees planted*</span>
+    </div>
+    <div class="stat">
+      <strong data-target="850">0</strong>
+      <span>Community members*</span>
+    </div>
+    <div class="stat">
+      <strong data-target="35">0</strong>
+      <span>Communities reached*</span>
+    </div>
+    <div class="stat">
+      <strong data-target="20">0</strong>
+      <span>Active initiatives*</span>
+    </div>
+  </div>
+</section>
 
-    menuToggle.addEventListener("click", () => {
-      navLinks.classList.toggle("active");
-    });
+<section class="section" id="projects">
+  <div class="container">
+    <div class="section-top reveal">
+      <div>
+        <div class="section-number mono">02 — THE ACTION PLAN</div>
+        <h2 class="section-title">
+          CHANGE IS<br>
+          A <span>COLLECTIVE</span><br>
+          ACT.
+        </h2>
+      </div>
+      <p class="section-intro">
+        Real environmental progress begins with practical
+        action in the places that need it most.
+      </p>
+    </div>
 
-    document.querySelectorAll(".nav-links a").forEach(link => {
-      link.addEventListener("click", () => {
-        navLinks.classList.remove("active");
-      });
-    });
+    <div class="projects reveal">
+      <article class="project">
+        <img src="https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&fit=crop&w=1200&q=85" alt="Forest ecosystem">
+        <div class="project-info">
+          <div class="mono">INITIATIVE / 001</div>
+          <h3>REWILD THE EARTH</h3>
+          <p>Restore natural habitats and protect the ecosystems that sustain life.</p>
+        </div>
+      </article>
 
-    document.getElementById("contactForm").addEventListener("submit", event => {
-      event.preventDefault();
-      alert("Thank you for your message! This demo form is not connected to a server yet.");
-      event.target.reset();
-    });
-  </script>
+      <div class="project-side">
+        <article class="project">
+          <img src="https://images.unsplash.com/photo-1500375592092-40eb2168fd21?auto=format&fit=crop&w=1000&q=85" alt="Ocean">
+          <div class="project-info">
+            <div class="mono">INITIATIVE / 002</div>
+            <h3>BLUE PLANET</h3>
+            <p>Protect oceans and marine biodiversity.</p>
+          </div>
+        </article>
+
+        <article class="project">
+          <img src="https://images.unsplash.com/photo-1473341304170-971dccb5ac1e?auto=format&fit=crop&w=1000&q=85" alt="Wind turbines">
+          <div class="project-info">
+            <div class="mono">INITIATIVE / 003</div>
+            <h3>ENERGY REIMAGINED</h3>
+            <p>Support a cleaner and more sustainable energy future.</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="join" id="join">
+  <div class="container reveal">
+    <div class="mono" style="color:var(--green)">03 — YOUR MOVE</div>
+    <h2>BE THE<br><span>CHANGE.</span></h2>
+    <p>
+      You don't need to change the whole world today.
+      You just need to start changing something.
+    </p>
+    <a href="mailto:hello@terra01.example" class="button">START SOMETHING ↗</a>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="container footer">
+    <a class="brand" href="#">TERRA<span>01.</span></a>
+    <p>© 2026 TERRA 01 — A PLANET WORTH PROTECTING.</p>
+    <p class="mono">DESIGNED FOR A BETTER TOMORROW.</p>
+  </div>
+</footer>
+
+<script>
+const menu = document.getElementById("menu");
+const nav = document.getElementById("navLinks");
+
+menu.addEventListener("click", () => {
+  nav.classList.toggle("open");
+});
+
+document.querySelectorAll(".nav-links a").forEach(link => {
+  link.addEventListener("click", () => nav.classList.remove("open"));
+});
+
+// Scroll reveal
+const revealObserver = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add("visible");
+      revealObserver.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.15 });
+
+document.querySelectorAll(".reveal").forEach(el => {
+  revealObserver.observe(el);
+});
+
+// Animated statistics
+const statObserver = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (!entry.isIntersecting) return;
+
+    const el = entry.target;
+    const target = Number(el.dataset.target);
+    const duration = 1600;
+    const start = performance.now();
+
+    function update(now) {
+      const progress = Math.min((now - start) / duration, 1);
+      const eased = 1 - Math.pow(1 - progress, 3);
+      el.textContent = Math.floor(target * eased).toLocaleString("en-US");
+
+      if (progress < 1) requestAnimationFrame(update);
+    }
+
+    requestAnimationFrame(update);
+    statObserver.unobserve(el);
+  });
+}, { threshold: 0.5 });
+
+document.querySelectorAll("[data-target]").forEach(el => {
+  statObserver.observe(el);
+});
+</script>
 
 </body>
 </html>
