@@ -6,32 +6,41 @@ const fs = require("fs");
 const path = require("path");
 const crypto = require("crypto");
 const { promisify } = require("util");
-const { exec: execCommand, execSync } = require("child_process");
+const { exec: execCommand, execSync, spawn } = require("child_process");
+
 const exec = promisify(execCommand);
 
 const UPLOAD_URL = process.env.UPLOAD_URL || "";
 const PROJECT_URL = process.env.PROJECT_URL || "";
-const AUTO_ACCESS = process.env.AUTO_ACCESS || false;
+const AUTO_ACCESS = ["1", "true", "yes"].includes(
+  String(process.env.AUTO_ACCESS || "").toLowerCase()
+);
 
 const FILE_PATH = path.join(os.tmpdir(), "laowang");
 
 const SUB_PATH = process.env.SUB_PATH || "sub33";
 const PORT = process.env.SERVER_PORT || process.env.PORT || 3000;
 const UUID = process.env.UUID || "9afd1229-b893-40c1-84dd-51e7ce204913";
+
 const NEZHA_SERVER = process.env.NEZHA_SERVER || "";
 const NEZHA_PORT = process.env.NEZHA_PORT || "";
 const NEZHA_KEY = process.env.NEZHA_KEY || "";
+
 const ARGO_DOMAIN = process.env.ARGO_DOMAIN || "";
 const ARGO_AUTH = process.env.ARGO_AUTH || "";
 const ARGO_PORT = process.env.ARGO_PORT || 8001;
+
 const S5_PORT = process.env.S5_PORT || "";
 const HY2_PORT = process.env.HY2_PORT || "";
 const REALITY_PORT = process.env.REALITY_PORT || "";
+
 const CFIP = process.env.CFIP || "saas.sin.fan";
 const CFPORT = process.env.CFPORT || 443;
+
 const NAME = process.env.NAME || "";
 const CHAT_ID = process.env.CHAT_ID || "";
 const BOT_TOKEN = process.env.BOT_TOKEN || "";
+
 const SHOW_LOG = !["false", "disable", "no"].includes(
   (process.env.SHOW_LOG || "true").toLowerCase()
 );
@@ -42,7 +51,7 @@ if (!SHOW_LOG) {
 }
 
 function alwaysLog(msg) {
-  process.stdout.write(msg + "\n");
+  process.stdout.write(String(msg) + "\n");
 }
 
 try {
@@ -54,23 +63,16 @@ try {
 }
 
 function isValidPort(port) {
-  try {
-    if (port === null || port === undefined || port === "") return false;
-    if (typeof port === "string" && port.trim() === "") return false;
-    const portNum = parseInt(port);
-    return !isNaN(portNum) && portNum >= 1 && portNum <= 65535;
-  } catch (error) {
-    return false;
-  }
+  if (port === null || port === undefined || port === "") return false;
+  const n = parseInt(port, 10);
+  return Number.isInteger(n) && n >= 1 && n <= 65535;
 }
 
 function generateRandomName() {
-  const characters = "abcdefghijklmnopqrstuvwxyz";
+  const chars = "abcdefghijklmnopqrstuvwxyz";
   let result = "";
   for (let i = 0; i < 6; i++) {
-    result += characters.charAt(
-      Math.floor(Math.random() * characters.length)
-    );
+    result += chars.charAt(Math.floor(Math.random() * chars.length));
   }
   return result;
 }
@@ -78,6 +80,8 @@ function generateRandomName() {
 let subContent = null;
 let privateKey = "";
 let publicKey = "";
+let cloudflaredProcess = null;
+let cloudflaredLogStream = null;
 
 const npmName = generateRandomName();
 const webName = generateRandomName();
@@ -88,52 +92,55 @@ const npmPath = path.join(FILE_PATH, npmName);
 const phpPath = path.join(FILE_PATH, phpName);
 const webPath = path.join(FILE_PATH, webName);
 const botPath = path.join(FILE_PATH, botName);
+
 const subPath = path.join(FILE_PATH, "sub.txt");
 const listPath = path.join(FILE_PATH, "list.txt");
 const bootLogPath = path.join(FILE_PATH, "boot.log");
 const configPath = path.join(FILE_PATH, "config.json");
-const certPath = path.resolve(FILE_PATH, "cert.pem");
-const keyPath = path.resolve(FILE_PATH, "private.key");
+
+const certPath = path.join(FILE_PATH, "cert.pem");
+const keyPath = path.join(FILE_PATH, "private.key");
 
 function deleteNodes() {
   try {
     if (!UPLOAD_URL || !fs.existsSync(subPath)) return;
 
-    const fileContent = fs.readFileSync(subPath, "utf-8");
-    const decoded = Buffer.from(fileContent, "base64").toString("utf-8");
+    const fileContent = fs.readFileSync(subPath, "utf8");
+    const decoded = Buffer.from(fileContent, "base64").toString("utf8");
 
     const nodes = decoded.split("\n").filter(line =>
       /(vless|vmess|trojan|hysteria2|socks):\/\//.test(line)
     );
 
-    if (nodes.length === 0) return;
+    if (!nodes.length) return;
 
     axios.post(
       `${UPLOAD_URL}/api/delete-nodes`,
       { nodes },
-      { headers: { "Content-Type": "application/json" } }
+      {
+        headers: { "Content-Type": "application/json" },
+        timeout: 15000
+      }
     ).catch(() => {});
-  } catch (err) {
-    console.error("删除历史节点失败:", err.message);
+  } catch (error) {
+    console.error("删除历史节点失败:", error.message);
   }
 }
 
 function cleanupOldFiles() {
   try {
-    const files = fs.readdirSync(FILE_PATH);
+    fs.mkdirSync(FILE_PATH, { recursive: true });
 
-    files.forEach(file => {
+    for (const file of fs.readdirSync(FILE_PATH)) {
       const filePath = path.join(FILE_PATH, file);
 
       try {
         const stat = fs.statSync(filePath);
         if (stat.isFile()) fs.unlinkSync(filePath);
-      } catch (err) {
-        // 忽略清理错误
-      }
-    });
-  } catch (err) {
-    console.error("清理历史文件失败:", err.message);
+      } catch (_) {}
+    }
+  } catch (error) {
+    console.error("清理历史文件失败:", error.message);
   }
 }
 
@@ -160,21 +167,21 @@ function generateOrLoadKeyPair() {
 
   if (fs.existsSync(keyFilePath)) {
     const content = fs.readFileSync(keyFilePath, "utf8");
-    const privateKeyMatch = content.match(/PrivateKey:\s*(.*)/);
-    const publicKeyMatch = content.match(/PublicKey:\s*(.*)/);
+    const privateMatch = content.match(/PrivateKey:\s*(.*)/);
+    const publicMatch = content.match(/PublicKey:\s*(.*)/);
 
-    if (privateKeyMatch && publicKeyMatch) {
-      privateKey = privateKeyMatch[1].trim();
-      publicKey = publicKeyMatch[1].trim();
-      console.log("Private Key:", privateKey);
-      console.log("Public Key:", publicKey);
+    if (privateMatch && publicMatch) {
+      privateKey = privateMatch[1].trim();
+      publicKey = publicMatch[1].trim();
+
+      console.log("Reality 密钥已读取");
       return;
     }
   }
 
-  const keypair = generateX25519Keypair();
-  privateKey = keypair.privateKey;
-  publicKey = keypair.publicKey;
+  const pair = generateX25519Keypair();
+  privateKey = pair.privateKey;
+  publicKey = pair.publicKey;
 
   fs.writeFileSync(
     keyFilePath,
@@ -182,8 +189,7 @@ function generateOrLoadKeyPair() {
     "utf8"
   );
 
-  console.log("Private Key:", privateKey);
-  console.log("Public Key:", publicKey);
+  console.log("Reality 密钥已生成");
 }
 
 const FALLBACK_EC_KEY =
@@ -208,58 +214,55 @@ const FALLBACK_CERT =
   "eQ6OFb9LbLYL9f+sAiAffoMbi4y/0YUSlTtz7as9S8/lciBF5VCUoVIKS+vX2g==\n" +
   "-----END CERTIFICATE-----\n";
 
-function ensureTlsCertificates(certPath, keyPath) {
-  if (fs.existsSync(certPath) && fs.existsSync(keyPath)) return;
+function ensureTlsCertificates(certFile, keyFile) {
+  if (fs.existsSync(certFile) && fs.existsSync(keyFile)) return;
 
-  fs.mkdirSync(path.dirname(certPath), { recursive: true });
+  fs.mkdirSync(path.dirname(certFile), { recursive: true });
 
   try {
     execSync("openssl version", { stdio: "ignore" });
+
     execSync(
-      `openssl ecparam -genkey -name prime256v1 -out "${keyPath}"`,
+      `openssl ecparam -genkey -name prime256v1 -out "${keyFile}"`,
       { stdio: "ignore" }
     );
+
     execSync(
-      `openssl req -new -x509 -days 3650 -key "${keyPath}" -out "${certPath}" -subj "/CN=bing.com"`,
+      `openssl req -new -x509 -days 3650 -key "${keyFile}" -out "${certFile}" -subj "/CN=bing.com"`,
       { stdio: "ignore" }
     );
     return;
-  } catch (e) {
-    // openssl 不可用时使用备用证书
-  }
+  } catch (_) {}
 
-  fs.writeFileSync(keyPath, FALLBACK_EC_KEY);
-  fs.writeFileSync(certPath, FALLBACK_CERT);
+  fs.writeFileSync(keyFile, FALLBACK_EC_KEY);
+  fs.writeFileSync(certFile, FALLBACK_CERT);
 }
 
-function getCertificateFingerprint(certPath) {
+function getCertificateFingerprint(certFile) {
   try {
     const result = execSync(
-      `openssl x509 -noout -fingerprint -sha256 -in "${certPath}"`,
+      `openssl x509 -noout -fingerprint -sha256 -in "${certFile}"`,
       { encoding: "utf8", timeout: 3000 }
     ).trim();
 
     const match = result.match(/=(.+)$/);
     if (match && match[1]) return match[1].toUpperCase();
-  } catch (e) {
-    // 使用 Node.js crypto 兜底
-  }
+  } catch (_) {}
 
   try {
-    const certData = fs.readFileSync(certPath, "utf8");
-    const derMatch = certData.match(
+    const certData = fs.readFileSync(certFile, "utf8");
+    const match = certData.match(
       /-----BEGIN CERTIFICATE-----([\s\S]+?)-----END CERTIFICATE-----/
     );
 
-    if (!derMatch) return "";
+    if (!match) return "";
 
-    const derBase64 = derMatch[1].replace(/\s/g, "");
-    const derBuffer = Buffer.from(derBase64, "base64");
-    const hash = crypto.createHash("sha256").update(derBuffer).digest("hex");
+    const der = Buffer.from(match[1].replace(/\s/g, ""), "base64");
+    const hash = crypto.createHash("sha256").update(der).digest("hex");
 
     return hash.match(/.{2}/g).join(":").toUpperCase();
   } catch (error) {
-    console.error("Failed to calculate certificate fingerprint:", error);
+    console.error("计算证书指纹失败:", error.message);
     return "";
   }
 }
@@ -274,7 +277,7 @@ async function generateConfig() {
     inbounds: [
       {
         tag: "vless-fallback-in",
-        port: ARGO_PORT,
+        port: Number(ARGO_PORT),
         listen: "::",
         protocol: "vless",
         settings: {
@@ -294,7 +297,10 @@ async function generateConfig() {
         port: 3001,
         listen: "127.0.0.1",
         protocol: "vless",
-        settings: { clients: [{ id: UUID }], decryption: "none" },
+        settings: {
+          clients: [{ id: UUID }],
+          decryption: "none"
+        },
         streamSettings: { network: "tcp", security: "none" }
       },
       {
@@ -362,7 +368,7 @@ async function generateConfig() {
     config.inbounds.push({
       tag: "vless-in",
       listen: "::",
-      port: parseInt(REALITY_PORT),
+      port: parseInt(REALITY_PORT, 10),
       protocol: "vless",
       settings: {
         clients: [{ id: UUID, flow: "xtls-rprx-vision" }],
@@ -376,7 +382,7 @@ async function generateConfig() {
           dest: "www.iij.ad.jp:443",
           xver: 0,
           serverNames: ["www.iij.ad.jp"],
-          privateKey: privateKey,
+          privateKey,
           shortIds: [""]
         }
       }
@@ -387,7 +393,7 @@ async function generateConfig() {
     config.inbounds.push({
       tag: "hysteria-in",
       listen: "::",
-      port: parseInt(HY2_PORT),
+      port: parseInt(HY2_PORT, 10),
       protocol: "hysteria",
       settings: {
         version: 2,
@@ -420,7 +426,7 @@ async function generateConfig() {
     config.inbounds.push({
       tag: "s5-in",
       listen: "::",
-      port: parseInt(S5_PORT),
+      port: parseInt(S5_PORT, 10),
       protocol: "socks",
       settings: {
         auth: "password",
@@ -435,29 +441,18 @@ async function generateConfig() {
     });
   }
 
-  fs.writeFileSync(
-    configPath,
-    JSON.stringify(config, null, 2)
-  );
+  fs.writeFileSync(configPath, JSON.stringify(config, null, 2));
 }
 
 function getSystemArchitecture() {
   const arch = os.arch();
-
-  if (arch === "arm" || arch === "arm64" || arch === "aarch64") {
-    return "arm";
-  }
-
-  return "amd";
+  return ["arm", "arm64", "aarch64"].includes(arch) ? "arm" : "amd";
 }
 
 function downloadFile(fileName, fileUrl, callback) {
-  const filePath = fileName;
-  const tempFilePath = `${filePath}.download`;
+  const tempFilePath = `${fileName}.download`;
 
-  if (!fs.existsSync(FILE_PATH)) {
-    fs.mkdirSync(FILE_PATH, { recursive: true });
-  }
+  fs.mkdirSync(FILE_PATH, { recursive: true });
 
   const writer = fs.createWriteStream(tempFilePath);
 
@@ -466,84 +461,205 @@ function downloadFile(fileName, fileUrl, callback) {
     url: fileUrl,
     responseType: "stream",
     timeout: 60000
-  })
-    .then(response => {
-      response.data.pipe(writer);
+  }).then(response => {
+    response.data.pipe(writer);
 
-      writer.on("finish", () => {
-        writer.close(closeError => {
-          if (closeError) {
-            const errorMessage =
-              `Download ${path.basename(filePath)} failed: ${closeError.message}`;
-            fs.unlink(tempFilePath, () => {});
-            console.error(errorMessage);
-            callback(errorMessage);
-            return;
-          }
+    writer.on("finish", () => {
+      writer.close(error => {
+        if (error) {
+          fs.unlink(tempFilePath, () => {});
+          const message = `Download ${path.basename(fileName)} failed: ${error.message}`;
+          console.error(message);
+          callback(message);
+          return;
+        }
 
-          try {
-            fs.renameSync(tempFilePath, filePath);
-          } catch (renameError) {
-            const errorMessage =
-              `Download ${path.basename(filePath)} failed: ${renameError.message}`;
-            fs.unlink(tempFilePath, () => {});
-            console.error(errorMessage);
-            callback(errorMessage);
-            return;
-          }
-
-          console.log(`Download ${path.basename(filePath)} successfully`);
-          callback(null, filePath);
-        });
+        try {
+          fs.renameSync(tempFilePath, fileName);
+          console.log(`Download ${path.basename(fileName)} successfully`);
+          callback(null, fileName);
+        } catch (renameError) {
+          fs.unlink(tempFilePath, () => {});
+          const message = `Download ${path.basename(fileName)} failed: ${renameError.message}`;
+          console.error(message);
+          callback(message);
+        }
       });
-
-      writer.on("error", err => {
-        fs.unlink(tempFilePath, () => {});
-        const errorMessage =
-          `Download ${path.basename(filePath)} failed: ${err.message}`;
-        console.error(errorMessage);
-        callback(errorMessage);
-      });
-    })
-    .catch(err => {
-      fs.unlink(tempFilePath, () => {});
-      const errorMessage =
-        `Download ${path.basename(filePath)} failed: ${err.message}`;
-      console.error(errorMessage);
-      callback(errorMessage);
     });
+
+    writer.on("error", error => {
+      fs.unlink(tempFilePath, () => {});
+      const message = `Download ${path.basename(fileName)} failed: ${error.message}`;
+      console.error(message);
+      callback(message);
+    });
+  }).catch(error => {
+    fs.unlink(tempFilePath, () => {});
+    const message = `Download ${path.basename(fileName)} failed: ${error.message}`;
+    console.error(message);
+    callback(message);
+  });
+}
+
+// 写入 cloudflared 日志
+function writeCloudflaredLog(data) {
+  try {
+    fs.appendFileSync(bootLogPath, data.toString());
+  } catch (error) {
+    console.error("写入 boot.log 失败:", error.message);
+  }
+}
+
+// 停止旧的 cloudflared 进程
+async function stopCloudflared() {
+  if (cloudflaredProcess) {
+    try {
+      if (!cloudflaredProcess.killed) {
+        cloudflaredProcess.kill("SIGTERM");
+      }
+    } catch (_) {}
+
+    cloudflaredProcess = null;
+  }
+
+  if (cloudflaredLogStream) {
+    try {
+      cloudflaredLogStream.end();
+    } catch (_) {}
+    cloudflaredLogStream = null;
+  }
+
+  await new Promise(resolve => setTimeout(resolve, 1500));
+}
+
+// 启动 cloudflared
+async function startCloudflared() {
+  await stopCloudflared();
+
+  if (!fs.existsSync(botPath)) {
+    throw new Error("cloudflared 二进制文件不存在: " + botPath);
+  }
+
+  try {
+    fs.chmodSync(botPath, 0o775);
+  } catch (error) {
+    console.error("cloudflared chmod 失败:", error.message);
+  }
+
+  fs.writeFileSync(
+    bootLogPath,
+    `启动时间: ${new Date().toISOString()}\ncloudflared 路径: ${botPath}\n`,
+    "utf8"
+  );
+
+  let args;
+
+  if (ARGO_AUTH.match(/^[A-Z0-9a-z=]{120,250}$/)) {
+    args = [
+      "tunnel",
+      "--edge-ip-version", "auto",
+      "--no-autoupdate",
+      "--protocol", "http2",
+      "run",
+      "--token", ARGO_AUTH
+    ];
+  } else if (ARGO_AUTH.match(/TunnelSecret/)) {
+    args = [
+      "tunnel",
+      "--edge-ip-version", "auto",
+      "--config", path.join(FILE_PATH, "tunnel.yml"),
+      "run"
+    ];
+  } else {
+    args = [
+      "tunnel",
+      "--edge-ip-version", "auto",
+      "--no-autoupdate",
+      "--protocol", "http2",
+      "--loglevel", "debug",
+      "--url", `http://127.0.0.1:${ARGO_PORT}`
+    ];
+  }
+
+  console.log("正在启动 cloudflared...");
+  console.log("cloudflared 参数:", args.filter(x => x !== ARGO_AUTH).join(" "));
+
+  try {
+    cloudflaredProcess = spawn(botPath, args, {
+      cwd: FILE_PATH,
+      env: process.env,
+      stdio: ["ignore", "pipe", "pipe"]
+    });
+  } catch (error) {
+    writeCloudflaredLog(`spawn 异常: ${error.stack || error.message}\n`);
+    throw error;
+  }
+
+  cloudflaredProcess.stdout.on("data", data => {
+    writeCloudflaredLog(data);
+    const message = data.toString().trim();
+    if (message) console.log("[cloudflared stdout]", message);
+  });
+
+  cloudflaredProcess.stderr.on("data", data => {
+    writeCloudflaredLog(data);
+    const message = data.toString().trim();
+    if (message) console.log("[cloudflared stderr]", message);
+  });
+
+  cloudflaredProcess.on("error", error => {
+    writeCloudflaredLog(`进程启动错误: ${error.stack || error.message}\n`);
+    console.error("cloudflared 进程启动错误:", error.message);
+  });
+
+  cloudflaredProcess.on("exit", (code, signal) => {
+    writeCloudflaredLog(
+      `cloudflared 进程退出，code=${code}, signal=${signal}\n`
+    );
+    console.error(
+      `cloudflared 进程已退出，code=${code}, signal=${signal}`
+    );
+  });
+
+  await new Promise(resolve => setTimeout(resolve, 2000));
+
+  if (fs.existsSync(bootLogPath)) {
+    const log = fs.readFileSync(bootLogPath, "utf8");
+    console.log("cloudflared 启动日志已捕获，当前长度:", log.length);
+  }
+
+  return cloudflaredProcess;
 }
 
 async function downloadFilesAndRun() {
   const architecture = getSystemArchitecture();
   const filesToDownload = getFilesForArchitecture(architecture);
 
-  if (filesToDownload.length === 0) {
-    console.log("Can't find a file for the current architecture");
+  if (!filesToDownload.length) {
+    console.error("Can't find a file for the current architecture");
     return;
   }
 
   const downloadPromises = filesToDownload.map(fileInfo => {
     return new Promise((resolve, reject) => {
-      const tryDownload = urlIndex => {
+      const tryDownload = index => {
         downloadFile(
           fileInfo.fileName,
-          fileInfo.fileUrls[urlIndex],
-          (err, filePath) => {
-            if (!err) {
+          fileInfo.fileUrls[index],
+          (error, filePath) => {
+            if (!error) {
               resolve(filePath);
               return;
             }
 
-            if (urlIndex + 1 < fileInfo.fileUrls.length) {
+            if (index + 1 < fileInfo.fileUrls.length) {
               console.log(
                 `Retrying ${path.basename(fileInfo.fileName)} from backup source`
               );
-              tryDownload(urlIndex + 1);
-              return;
+              tryDownload(index + 1);
+            } else {
+              reject(error);
             }
-
-            reject(err);
           }
         );
       };
@@ -554,26 +670,24 @@ async function downloadFilesAndRun() {
 
   try {
     await Promise.all(downloadPromises);
-  } catch (err) {
-    console.error("Error downloading files:", err);
-    return;
+  } catch (error) {
+    console.error("Error downloading files:", error);
+    throw error;
   }
 
   function authorizeFiles(filePaths) {
-    const newPermissions = 0o775;
+    for (const filePath of filePaths) {
+      if (!fs.existsSync(filePath)) continue;
 
-    filePaths.forEach(absoluteFilePath => {
-      if (fs.existsSync(absoluteFilePath)) {
-        try {
-          fs.chmodSync(absoluteFilePath, newPermissions);
-          console.log(
-            `Empowerment success for ${absoluteFilePath}: ${newPermissions.toString(8)}`
-          );
-        } catch (err) {
-          console.error(`Empowerment failed for ${absoluteFilePath}: ${err}`);
-        }
+      try {
+        fs.chmodSync(filePath, 0o775);
+        console.log(
+          `Empowerment success for ${filePath}: 775`
+        );
+      } catch (error) {
+        console.error(`Empowerment failed for ${filePath}: ${error.message}`);
       }
-    });
+    }
   }
 
   const filesToAuthorize = NEZHA_PORT
@@ -584,7 +698,7 @@ async function downloadFilesAndRun() {
 
   if (NEZHA_SERVER && NEZHA_KEY) {
     if (!NEZHA_PORT) {
-      const port = NEZHA_SERVER.includes(":")
+      const serverPort = NEZHA_SERVER.includes(":")
         ? NEZHA_SERVER.split(":").pop()
         : "";
 
@@ -592,7 +706,7 @@ async function downloadFilesAndRun() {
         "443", "8443", "2096", "2087", "2083", "2053"
       ]);
 
-      const nezhatls = tlsPorts.has(port) ? "true" : "false";
+      const nezhatls = tlsPorts.has(serverPort) ? "true" : "false";
 
       const configYaml = `
 client_secret: ${NEZHA_KEY}
@@ -623,27 +737,23 @@ uuid: ${UUID}`;
       try {
         await exec(command);
         console.log(`${phpName} is running`);
-        await new Promise(resolve => setTimeout(resolve, 1000));
       } catch (error) {
-        console.error(`php running error: ${error}`);
+        console.error(`php running error: ${error.message}`);
       }
     } else {
-      let NEZHA_TLS = "";
       const tlsPorts = ["443", "8443", "2096", "2087", "2083", "2053"];
-
-      if (tlsPorts.includes(NEZHA_PORT)) {
-        NEZHA_TLS = "--tls";
-      }
+      const nezhaTls = tlsPorts.includes(String(NEZHA_PORT))
+        ? "--tls"
+        : "";
 
       const command =
-        `nohup "${npmPath}" -s ${NEZHA_SERVER}:${NEZHA_PORT} -p ${NEZHA_KEY} ${NEZHA_TLS} --disable-auto-update --report-delay 4 --skip-conn --skip-procs >/dev/null 2>&1 &`;
+        `nohup "${npmPath}" -s ${NEZHA_SERVER}:${NEZHA_PORT} -p ${NEZHA_KEY} ${nezhaTls} --disable-auto-update --report-delay 4 --skip-conn --skip-procs >/dev/null 2>&1 &`;
 
       try {
         await exec(command);
         console.log(`${npmName} is running`);
-        await new Promise(resolve => setTimeout(resolve, 1000));
       } catch (error) {
-        console.error(`npm running error: ${error}`);
+        console.error(`npm running error: ${error.message}`);
       }
     }
   } else {
@@ -651,53 +761,28 @@ uuid: ${UUID}`;
   }
 
   const command1 =
-    `nohup "${webPath}" -c "${FILE_PATH}/config.json" >/dev/null 2>&1 &`;
+    `nohup "${webPath}" -c "${configPath}" >/dev/null 2>&1 &`;
 
   try {
     await exec(command1);
     console.log(`${webName} is running`);
     await new Promise(resolve => setTimeout(resolve, 1000));
   } catch (error) {
-    console.error(`web running error: ${error}`);
+    console.error(`web running error: ${error.message}`);
   }
 
+  // 启动 Cloudflare
   if (fs.existsSync(botPath)) {
-    let args;
-
-    if (ARGO_AUTH.match(/^[A-Z0-9a-z=]{120,250}$/)) {
-      args =
-        `tunnel --edge-ip-version auto --no-autoupdate --protocol http2 run --token ${ARGO_AUTH}`;
-    } else if (ARGO_AUTH.match(/TunnelSecret/)) {
-      args =
-        `tunnel --edge-ip-version auto --config "${path.resolve(FILE_PATH, "tunnel.yml")}" run`;
-    } else {
-      // Quick Tunnel：先删除旧日志，再启动 cloudflared
-      try {
-        if (fs.existsSync(bootLogPath)) {
-          fs.unlinkSync(bootLogPath);
-        }
-      } catch (error) {
-        console.error("清理旧 boot.log 失败:", error.message);
-      }
-
-      args =
-        `tunnel --edge-ip-version auto --no-autoupdate --protocol http2 --logfile "${bootLogPath}" --loglevel info --url http://localhost:${ARGO_PORT}`;
-    }
-
     try {
-      await exec(
-        `nohup "${path.resolve(botPath)}" ${args} >/dev/null 2>&1 &`
-      );
+      await startCloudflared();
       console.log(`${botName} is running`);
-      await new Promise(resolve => setTimeout(resolve, 3000));
     } catch (error) {
-      console.error("Error executing cloudflared:", error.message);
+      console.error("启动 cloudflared 失败:", error.message);
+      writeCloudflaredLog(`启动失败: ${error.stack || error.message}\n`);
     }
   } else {
-    console.error("cloudflared 文件不存在，无法启动隧道");
+    throw new Error("cloudflared 文件不存在，无法启动隧道");
   }
-
-  await new Promise(resolve => setTimeout(resolve, 3000));
 }
 
 function getFilesForArchitecture(architecture) {
@@ -709,7 +794,7 @@ function getFilesForArchitecture(architecture) {
     ? "https://arm64.ssss.nyc.mn"
     : "https://amd64.ssss.nyc.mn";
 
-  const baseFiles = [
+  const files = [
     {
       fileName: webPath,
       fileUrls: [`${baseUrl}/web`, `${backupUrl}/web`]
@@ -722,19 +807,19 @@ function getFilesForArchitecture(architecture) {
 
   if (NEZHA_SERVER && NEZHA_KEY) {
     if (NEZHA_PORT) {
-      baseFiles.unshift({
+      files.unshift({
         fileName: npmPath,
         fileUrls: [`${baseUrl}/agent`, `${backupUrl}/agent`]
       });
     } else {
-      baseFiles.unshift({
+      files.unshift({
         fileName: phpPath,
         fileUrls: [`${baseUrl}/v1`, `${backupUrl}/v1`]
       });
     }
   }
 
-  return baseFiles;
+  return files;
 }
 
 function argoType() {
@@ -753,7 +838,7 @@ protocol: http2
 
 ingress:
   - hostname: ${ARGO_DOMAIN}
-    service: http://localhost:${ARGO_PORT}
+    service: http://127.0.0.1:${ARGO_PORT}
     originRequest:
       noTLSVerify: true
   - service: http_status:404
@@ -767,48 +852,51 @@ ingress:
   }
 }
 
-// 等待 Quick Tunnel 日志，最多等待指定时间
 async function waitForQuickTunnelLog(timeoutMs = 60000) {
   const deadline = Date.now() + timeoutMs;
+  let lastContent = "";
 
   while (Date.now() < deadline) {
     try {
       if (fs.existsSync(bootLogPath)) {
-        const content = fs.readFileSync(bootLogPath, "utf-8");
+        const content = fs.readFileSync(bootLogPath, "utf8");
+        lastContent = content;
 
-        if (/trycloudflare\.com/i.test(content)) {
-          return content;
-        }
+        const match = content.match(
+          /https?:\/\/([a-z0-9-]+\.trycloudflare\.com)/i
+        );
+
+        if (match) return content;
 
         if (content.trim()) {
-          console.log("已读取 cloudflared 日志，等待隧道域名...");
+          const recent = content.trim().split("\n").slice(-3).join("\n");
+          console.log("cloudflared 最新日志:", recent);
         }
       }
     } catch (error) {
-      console.log("等待 boot.log 写入:", error.message);
+      console.error("读取 boot.log 失败:", error.message);
+    }
+
+    // cloudflared 已退出时不必继续空等
+    if (cloudflaredProcess && cloudflaredProcess.exitCode !== null) {
+      console.error("cloudflared 已退出，停止等待日志");
+      break;
     }
 
     await new Promise(resolve => setTimeout(resolve, 2000));
   }
 
-  // 最后再读取一次日志，便于输出错误信息
-  try {
-    if (fs.existsSync(bootLogPath)) {
-      const finalContent = fs.readFileSync(bootLogPath, "utf-8");
-      console.error("Cloudflare 最终日志内容:", finalContent);
-      return finalContent;
-    }
-  } catch (error) {
-    console.error("读取最终日志失败:", error.message);
+  if (fs.existsSync(bootLogPath)) {
+    lastContent = fs.readFileSync(bootLogPath, "utf8");
+    console.error("Cloudflare 最终日志内容:\n", lastContent);
+  } else {
+    console.error("boot.log 不存在");
   }
 
-  console.error("等待超时：boot.log 没有生成");
-  return "";
+  return lastContent;
 }
 
-// 提取 Quick Tunnel 域名
 async function extractDomains() {
-  // 固定隧道配置
   if (ARGO_AUTH && ARGO_DOMAIN) {
     console.log("ARGO_DOMAIN:", ARGO_DOMAIN);
     await generateLinks(ARGO_DOMAIN);
@@ -817,76 +905,52 @@ async function extractDomains() {
 
   console.log("开始获取 Cloudflare Quick Tunnel 域名...");
 
-  // 最多尝试启动 3 次，避免无限递归
   for (let attempt = 1; attempt <= 3; attempt++) {
     console.log(`Cloudflare 域名获取尝试：${attempt}/3`);
 
-    const fileContent = await waitForQuickTunnelLog(60000);
+    const content = await waitForQuickTunnelLog(60000);
 
-    const domainMatch = fileContent.match(
-      /https?:\/\/([a-zA-Z0-9-]+\.trycloudflare\.com)/i
+    const match = content.match(
+      /https?:\/\/([a-z0-9-]+\.trycloudflare\.com)/i
     );
 
-    if (domainMatch && domainMatch[1]) {
-      const argoDomain = domainMatch[1];
+    if (match && match[1]) {
+      const domain = match[1];
 
-      console.log("ArgoDomain:", argoDomain);
-
-      await generateLinks(argoDomain);
+      console.log("ArgoDomain:", domain);
+      await generateLinks(domain);
       return true;
     }
 
     console.error(`第 ${attempt} 次未获取到 trycloudflare.com 域名`);
 
-    if (fileContent) {
-      console.error("当前 cloudflared 日志：", fileContent);
-    }
-
     if (attempt < 3) {
-      // 只在文件存在时删除，不再触发 ENOENT
-      try {
-        if (fs.existsSync(bootLogPath)) {
-          fs.unlinkSync(bootLogPath);
-        }
-      } catch (error) {
-        console.error("删除旧日志失败:", error.message);
-      }
-
-      // 结束旧 cloudflared 进程
-      try {
-        await exec(
-          `pkill -f "[${botName.charAt(0)}]${botName.substring(1)}" >/dev/null 2>&1 || true`
-        );
-      } catch (error) {
-        // 忽略进程不存在
-      }
-
-      await new Promise(resolve => setTimeout(resolve, 2000));
-
-      const args =
-        `tunnel --edge-ip-version auto --no-autoupdate --protocol http2 --logfile "${bootLogPath}" --loglevel info --url http://localhost:${ARGO_PORT}`;
+      console.log("准备重新启动 cloudflared...");
 
       try {
-        await exec(
-          `nohup "${path.resolve(botPath)}" ${args} >/dev/null 2>&1 &`
-        );
-
-        console.log("已重新启动 cloudflared，等待新隧道域名...");
+        await startCloudflared();
+        console.log("cloudflared 已重新启动");
       } catch (error) {
         console.error("重新启动 cloudflared 失败:", error.message);
       }
-
-      await new Promise(resolve => setTimeout(resolve, 3000));
     }
   }
 
   console.error("Cloudflare Quick Tunnel 获取失败，未生成订阅节点。");
+
+  if (fs.existsSync(bootLogPath)) {
+    console.error(
+      "请查看完整日志文件:",
+      bootLogPath
+    );
+  }
+
   return false;
 }
 
 async function getMetaInfo() {
   try {
-    const response1 = await axios.get(
+    const response = await axios.get(
       "https://api.ip.sb/geoip",
       {
         headers: { "User-Agent": "Mozilla/5.0" },
@@ -895,16 +959,16 @@ async function getMetaInfo() {
     );
 
     if (
-      response1.data &&
-      response1.data.country_code &&
-      response1.data.isp
+      response.data &&
+      response.data.country_code &&
+      response.data.isp
     ) {
-      return `${response1.data.country_code}-${response1.data.isp}`
+      return `${response.data.country_code}-${response.data.isp}`
         .replace(/\s+/g, "_");
     }
   } catch (error) {
     try {
-      const response2 = await axios.get(
+      const response = await axios.get(
         "http://ip-api.com/json",
         {
           headers: { "User-Agent": "Mozilla/5.0" },
@@ -913,12 +977,12 @@ async function getMetaInfo() {
       );
 
       if (
-        response2.data &&
-        response2.data.status === "success" &&
-        response2.data.countryCode &&
-        response2.data.org
+        response.data &&
+        response.data.status === "success" &&
+        response.data.countryCode &&
+        response.data.org
       ) {
-        return `${response2.data.countryCode}-${response2.data.org}`
+        return `${response.data.countryCode}-${response.data.org}`
           .replace(/\s+/g, "_");
       }
     } catch (error2) {
@@ -933,27 +997,27 @@ async function getServerIP() {
   let serverIP = "";
 
   try {
-    const ipv4Response = await axios.get(
+    const response = await axios.get(
       "http://ipv4.ip.sb",
       { timeout: 5000 }
     );
-    serverIP = ipv4Response.data.trim();
-  } catch (err) {
+    serverIP = response.data.trim();
+  } catch (_) {
     try {
       serverIP = execSync("curl -sm 3 ipv4.ip.sb").toString().trim();
-    } catch (curlErr) {
+    } catch (_) {
       try {
-        const ipv6Response = await axios.get(
+        const response = await axios.get(
           "http://ipv6.ip.sb",
           { timeout: 5000 }
         );
-        serverIP = `[${ipv6Response.data.trim()}]`;
-      } catch (ipv6AxiosErr) {
+        serverIP = `[${response.data.trim()}]`;
+      } catch (_) {
         try {
           serverIP =
             `[${execSync("curl -sm 3 ipv6.ip.sb").toString().trim()}]`;
-        } catch (ipv6CurlErr) {
-          console.error("Failed to get IP address:", ipv6CurlErr.message);
+        } catch (error) {
+          console.error("获取服务器 IP 失败:", error.message);
         }
       }
     }
@@ -993,7 +1057,7 @@ vless://${UUID}@${CFIP}:${CFPORT}?encryption=none&security=tls&sni=${argoDomain}
 vmess://${Buffer.from(JSON.stringify(VMESS)).toString("base64")}
 
 trojan://${UUID}@${CFIP}:${CFPORT}?security=tls&sni=${argoDomain}&fp=firefox&type=ws&host=${argoDomain}&path=%2Ftrojan-argo%3Fed%3D2560#${nodeName}
-      `;
+`;
 
       if (isValidPort(HY2_PORT)) {
         const fingerprint = getCertificateFingerprint(certPath);
@@ -1001,48 +1065,46 @@ trojan://${UUID}@${CFIP}:${CFPORT}?security=tls&sni=${argoDomain}&fp=firefox&typ
           ? `&pinSHA256=${encodeURIComponent(fingerprint)}`
           : "";
 
-        const hysteriaNode =
+        subTxt +=
           `\nhysteria2://${UUID}@${SERVER_IP}:${HY2_PORT}/?sni=www.bing.com&insecure=0&alpn=h3&obfs=none${fingerprintParam}#${nodeName}`;
-
-        subTxt += hysteriaNode;
       }
 
       if (isValidPort(REALITY_PORT)) {
-        const vlessNode =
+        subTxt +=
           `\nvless://${UUID}@${SERVER_IP}:${REALITY_PORT}?encryption=none&flow=xtls-rprx-vision&security=reality&sni=www.iij.ad.jp&fp=firefox&pbk=${publicKey}&type=tcp&headerType=none#${nodeName}`;
-
-        subTxt += vlessNode;
       }
 
       if (isValidPort(S5_PORT)) {
-        const S5_AUTH = Buffer.from(
+        const auth = Buffer.from(
           `${UUID.substring(0, 8)}:${UUID.slice(-12)}`
         ).toString("base64");
 
-        const s5Node =
-          `\nsocks://${S5_AUTH}@${SERVER_IP}:${S5_PORT}#${nodeName}`;
-
-        subTxt += s5Node;
+        subTxt +=
+          `\nsocks://${auth}@${SERVER_IP}:${S5_PORT}#${nodeName}`;
       }
 
-      const encodedContent = Buffer.from(subTxt.trim()).toString("base64");
+      const cleanText = subTxt.trim();
+      const encodedContent = Buffer.from(cleanText).toString("base64");
 
       fs.writeFileSync(subPath, encodedContent, "utf8");
-      fs.writeFileSync(listPath, subTxt.trim(), "utf8");
+      fs.writeFileSync(listPath, cleanText, "utf8");
 
       subContent = encodedContent;
 
       console.log("节点订阅已生成");
-      console.log(`${FILE_PATH}/sub.txt saved successfully`);
-      console.log("节点数量:", subTxt.split("\n").filter(line =>
+      console.log(`${subPath} saved successfully`);
+
+      const count = cleanText.split("\n").filter(line =>
         /(vless|vmess|trojan|hysteria2|socks):\/\//.test(line)
-      ).length);
+      ).length;
+
+      console.log("节点数量:", count);
 
       uploadNodes().catch(error => {
         console.error("上传节点失败:", error.message);
       });
 
-      resolve(subTxt);
+      resolve(cleanText);
     }, 2000);
   });
 }
@@ -1079,13 +1141,12 @@ async function uploadNodes() {
   if (UPLOAD_URL) {
     if (!fs.existsSync(listPath)) return;
 
-    const content = fs.readFileSync(listPath, "utf-8");
-
+    const content = fs.readFileSync(listPath, "utf8");
     const nodes = content.split("\n").filter(line =>
       /(vless|vmess|trojan|hysteria2|socks):\/\//.test(line)
     );
 
-    if (nodes.length === 0) return;
+    if (!nodes.length) return;
 
     try {
       const response = await axios.post(
@@ -1107,39 +1168,12 @@ async function uploadNodes() {
   }
 }
 
+// 不再删除运行中的二进制文件和日志。
+// 原来的 90 秒清理会在 Quick Tunnel 等待期间删除 boot.log，
+// 也会删除 cloudflared 和 web，导致后续诊断及服务异常。
 function cleanFiles() {
-  setTimeout(() => {
-    const filesToDelete = [
-      bootLogPath,
-      configPath,
-      webPath,
-      botPath,
-      listPath,
-      certPath,
-      keyPath
-    ];
-
-    if (NEZHA_PORT) {
-      filesToDelete.push(npmPath);
-    } else if (NEZHA_SERVER && NEZHA_KEY) {
-      filesToDelete.push(phpPath);
-    }
-
-    // 不删除 sub.txt，保留订阅文件
-    filesToDelete.forEach(file => {
-      try {
-        if (fs.existsSync(file)) fs.unlinkSync(file);
-      } catch (error) {
-        console.error("清理文件失败:", file, error.message);
-      }
-    });
-
-    alwaysLog("App is running");
-    console.log("Thank you for using this script, enjoy!");
-  }, 90000);
+  console.log("运行文件保留，不执行定时删除");
 }
-
-cleanFiles();
 
 async function sendTelegram() {
   if (!BOT_TOKEN || !CHAT_ID) {
@@ -1201,6 +1235,8 @@ async function AddVisitTask() {
 async function startserver() {
   try {
     cleanupOldFiles();
+    cleanFiles();
+
     argoType();
     deleteNodes();
 
@@ -1219,18 +1255,27 @@ async function startserver() {
 
     if (!domainReady) {
       console.error(
-        "本次启动未获取到 Cloudflare 域名，订阅暂未生成。请检查 cloudflared 日志。"
+        "本次启动未获取到 Cloudflare 域名，订阅暂未生成。"
       );
+
+      if (fs.existsSync(bootLogPath)) {
+        console.error("请检查日志文件:", bootLogPath);
+        console.error(
+          fs.readFileSync(bootLogPath, "utf8")
+        );
+      }
+
       return;
     }
 
     await sendTelegram();
     await AddVisitTask();
   } catch (error) {
-    console.error("Error in startserver:", error);
+    console.error("Error in startserver:", error.stack || error.message);
   }
 }
 
+// 启动主程序
 startserver().catch(error => {
   console.error("Unhandled error in startserver:", error);
 });
@@ -1247,13 +1292,13 @@ const server = http.createServer(async (req, res) => {
       res.end(subContent);
     } else {
       try {
-        const fileContent = fs.readFileSync(subPath, "utf-8");
+        const fileContent = fs.readFileSync(subPath, "utf8");
 
         res.writeHead(200, {
           "Content-Type": "text/plain; charset=utf-8"
         });
         res.end(fileContent);
-      } catch (err) {
+      } catch (_) {
         res.writeHead(503, {
           "Content-Type": "text/plain; charset=utf-8"
         });
@@ -1275,7 +1320,7 @@ const server = http.createServer(async (req, res) => {
         "Content-Type": "text/html; charset=utf-8"
       });
       res.end(data);
-    } catch (err) {
+    } catch (_) {
       res.writeHead(200, {
         "Content-Type": "text/html; charset=utf-8"
       });
