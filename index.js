@@ -16,7 +16,8 @@ const AUTO_ACCESS = ["1", "true", "yes"].includes(
   String(process.env.AUTO_ACCESS || "").toLowerCase()
 );
 
-const FILE_PATH = path.join(os.tmpdir(), "laowang");
+// 不再使用 /tmp，避免临时目录挂载 noexec 导致 EACCES
+const FILE_PATH = path.join(process.cwd(), ".laowang");
 
 const SUB_PATH = process.env.SUB_PATH || "sub33";
 const PORT = process.env.SERVER_PORT || process.env.PORT || 3000;
@@ -81,7 +82,7 @@ let subContent = null;
 let privateKey = "";
 let publicKey = "";
 let cloudflaredProcess = null;
-let cloudflaredLogStream = null;
+let cloudflaredStartError = null;
 
 const npmName = generateRandomName();
 const webName = generateRandomName();
@@ -455,6 +456,18 @@ function downloadFile(fileName, fileUrl, callback) {
   fs.mkdirSync(FILE_PATH, { recursive: true });
 
   const writer = fs.createWriteStream(tempFilePath);
+  let callbackCalled = false;
+
+  function finish(error, result) {
+    if (callbackCalled) return;
+    callbackCalled = true;
+    callback(error, result);
+  }
+
+  writer.on("error", error => {
+    fs.unlink(tempFilePath, () => {});
+    finish(`Download ${path.basename(fileName)} failed: ${error.message}`);
+  });
 
   axios({
     method: "get",
@@ -462,46 +475,37 @@ function downloadFile(fileName, fileUrl, callback) {
     responseType: "stream",
     timeout: 60000
   }).then(response => {
+    response.data.on("error", error => {
+      fs.unlink(tempFilePath, () => {});
+      finish(`Download ${path.basename(fileName)} failed: ${error.message}`);
+    });
+
     response.data.pipe(writer);
 
     writer.on("finish", () => {
       writer.close(error => {
         if (error) {
           fs.unlink(tempFilePath, () => {});
-          const message = `Download ${path.basename(fileName)} failed: ${error.message}`;
-          console.error(message);
-          callback(message);
+          finish(`Download ${path.basename(fileName)} failed: ${error.message}`);
           return;
         }
 
         try {
           fs.renameSync(tempFilePath, fileName);
           console.log(`Download ${path.basename(fileName)} successfully`);
-          callback(null, fileName);
+          finish(null, fileName);
         } catch (renameError) {
           fs.unlink(tempFilePath, () => {});
-          const message = `Download ${path.basename(fileName)} failed: ${renameError.message}`;
-          console.error(message);
-          callback(message);
+          finish(`Download ${path.basename(fileName)} failed: ${renameError.message}`);
         }
       });
     });
-
-    writer.on("error", error => {
-      fs.unlink(tempFilePath, () => {});
-      const message = `Download ${path.basename(fileName)} failed: ${error.message}`;
-      console.error(message);
-      callback(message);
-    });
   }).catch(error => {
     fs.unlink(tempFilePath, () => {});
-    const message = `Download ${path.basename(fileName)} failed: ${error.message}`;
-    console.error(message);
-    callback(message);
+    finish(`Download ${path.basename(fileName)} failed: ${error.message}`);
   });
 }
 
-// 写入 cloudflared 日志
 function writeCloudflaredLog(data) {
   try {
     fs.appendFileSync(bootLogPath, data.toString());
@@ -510,29 +514,36 @@ function writeCloudflaredLog(data) {
   }
 }
 
-// 停止旧的 cloudflared 进程
 async function stopCloudflared() {
   if (cloudflaredProcess) {
+    const oldProcess = cloudflaredProcess;
+    cloudflaredProcess = null;
+
     try {
-      if (!cloudflaredProcess.killed) {
-        cloudflaredProcess.kill("SIGTERM");
+      if (oldProcess.exitCode === null && oldProcess.signalCode === null) {
+        oldProcess.kill("SIGTERM");
       }
     } catch (_) {}
 
-    cloudflaredProcess = null;
-  }
+    await new Promise(resolve => {
+      if (oldProcess.exitCode !== null || oldProcess.signalCode !== null) {
+        resolve();
+        return;
+      }
 
-  if (cloudflaredLogStream) {
-    try {
-      cloudflaredLogStream.end();
-    } catch (_) {}
-    cloudflaredLogStream = null;
+      const timer = setTimeout(resolve, 2000);
+      oldProcess.once("exit", () => {
+        clearTimeout(timer);
+        resolve();
+      });
+      oldProcess.once("error", () => {
+        clearTimeout(timer);
+        resolve();
+      });
+    });
   }
-
-  await new Promise(resolve => setTimeout(resolve, 1500));
 }
 
-// 启动 cloudflared
 async function startCloudflared() {
   await stopCloudflared();
 
@@ -540,10 +551,25 @@ async function startCloudflared() {
     throw new Error("cloudflared 二进制文件不存在: " + botPath);
   }
 
+  // 再次确保执行权限
   try {
-    fs.chmodSync(botPath, 0o775);
+    fs.chmodSync(botPath, 0o755);
+    fs.accessSync(botPath, fs.constants.X_OK);
+    console.log("cloudflared 执行权限检查通过");
   } catch (error) {
-    console.error("cloudflared chmod 失败:", error.message);
+    throw new Error(
+      `cloudflared 无法获得执行权限: ${error.message}；文件路径: ${botPath}`
+    );
+  }
+
+  const stat = fs.statSync(botPath);
+  console.log("cloudflared 文件大小:", stat.size);
+  console.log("cloudflared 文件权限:", (stat.mode & 0o777).toString(8));
+
+  if (stat.size < 1000000) {
+    throw new Error(
+      `cloudflared 文件大小异常: ${stat.size} 字节，可能下载到的不是有效二进制文件`
+    );
   }
 
   fs.writeFileSync(
@@ -551,6 +577,8 @@ async function startCloudflared() {
     `启动时间: ${new Date().toISOString()}\ncloudflared 路径: ${botPath}\n`,
     "utf8"
   );
+
+  cloudflaredStartError = null;
 
   let args;
 
@@ -582,18 +610,16 @@ async function startCloudflared() {
   }
 
   console.log("正在启动 cloudflared...");
-  console.log("cloudflared 参数:", args.filter(x => x !== ARGO_AUTH).join(" "));
+  console.log(
+    "cloudflared 参数:",
+    args.filter(x => x !== ARGO_AUTH).join(" ")
+  );
 
-  try {
-    cloudflaredProcess = spawn(botPath, args, {
-      cwd: FILE_PATH,
-      env: process.env,
-      stdio: ["ignore", "pipe", "pipe"]
-    });
-  } catch (error) {
-    writeCloudflaredLog(`spawn 异常: ${error.stack || error.message}\n`);
-    throw error;
-  }
+  cloudflaredProcess = spawn(botPath, args, {
+    cwd: FILE_PATH,
+    env: process.env,
+    stdio: ["ignore", "pipe", "pipe"]
+  });
 
   cloudflaredProcess.stdout.on("data", data => {
     writeCloudflaredLog(data);
@@ -608,7 +634,10 @@ async function startCloudflared() {
   });
 
   cloudflaredProcess.on("error", error => {
-    writeCloudflaredLog(`进程启动错误: ${error.stack || error.message}\n`);
+    cloudflaredStartError = error;
+    writeCloudflaredLog(
+      `进程启动错误: ${error.stack || error.message}\n`
+    );
     console.error("cloudflared 进程启动错误:", error.message);
   });
 
@@ -623,6 +652,21 @@ async function startCloudflared() {
 
   await new Promise(resolve => setTimeout(resolve, 2000));
 
+  if (cloudflaredStartError) {
+    throw new Error(
+      `cloudflared 启动失败: ${cloudflaredStartError.message}`
+    );
+  }
+
+  if (
+    cloudflaredProcess &&
+    cloudflaredProcess.exitCode !== null
+  ) {
+    throw new Error(
+      `cloudflared 启动后退出，exitCode=${cloudflaredProcess.exitCode}`
+    );
+  }
+
   if (fs.existsSync(bootLogPath)) {
     const log = fs.readFileSync(bootLogPath, "utf8");
     console.log("cloudflared 启动日志已捕获，当前长度:", log.length);
@@ -636,8 +680,7 @@ async function downloadFilesAndRun() {
   const filesToDownload = getFilesForArchitecture(architecture);
 
   if (!filesToDownload.length) {
-    console.error("Can't find a file for the current architecture");
-    return;
+    throw new Error("Can't find a file for the current architecture");
   }
 
   const downloadPromises = filesToDownload.map(fileInfo => {
@@ -668,24 +711,20 @@ async function downloadFilesAndRun() {
     });
   });
 
-  try {
-    await Promise.all(downloadPromises);
-  } catch (error) {
-    console.error("Error downloading files:", error);
-    throw error;
-  }
+  const downloadedFiles = await Promise.all(downloadPromises);
 
   function authorizeFiles(filePaths) {
     for (const filePath of filePaths) {
       if (!fs.existsSync(filePath)) continue;
 
       try {
-        fs.chmodSync(filePath, 0o775);
-        console.log(
-          `Empowerment success for ${filePath}: 775`
-        );
+        fs.chmodSync(filePath, 0o755);
+        fs.accessSync(filePath, fs.constants.X_OK);
+        console.log(`执行权限设置成功: ${filePath}`);
       } catch (error) {
-        console.error(`Empowerment failed for ${filePath}: ${error.message}`);
+        console.error(
+          `执行权限设置失败 ${filePath}: ${error.message}`
+        );
       }
     }
   }
@@ -695,6 +734,20 @@ async function downloadFilesAndRun() {
     : [phpPath, webPath, botPath];
 
   authorizeFiles(filesToAuthorize);
+
+  // 下载后检查 cloudflared 文件
+  if (!fs.existsSync(botPath)) {
+    throw new Error("cloudflared 下载完成后文件不存在");
+  }
+
+  try {
+    fs.chmodSync(botPath, 0o755);
+    fs.accessSync(botPath, fs.constants.X_OK);
+  } catch (error) {
+    throw new Error(
+      `cloudflared 执行权限检查失败: ${error.message}`
+    );
+  }
 
   if (NEZHA_SERVER && NEZHA_KEY) {
     if (!NEZHA_PORT) {
@@ -771,15 +824,9 @@ uuid: ${UUID}`;
     console.error(`web running error: ${error.message}`);
   }
 
-  // 启动 Cloudflare
   if (fs.existsSync(botPath)) {
-    try {
-      await startCloudflared();
-      console.log(`${botName} is running`);
-    } catch (error) {
-      console.error("启动 cloudflared 失败:", error.message);
-      writeCloudflaredLog(`启动失败: ${error.stack || error.message}\n`);
-    }
+    await startCloudflared();
+    console.log(`${botName} is running`);
   } else {
     throw new Error("cloudflared 文件不存在，无法启动隧道");
   }
@@ -877,8 +924,18 @@ async function waitForQuickTunnelLog(timeoutMs = 60000) {
       console.error("读取 boot.log 失败:", error.message);
     }
 
-    // cloudflared 已退出时不必继续空等
-    if (cloudflaredProcess && cloudflaredProcess.exitCode !== null) {
+    if (cloudflaredStartError) {
+      console.error("cloudflared 启动失败，停止等待日志");
+      break;
+    }
+
+    if (
+      cloudflaredProcess &&
+      (
+        cloudflaredProcess.exitCode !== null ||
+        cloudflaredProcess.signalCode !== null
+      )
+    ) {
       console.error("cloudflared 已退出，停止等待日志");
       break;
     }
@@ -916,7 +973,6 @@ async function extractDomains() {
 
     if (match && match[1]) {
       const domain = match[1];
-
       console.log("ArgoDomain:", domain);
       await generateLinks(domain);
       return true;
@@ -939,10 +995,7 @@ async function extractDomains() {
   console.error("Cloudflare Quick Tunnel 获取失败，未生成订阅节点。");
 
   if (fs.existsSync(bootLogPath)) {
-    console.error(
-      "请查看完整日志文件:",
-      bootLogPath
-    );
+    console.error("请查看完整日志文件:", bootLogPath);
   }
 
   return false;
@@ -1168,9 +1221,6 @@ async function uploadNodes() {
   }
 }
 
-// 不再删除运行中的二进制文件和日志。
-// 原来的 90 秒清理会在 Quick Tunnel 等待期间删除 boot.log，
-// 也会删除 cloudflared 和 web，导致后续诊断及服务异常。
 function cleanFiles() {
   console.log("运行文件保留，不执行定时删除");
 }
@@ -1189,7 +1239,7 @@ async function sendTelegram() {
 
     const message = fs.readFileSync(subPath, "utf8");
     const url = `https://api.telegram.org/bot${BOT_TOKEN}/sendMessage`;
-    const escapedName = NAME.replace(/[_*\[\]()~`>#+=|{}.!-]/g, "\\$&");
+    const escapedName = NAME.replace(/[_*\[\]()~\`>#+=|{}.!-]/g, "\\$&");
 
     const params = {
       chat_id: CHAT_ID,
@@ -1260,9 +1310,7 @@ async function startserver() {
 
       if (fs.existsSync(bootLogPath)) {
         console.error("请检查日志文件:", bootLogPath);
-        console.error(
-          fs.readFileSync(bootLogPath, "utf8")
-        );
+        console.error(fs.readFileSync(bootLogPath, "utf8"));
       }
 
       return;
@@ -1275,12 +1323,10 @@ async function startserver() {
   }
 }
 
-// 启动主程序
 startserver().catch(error => {
   console.error("Unhandled error in startserver:", error);
 });
 
-// HTTP 服务器
 const server = http.createServer(async (req, res) => {
   const urlPath = req.url.split("?")[0];
 
