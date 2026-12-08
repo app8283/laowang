@@ -16,9 +16,6 @@ const AUTO_ACCESS = ["1", "true", "yes"].includes(
   String(process.env.AUTO_ACCESS || "").toLowerCase()
 );
 
-// 不再使用 /tmp，避免临时目录挂载 noexec 导致 EACCES
-const FILE_PATH = path.join(process.cwd(), ".laowang");
-
 const SUB_PATH = process.env.SUB_PATH || "sub33";
 const PORT = process.env.SERVER_PORT || process.env.PORT || 3000;
 const UUID = process.env.UUID || "9afd1229-b893-40c1-84dd-51e7ce204913";
@@ -55,11 +52,15 @@ function alwaysLog(msg) {
   process.stdout.write(String(msg) + "\n");
 }
 
+// 使用系统临时目录，避免 /var/task 不存在或不可写
+const FILE_PATH = path.join(os.tmpdir(), "laowang");
+
 try {
   fs.mkdirSync(FILE_PATH, { recursive: true });
-  console.log(`运行目录已就绪: ${FILE_PATH}`);
+  fs.accessSync(FILE_PATH, fs.constants.R_OK | fs.constants.W_OK);
+  alwaysLog(`运行目录已就绪: ${FILE_PATH}`);
 } catch (error) {
-  console.error(`创建运行目录失败: ${error.message}`);
+  alwaysLog(`创建运行目录失败: ${error.message}`);
   process.exit(1);
 }
 
@@ -551,25 +552,23 @@ async function startCloudflared() {
     throw new Error("cloudflared 二进制文件不存在: " + botPath);
   }
 
-  // 再次确保执行权限
   try {
     fs.chmodSync(botPath, 0o755);
     fs.accessSync(botPath, fs.constants.X_OK);
+
+    const stat = fs.statSync(botPath);
+
     console.log("cloudflared 执行权限检查通过");
+    console.log("cloudflared 文件大小:", stat.size);
+    console.log("cloudflared 文件权限:", (stat.mode & 0o777).toString(8));
+
+    if (stat.size < 1000000) {
+      throw new Error(
+        `cloudflared 文件大小异常: ${stat.size} 字节，可能下载到的不是有效二进制文件`
+      );
+    }
   } catch (error) {
-    throw new Error(
-      `cloudflared 无法获得执行权限: ${error.message}；文件路径: ${botPath}`
-    );
-  }
-
-  const stat = fs.statSync(botPath);
-  console.log("cloudflared 文件大小:", stat.size);
-  console.log("cloudflared 文件权限:", (stat.mode & 0o777).toString(8));
-
-  if (stat.size < 1000000) {
-    throw new Error(
-      `cloudflared 文件大小异常: ${stat.size} 字节，可能下载到的不是有效二进制文件`
-    );
+    throw new Error(`cloudflared 检查失败: ${error.message}`);
   }
 
   fs.writeFileSync(
@@ -615,25 +614,27 @@ async function startCloudflared() {
     args.filter(x => x !== ARGO_AUTH).join(" ")
   );
 
-  cloudflaredProcess = spawn(botPath, args, {
+  const child = spawn(botPath, args, {
     cwd: FILE_PATH,
     env: process.env,
     stdio: ["ignore", "pipe", "pipe"]
   });
 
-  cloudflaredProcess.stdout.on("data", data => {
+  cloudflaredProcess = child;
+
+  child.stdout.on("data", data => {
     writeCloudflaredLog(data);
     const message = data.toString().trim();
     if (message) console.log("[cloudflared stdout]", message);
   });
 
-  cloudflaredProcess.stderr.on("data", data => {
+  child.stderr.on("data", data => {
     writeCloudflaredLog(data);
     const message = data.toString().trim();
     if (message) console.log("[cloudflared stderr]", message);
   });
 
-  cloudflaredProcess.on("error", error => {
+  child.on("error", error => {
     cloudflaredStartError = error;
     writeCloudflaredLog(
       `进程启动错误: ${error.stack || error.message}\n`
@@ -641,7 +642,7 @@ async function startCloudflared() {
     console.error("cloudflared 进程启动错误:", error.message);
   });
 
-  cloudflaredProcess.on("exit", (code, signal) => {
+  child.on("exit", (code, signal) => {
     writeCloudflaredLog(
       `cloudflared 进程退出，code=${code}, signal=${signal}\n`
     );
@@ -658,12 +659,9 @@ async function startCloudflared() {
     );
   }
 
-  if (
-    cloudflaredProcess &&
-    cloudflaredProcess.exitCode !== null
-  ) {
+  if (child.exitCode !== null) {
     throw new Error(
-      `cloudflared 启动后退出，exitCode=${cloudflaredProcess.exitCode}`
+      `cloudflared 启动后退出，exitCode=${child.exitCode}`
     );
   }
 
@@ -672,7 +670,7 @@ async function startCloudflared() {
     console.log("cloudflared 启动日志已捕获，当前长度:", log.length);
   }
 
-  return cloudflaredProcess;
+  return child;
 }
 
 async function downloadFilesAndRun() {
@@ -735,7 +733,6 @@ async function downloadFilesAndRun() {
 
   authorizeFiles(filesToAuthorize);
 
-  // 下载后检查 cloudflared 文件
   if (!fs.existsSync(botPath)) {
     throw new Error("cloudflared 下载完成后文件不存在");
   }
@@ -1384,7 +1381,7 @@ const server = http.createServer(async (req, res) => {
   res.end("Not Found");
 });
 
-server.listen(PORT, () => {
+server.listen(PORT, "0.0.0.0", () => {
   alwaysLog(`http server is running on ${PORT}!`);
 });
 
