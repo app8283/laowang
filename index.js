@@ -52,7 +52,7 @@ function alwaysLog(msg) {
   process.stdout.write(String(msg) + "\n");
 }
 
-// 使用系统临时目录，避免 /var/task 不存在或不可写
+// 使用系统临时目录
 const FILE_PATH = path.join(os.tmpdir(), "laowang");
 
 try {
@@ -102,6 +102,88 @@ const configPath = path.join(FILE_PATH, "config.json");
 
 const certPath = path.join(FILE_PATH, "cert.pem");
 const keyPath = path.join(FILE_PATH, "private.key");
+
+// Enzonic 环境诊断
+function diagnoseExecutionEnvironment() {
+  console.log("========== Enzonic 执行环境诊断 ==========");
+  console.log("Node 版本:", process.version);
+  console.log("系统架构:", os.arch());
+  console.log("当前目录:", process.cwd());
+  console.log("临时目录:", os.tmpdir());
+  console.log("运行目录:", FILE_PATH);
+
+  try {
+    const stat = fs.statSync(FILE_PATH);
+    console.log("目录权限:", (stat.mode & 0o777).toString(8));
+    console.log("目录可读写检查:");
+
+    fs.accessSync(FILE_PATH, fs.constants.R_OK | fs.constants.W_OK);
+    console.log("目录读写正常");
+  } catch (error) {
+    console.log("目录检查失败:", error.message);
+  }
+
+  try {
+    const mounts = fs.readFileSync("/proc/mounts", "utf8");
+    const lines = mounts.split("\n").filter(line =>
+      line.includes("/tmp") ||
+      line.includes("/var/task") ||
+      line.includes("noexec")
+    );
+
+    console.log(
+      "挂载信息:\n" + (lines.join("\n") || "没有找到相关挂载信息")
+    );
+  } catch (error) {
+    console.log("读取挂载信息失败:", error.message);
+  }
+
+  const testFile = path.join(FILE_PATH, "exec-test.sh");
+
+  try {
+    fs.writeFileSync(
+      testFile,
+      "#!/bin/sh\necho EXEC_TEST_SUCCESS\n",
+      "utf8"
+    );
+
+    fs.chmodSync(testFile, 0o755);
+
+    console.log(
+      "测试脚本权限:",
+      (fs.statSync(testFile).mode & 0o777).toString(8)
+    );
+
+    try {
+      const result = execSync(`"${testFile}"`, {
+        encoding: "utf8",
+        timeout: 5000,
+        stdio: ["ignore", "pipe", "pipe"]
+      });
+
+      console.log("直接执行测试成功:", result.trim());
+    } catch (error) {
+      console.log("直接执行测试失败:", error.message);
+      console.log("执行错误代码:", error.code || "未知");
+      console.log("执行错误 errno:", error.errno || "未知");
+    }
+
+    try {
+      const result = execSync(`/bin/sh "${testFile}"`, {
+        encoding: "utf8",
+        timeout: 5000
+      });
+
+      console.log("Shell 执行测试:", result.trim());
+    } catch (error) {
+      console.log("Shell 执行测试失败:", error.message);
+    }
+  } catch (error) {
+    console.log("创建测试脚本失败:", error.message);
+  }
+
+  console.log("========== 环境诊断结束 ==========");
+}
 
 function deleteNodes() {
   try {
@@ -711,18 +793,27 @@ async function downloadFilesAndRun() {
 
   const downloadedFiles = await Promise.all(downloadPromises);
 
+  console.log("下载完成的文件:");
+  downloadedFiles.forEach(file => console.log(file));
+
   function authorizeFiles(filePaths) {
     for (const filePath of filePaths) {
       if (!fs.existsSync(filePath)) continue;
 
       try {
         fs.chmodSync(filePath, 0o755);
+        const stat = fs.statSync(filePath);
+
+        console.log(`文件权限检查: ${path.basename(filePath)}`);
+        console.log("文件大小:", stat.size);
+        console.log("文件权限:", (stat.mode & 0o777).toString(8));
+
         fs.accessSync(filePath, fs.constants.X_OK);
-        console.log(`执行权限设置成功: ${filePath}`);
+        console.log(`执行权限检查通过: ${filePath}`);
       } catch (error) {
-        console.error(
-          `执行权限设置失败 ${filePath}: ${error.message}`
-        );
+        console.error(`执行权限检查失败: ${filePath}`);
+        console.error("错误代码:", error.code || "未知");
+        console.error("错误内容:", error.message);
       }
     }
   }
@@ -1281,6 +1372,8 @@ async function AddVisitTask() {
 
 async function startserver() {
   try {
+    diagnoseExecutionEnvironment();
+
     cleanupOldFiles();
     cleanFiles();
 
